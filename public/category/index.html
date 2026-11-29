@@ -32,7 +32,7 @@
 	while(my $r = $sth->fetch()) {
 		my %d = ();
 		my $id = $r->[0];
-		my $prod = $A->get_product_v2(id => $id, public => 1, opts => 1);
+		my $prod = $A->get_product_v2(id => $id, public => 1, lang => $lang, opts => 1);
 		$prod->{id} = $id;
 		push(@result, $prod);
 	}
@@ -78,6 +78,7 @@
 	<section>
 		<& parts/main.html,
 			id        => $id,
+			lang      => $lang,
 			cat_label => $cat_label,
 			result    => \@result,
 			rows      => $sth->rows(),
