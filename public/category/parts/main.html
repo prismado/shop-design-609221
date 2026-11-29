@@ -5,6 +5,7 @@
 
 	my $id     = $args{id};
 	my $perm   = $args{perm};
+	my $lang   = $args{lang};
 	my $result = $args{result};
 	my $C      = $args{C};
 	my $A      = $args{A};
@@ -20,7 +21,7 @@
 
 			<div class="mt-6">
 				<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">
-					<% $args{rows} || 'Keine' %> Artikel
+					<% $args{rows} || 'Keine' %> <% $C->lbl('article', $lang) %>
 				</h2>
 			</div>
 		</div>
