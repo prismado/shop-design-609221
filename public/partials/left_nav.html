@@ -69,7 +69,8 @@
 						data-parent-id="<% $parent_id %>"
 % 					}
 					>
-					<a href="/category/?id=<% $cid_elem %>&frnd=<% $url_frndly %>"
+% # --					<a href="/category/?id=<% $cid_elem %>&frnd=<% $url_frndly %>"
+					<a href="/category/<% $url_frndly %>/<% $cid_elem %>"
 						class="whitespace-nowrap text-[15.4px] font-medium pl-3 pr-1 py-2 lg:pl-3 lg:pr-1.5
 							hover:text-red-700 transition-colors">
 						<% $depth_arrow %>
