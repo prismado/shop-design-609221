@@ -16,7 +16,7 @@
 	my $stmt = qq~
 		select	id
 		from	vproducts
-		where	cat_id=$id and lang='$lang' and `count` > 0
+		where	cat_id=$id and lang='$lang' and `count` > 0 and `condition` != 'IN'
 			and campaign_id=0
 		limit	1000~;
 	$stmt = qq~
