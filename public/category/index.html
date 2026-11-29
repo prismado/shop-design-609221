@@ -7,15 +7,16 @@
 	my $A = ScreenPoint::Auctionline->new($C);
 
 	my $perm      = $C->get_user_perm();
+	my $lang      = $C->getSessData('_current_lang') || 'de';
 	my $token_id  = $C->getSessData('token_id') // 0;
 	my $cgi       = $C->{CGI};
 	my $id        = $cgi->param('id') + 0;
-	my $cat_label = $C->query("select label from categories where id=$id and lang='de'")->[0];
+	my $cat_label = $C->query("select label from categories where id=$id and lang='$lang'")->[0];
 
 	my $stmt = qq~
 		select	id
 		from	vproducts
-		where	cat_id=$id and lang='de' and `count` > 0
+		where	cat_id=$id and lang='$lang' and `count` > 0
 			and campaign_id=0
 		limit	1000~;
 	$stmt = qq~
@@ -66,7 +67,7 @@
 </head>
 <body class="bg-white text-gray-800 antialiased min-h-screen flex flex-col">
 
-<& partials/header.html, perm => $perm, A => $A, C => $C &>
+<& partials/header.html, lang => $lang, perm => $perm, A => $A, C => $C &>
 
 <!-- ===== HAUPTBEREICH: Navigation / Produkte / Tagesangebote ===== -->
 <div class="flex-1 w-full max-w-[1800px] mx-auto px-4 md:px-6 py-8 lg:grid lg:grid-cols-[15fr_70fr_15fr] lg:gap-6 lg:items-start">
