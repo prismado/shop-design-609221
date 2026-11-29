@@ -11,7 +11,7 @@
 	my $token_id  = $C->getSessData('token_id') // 0;
 	my $cgi       = $C->{CGI};
 	my $id        = $cgi->param('id') + 0;
-	my $cat_label = $C->query("select label from categories where id=$id and lang='$lang'")->[0];
+	my $cat_label = $C->query("select label from categories where id=$id and lang='$lang'")->[0] || "n/a ($lang)";
 
 	my $stmt = qq~
 		select	id
