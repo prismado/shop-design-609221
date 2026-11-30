@@ -97,6 +97,7 @@
 	<& ../partials/inc_toast.html &>
 	<script>
 	<& ../partials/toast_js.html &>
+	<& ../partials/modal_js.html &>
 % if (@msgs) {
 	showToast(true, '<% join "\\n", @msgs %>', 9000);
 % }
