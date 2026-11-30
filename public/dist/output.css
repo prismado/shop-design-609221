@@ -10816,8 +10816,14 @@
   .checked\:border-\[\#1c1512\]:checked {
     border-color: #1c1512;
   }
+  .checked\:border-red-600:checked {
+    border-color: var(--color-red-600);
+  }
   .checked\:bg-\[\#1c1512\]:checked {
     background-color: #1c1512;
+  }
+  .checked\:bg-red-600:checked {
+    background-color: var(--color-red-600);
   }
   @media (hover: hover) {
     .hover\:scale-110:hover {
@@ -10868,6 +10874,14 @@
     }
     .hover\:bg-red-50:hover {
       background-color: var(--color-red-50);
+    }
+    .hover\:bg-red-50\/40:hover {
+      background-color: color-mix(in srgb, oklch(97.1% 0.013 17.38) 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-red-50\/40:hover {
+        background-color: color-mix(in oklab, var(--color-red-50) 40%, transparent);
+      }
     }
     .hover\:bg-red-600:hover {
       background-color: var(--color-red-600);
@@ -11006,6 +11020,12 @@
   }
   .has-\[\:checked\]\:border-\[\#1c1512\]:has(:is(:checked)) {
     border-color: #1c1512;
+  }
+  .has-\[\:checked\]\:border-red-500:has(:is(:checked)) {
+    border-color: var(--color-red-500);
+  }
+  .has-\[\:checked\]\:bg-red-50:has(:is(:checked)) {
+    background-color: var(--color-red-50);
   }
   .has-\[\:checked\]\:bg-white:has(:is(:checked)) {
     background-color: var(--color-white);
