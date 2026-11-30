@@ -10,10 +10,15 @@
 
 	my $perm = $C->get_user_perm();
 
-	# XX my $cgi = $C->{CGI};
+	my $cgi = $C->{CGI};
+
+	my $basket_id = $cgi->param('basket_id') + 0;
+	my $opt_id    = $cgi->param('opt_id')    + 0;
 </%init>
 
 <p>
-	<% $C->now(12) %> &ndash;
+	Basket-ID: <% $basket_id %><br>
+	Option-ID: <% $opt_id %><br><br>
+
 	Sie können zurück zum Produkt gehen und die Upgrade-Option dazuwählen.
 </p>
