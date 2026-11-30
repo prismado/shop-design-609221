@@ -11,18 +11,19 @@
 
 	my $cgi = $C->{CGI};
 
-	my $email = $cgi->param('email');
+	# XXX my $email = $cgi->param('email');
+	my $opt_id = $cgi->param('opt_id') + 0;
 
-	# XXX my $prod_id = $cgi->param('prod_id') + 0;
+	# XXX basket_id , opt_id , ref 
 	my @msgs = ();
 	foreach ($cgi->all_parameters) {
-		push(@msgs, "$_ ");
+		# XXX push(@msgs, "$_ ");
 	}
+	push(@msgs, "Opt-ID $opt_id");
 
-	# XX my $res = $A->subscribe_newsletter(email => $email);
 	my $res;
 	$res->{rc} = 0;
-	$res->{msg} = 'XX constr 611301 ' . join ', ', @msgs;
+	$res->{msg} = 'XX constr 611301 ' . join '<br>', @msgs;
 
 	$r->content_type('application/json; charset=utf-8');
 </%init>
