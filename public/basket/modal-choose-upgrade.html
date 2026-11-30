@@ -30,14 +30,17 @@
 	);
 	$lang_map{$lang} ||= "* $lang *";
 
-	my $opt_det = $A->get_opt_details($opt_id);
+	my $opt_det   = $A->get_opt_details($opt_id);
 	my $opt_label = $C->query("select label from voptions where id=$opt_id and lang='de' limit 1")->[0];
-
-	my $vat_perc = $C->{CONFIG}->{vat_1} + 0;
+	my $vat_perc  = $C->{CONFIG}->{vat_1} + 0;
 </%init>
 
 <p>
-	<b><% $prod_title %></b><br><br>
+	<b><% $prod_title %></b>
+%		if ($perm->{is_devel}) {
+			&rarr; Bask-ID <% $basket_id %>
+%		}
+	<br><br>
 
 	<% $C->lbl('recommended_upgrade', $lang) %>: <b><% $opt_label %></b><br><br>
 
