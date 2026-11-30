@@ -90,4 +90,30 @@
 				body.innerHTML = '<p class="text-sm text-red-600">Inhalt konnte nicht geladen werden.</p>';
 			});
 	}
+
+	// "Hinzufügen" im Upgrade-Modal — sendet die gewählte Option an dyn/add-basket-upgrade.html
+	// und zeigt die Server-Antwort ("message") als Toast an.
+	function addBasketUpgrade(basketId, optId) {
+		var selected = document.querySelector(
+			'#modal-body-choose-upgrade input[name="opt_611301"]:checked');
+
+		if (!selected) {
+			showToast(false, 'Bitte wählen Sie zuerst eine Option aus.');
+			return;
+		}
+
+		var body = new URLSearchParams();
+		body.set('basket_id', basketId);
+		body.set('opt_id', optId);
+		body.set('ref', selected.value);
+
+		fetch('/dyn/add-basket-upgrade.html', { method: 'POST', body: body })
+			.then(function (res) { return res.json(); })
+			.then(function (data) {
+				showToast(data.rc === 0, data.message);
+			})
+			.catch(function () {
+				showToast(false, 'Die Option konnte nicht hinzugefügt werden.');
+			});
+	}
 </script>
