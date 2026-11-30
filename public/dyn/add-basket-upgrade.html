@@ -9,17 +9,16 @@
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
 
+	my @msgs = ();
 	my $cgi = $C->{CGI};
 
-	# XXX my $email = $cgi->param('email');
-	my $opt_id = $cgi->param('opt_id') + 0;
+	my $opt_id    = $cgi->param('opt_id')    + 0;
+	my $basket_id = $cgi->param('basket_id') + 0;
 
 	# XXX basket_id , opt_id , ref 
-	my @msgs = ();
-	foreach ($cgi->all_parameters) {
-		# XXX push(@msgs, "$_ ");
-	}
+
 	push(@msgs, "Opt-ID $opt_id");
+	push(@msgs, "Basket-ID $basket_id");
 
 	my $res;
 	$res->{rc} = 0;
