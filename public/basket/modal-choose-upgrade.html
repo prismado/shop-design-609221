@@ -40,9 +40,10 @@
 	<% $C->lbl('recommended_upgrade', $lang) %>: <b><% $opt_label %></b><br><br>
 
 % if ($opt_label =~ /Office/i) {
-	XX <% $lang_map{$lang} %><br>
+% # XXX	XX <% $lang_map{$lang} %><br>
 %	foreach (@{ $opt_det }) {
 %		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
+%		next unless $desc =~ /$lang_map{$lang}/;
 		&bull; <% $desc %> &ndash; CHF <% sprintf('%.2f', $amount) %><br>
 %	}
 % }
