@@ -39,8 +39,17 @@ function addBasketUpgrade(basketId, optId) {
 	fetch('/dyn/add-basket-upgrade.html', { method: 'POST', body: body })
 		.then(function (res) { return res.json(); })
 		.then(function (data) {
-			showToast(data.rc === 0, data.message);
-			if (data.rc === 0) closeModal('choose-upgrade');
+			if (data.rc === 0) {
+				showToast(true, data.message, 2000);
+				closeModal('choose-upgrade');
+				// -- Seite neu laden, damit Position/Total im Warenkorb die neue Option berücksichtigen
+				// (analog submitEditModal() in account/parts/inc_js.html).
+				setTimeout(function () {
+					window.location.href = window.location.pathname;
+				}, 900);
+			} else {
+				showToast(false, data.message);
+			}
 		})
 		.catch(function () {
 			showToast(false, 'Die Option konnte nicht hinzugefügt werden.');
