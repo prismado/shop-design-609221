@@ -9,6 +9,7 @@
 </%init>
 % foreach my $d (@{$bsk_itms->{items}}) {
 %	my $bask_opts = $A->get_basket_options_by_basket_id_v2(basket_id => $d->{basket_id});
+%	my $opt_avail = $A->get_opt_from_product( $d->{prod_id} );
 
 	<div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4">
 		<a href="/product/?id=<% $d->{prod_id} %>"
@@ -21,6 +22,18 @@
 		<div class="flex-1 min-w-0">
 			<a href="/product/?id=<% $d->{prod_id} %>" class="font-semibold text-gray-900 text-sm
 				sm:text-base hover:text-red-600 transition line-clamp-2"><% $d->{pdata}->{title} %></a>
+
+%			foreach my $opt_id (keys %{$opt_avail}) {
+%				my $bask_det = $A->get_active_basket_details(basket_id=>$d->{basket_id});
+% # XXX				XX <% $opt_id %> // <% $bask_det->{feat_id}->{$opt_id} %><br>
+%				unless ( $bask_det->{feat_id}->{$opt_id} ) {
+%					my $label = $C->query(
+%					"select label from options_desc where option_id=$opt_id and lang='de'")->[0];
+					XX <% $label %> könnte noch dazu gewählt werden<br>
+%				}
+%			}
+
+
 			<p class="text-xs text-gray-400 mt-0.5">Art.-Nr. <% $d->{pdata}->{art_no} %></p>
 			<p class="text-xs text-gray-500 mt-1 line-clamp-1"><% $d->{pdata}->{desc_keyw} %></p>
 %			if ($d->{pdata}->{discount_perc}) {
