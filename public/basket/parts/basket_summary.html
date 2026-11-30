@@ -97,7 +97,12 @@
 
 % }
 
+<& ../partials/inc_modal.html, id => 'choose-upgrade', title => 'Upgrade verfügbar' &>
+
 <script>
+	<& ../partials/modal_js.html &>
+	<& inc_js.html &>
+
 	// Mengen-Anpassung ("+"/"-") pro Warenkorbposition — ruft @dyn/update-basket.html auf und lädt
 	// die Seite danach neu, damit Preise/Total serverseitig korrekt neu berechnet werden.
 	function updateBasketCount(basketId, oper) {

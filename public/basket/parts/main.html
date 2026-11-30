@@ -53,8 +53,6 @@
 %		}
 	</div>
 
-	<& ../partials/inc_modal.html, id => 'choose-upgrade', title => 'Upgrade verfügbar' &>
-
 </div>
 
 <script>
@@ -71,50 +69,5 @@
 		form.appendChild(input);
 		document.body.appendChild(form);
 		form.submit();
-	}
-
-	// Modal "Upgrade verfügbar" (Tipp-Badge in basket_summary.html) — Inhalt wird aus
-	// basket/modal-choose-upgrade.html nachgeladen, damit der Text zentral in einer Datei bleibt.
-	function openChooseUpgradeModal(basketId, optId) {
-		var body = document.getElementById('modal-body-choose-upgrade');
-		if (!body) return;
-
-		body.innerHTML = '<p class="text-sm text-gray-400">Lädt…</p>';
-		openModal('choose-upgrade');
-
-		fetch('/basket/modal-choose-upgrade.html?basket_id=' + encodeURIComponent(basketId)
-					+ '&opt_id=' + encodeURIComponent(optId))
-			.then(function (res) { return res.text(); })
-			.then(function (html) { body.innerHTML = html; })
-			.catch(function () {
-				body.innerHTML = '<p class="text-sm text-red-600">Inhalt konnte nicht geladen werden.</p>';
-			});
-	}
-
-	// "Hinzufügen" im Upgrade-Modal — sendet die gewählte Option an dyn/add-basket-upgrade.html
-	// und zeigt die Server-Antwort ("message") als Toast an.
-	function addBasketUpgrade(basketId, optId) {
-		var selected = document.querySelector(
-			'#modal-body-choose-upgrade input[name="opt_611301"]:checked');
-
-		if (!selected) {
-			showToast(false, 'Bitte wählen Sie zuerst eine Option aus.');
-			return;
-		}
-
-		var body = new URLSearchParams();
-		body.set('basket_id', basketId);
-		body.set('opt_id', optId);
-		body.set('ref', selected.value);
-
-		fetch('/dyn/add-basket-upgrade.html', { method: 'POST', body: body })
-			.then(function (res) { return res.json(); })
-			.then(function (data) {
-				showToast(data.rc === 0, data.message);
-				if (data.rc === 0) closeModal('choose-upgrade');
-			})
-			.catch(function () {
-				showToast(false, 'Die Option konnte nicht hinzugefügt werden.');
-			});
 	}
 </script>
