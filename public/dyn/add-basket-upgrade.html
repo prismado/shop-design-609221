@@ -20,6 +20,11 @@
 	my ($price, $dsc) = @{$C->query(
 		"SELECT amount, `description` FROM voptions WHERE id=$opt_id and ref='$ref' and lang='de'")};
 
+	$C->{dbh}->do("INSERT INTO basket_details (basket_id, ref, feature_id, price) VALUES ($basket_id, '$ref', $opt_id, $price)")
+			or print STDERR "[dyn/add-basket-upgrade] ERROR ($opt_id) $DBI::errstr\n";
+
+	$C->saveSessData("prod_id_$prod_id\_$opt_id", $ref);
+
 	my $opt_label = $C->query("select label from voptions where id=$opt_id and lang='de' limit 1")->[0];
 
 	push(@msgs, "$opt_label, Opt-ID $opt_id / Prod-ID $prod_id");
