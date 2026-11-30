@@ -17,10 +17,13 @@
 	my $basket_id = $cgi->param('basket_id') + 0;
 	my $prod_id   = $C->query("select prod_id from basket where id=$basket_id")->[0];
 
+	my ($price, $dsc) = @{$C->query(
+		"SELECT amount, `description` FROM voptions WHERE id=$opt_id and ref='$ref' and lang='de'")};
+
 	my $opt_label = $C->query("select label from voptions where id=$opt_id and lang='de' limit 1")->[0];
 
 	push(@msgs, "$opt_label, Opt-ID $opt_id / Prod-ID $prod_id");
-	push(@msgs, "Ref $ref");
+	push(@msgs, "Ref $ref ($dsc): CHF $price");
 
 	my $res;
 	$res->{rc} = 0;
