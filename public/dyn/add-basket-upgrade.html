@@ -14,11 +14,15 @@
 	my $email = $cgi->param('email');
 
 	# XXX my $prod_id = $cgi->param('prod_id') + 0;
+	my @msgs = ();
+	foreach ($cgi->all_parameters) {
+		push(@msgs, "$_ ");
+	}
 
 	# XX my $res = $A->subscribe_newsletter(email => $email);
 	my $res;
 	$res->{rc} = 0;
-	$res->{msg} = 'XX constr 611301';
+	$res->{msg} = 'XX constr 611301 ' . join ', ', @msgs;
 
 	$r->content_type('application/json; charset=utf-8');
 </%init>
