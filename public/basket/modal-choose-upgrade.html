@@ -23,6 +23,13 @@
 		limit	1
 	~)};
 
+	my %lang_map = (
+		de => 'deutsch',
+		fr => 'französisch',
+		en => 'englisch'
+	);
+	$lang_map{$lang} ||= "* $lang *";
+
 	my $opt_det = $A->get_opt_details($opt_id);
 	my $opt_label = $C->query("select label from voptions where id=$opt_id and lang='de' limit 1")->[0];
 </%init>
@@ -33,6 +40,7 @@
 	<% $C->lbl('recommended_upgrade', $lang) %>: <b><% $opt_label %></b><br><br>
 
 % if ($opt_label =~ /Office/i) {
+	XX <% $lang_map{$lang} %><br>
 %	foreach (@{ $opt_det }) {
 %		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
 		&bull; <% $desc %> &ndash; CHF <% sprintf('%.2f', $amount) %><br>
