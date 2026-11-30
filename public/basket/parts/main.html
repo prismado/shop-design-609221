@@ -111,6 +111,7 @@
 			.then(function (res) { return res.json(); })
 			.then(function (data) {
 				showToast(data.rc === 0, data.message);
+				if (data.rc === 0) closeModal('choose-upgrade');
 			})
 			.catch(function () {
 				showToast(false, 'Die Option konnte nicht hinzugefügt werden.');
