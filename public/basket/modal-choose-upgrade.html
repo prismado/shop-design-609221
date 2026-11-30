@@ -47,11 +47,25 @@
 %		if ($opt_label =~ /\bOffice/i) {
 %			next unless $desc =~ /$lang_map{$lang}/;
 %		}
-		<input type="radio" name="opt_611301" value="1"> <% $desc %>
-			&ndash; CHF <% sprintf('%.2f', $amount * (1 + $vat_perc / 100)) %><br>
+		<label class="flex items-center justify-between gap-4 rounded-xl border border-gray-200 px-4 py-3 mb-2
+				cursor-pointer transition hover:border-red-300 hover:bg-red-50/40
+				has-[:checked]:border-red-500 has-[:checked]:bg-red-50">
+			<span class="flex items-center gap-3 text-sm text-gray-800">
+				<input type="radio" name="opt_611301" value="1"
+					class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300"> <% $desc %>
+			</span>
+			<span class="text-sm font-semibold text-gray-900 whitespace-nowrap">
+				CHF <% sprintf('%.2f', $amount * (1 + $vat_perc / 100)) %>
+			</span>
+		</label>
 %	}
-	<input type="button" value="Abbrechen">
-	<input type="button" value="Hinzufügen">
+	<div class="flex items-center justify-end gap-3 mt-3">
+		<input type="button" value="Abbrechen"
+			class="px-5 py-2.5 rounded-full text-sm font-semibold text-gray-600 hover:bg-gray-100 transition cursor-pointer">
+		<input type="button" value="Hinzufügen"
+			class="px-6 py-2.5 rounded-full bg-[#1c1512] hover:bg-red-600 text-white text-sm font-semibold
+				shadow transition-colors cursor-pointer">
+	</div>
 	</form>
 
 	<br>
