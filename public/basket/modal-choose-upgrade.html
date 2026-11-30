@@ -21,6 +21,8 @@
 		where	b.id=$basket_id and b.prod_id=p.id and lang='de'
 		limit	1
 	~)};
+
+	my $opt_det = $A->get_opt_details($opt_id);
 </%init>
 
 <p>
@@ -28,5 +30,11 @@
 
 	Empfohlene Zusatz-Option-ID: <% $opt_id %><br><br>
 
+%	foreach (@{ $opt_det }) {
+%		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
+		XX (<% $ref %>) -- <% $label %> / <% $desc %> <% $amount %><br>
+%	}
+
+	<hr />
 	Sie können zurück zum Produkt gehen und die Upgrade-Option dazuwählen.
 </p>
