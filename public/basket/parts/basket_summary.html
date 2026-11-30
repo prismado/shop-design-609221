@@ -4,6 +4,7 @@
 	my %args = $m->caller_args(0);
 
 	my $bsk_itms = $args{bsk_itms};
+	my $lang     = $args{lang};
 	my $C        = $args{C};
 	my $A        = $args{A};
 </%init>
@@ -27,8 +28,8 @@
 %				my $bask_det = $A->get_active_basket_details(basket_id=>$d->{basket_id});
 %				unless ( $bask_det->{feat_id}->{$opt_id} ) {
 %					my $label = $C->query(
-%					"select label from options_desc where option_id=$opt_id and lang='de'")->[0];
-					Tipp: <% $label %> könnte noch dazu gewählt werden<br>
+%					"select label from options_desc where option_id=$opt_id and lang='$lang'")->[0];
+					Tipp (<% $lang %>): <% $label %> könnte noch dazu gewählt werden<br>
 %				}
 %			}
 
