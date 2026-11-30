@@ -25,11 +25,10 @@
 
 %			foreach my $opt_id (keys %{$opt_avail}) {
 %				my $bask_det = $A->get_active_basket_details(basket_id=>$d->{basket_id});
-% # XXX				XX <% $opt_id %> // <% $bask_det->{feat_id}->{$opt_id} %><br>
 %				unless ( $bask_det->{feat_id}->{$opt_id} ) {
 %					my $label = $C->query(
 %					"select label from options_desc where option_id=$opt_id and lang='de'")->[0];
-					XX <% $label %> könnte noch dazu gewählt werden<br>
+					Tipp: <% $label %> könnte noch dazu gewählt werden<br>
 %				}
 %			}
 
