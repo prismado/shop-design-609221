@@ -18,7 +18,7 @@
 	my ($prod_id, $prod_title) = @{$C->query(qq~
 		select	b.prod_id, p.title
 		from	basket b, vproducts p
-		where	b.id=357 and b.prod_id=p.id and lang='de'
+		where	b.id=$basket_id and b.prod_id=p.id and lang='de'
 		limit	1
 	~)};
 </%init>
@@ -26,8 +26,8 @@
 <p>
 	<b><% $prod_id %> - <% $prod_title %></b><br><br>
 
-	Basket-ID: <% $basket_id %><br>
-	Option-ID: <% $opt_id %><br><br>
+% # XXX	Basket-ID: <% $basket_id %><br>
+	Upgrade Option-ID: <% $opt_id %><br><br>
 
 	Sie können zurück zum Produkt gehen und die Upgrade-Option dazuwählen.
 </p>
