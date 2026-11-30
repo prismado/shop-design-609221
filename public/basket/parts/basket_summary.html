@@ -29,7 +29,7 @@
 %				unless ( $bask_det->{feat_id}->{$opt_id} ) {
 %					my $label = $C->query(
 %					"select label from options_desc where option_id=$opt_id and lang='$lang'")->[0];
-					Tipp (<% $lang %>): <% $label %> könnte noch dazu gewählt werden<br>
+					Tipp: <% $label %> könnte noch dazu gewählt werden<br>
 %				}
 %			}
 
