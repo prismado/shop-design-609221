@@ -16,13 +16,15 @@
 	my $ref       = $cgi->param('ref');
 	my $basket_id = $cgi->param('basket_id') + 0;
 
-	push(@msgs, "Opt-ID $opt_id");
-	push(@msgs, "Basket-ID $basket_id");
+	my $opt_label = $C->query("select label from voptions where id=$opt_id and lang='de' limit 1")->[0];
+
+	push(@msgs, "$opt_label, Opt-ID $opt_id");
+	# XX push(@msgs, "Basket-ID $basket_id");
 	push(@msgs, "Ref $ref");
 
 	my $res;
 	$res->{rc} = 0;
-	$res->{msg} = 'XX constr 611301 ' . join '<br>', @msgs;
+	$res->{msg} = join '<br>', @msgs;
 
 	$r->content_type('application/json; charset=utf-8');
 </%init>
