@@ -23,18 +23,22 @@
 	~)};
 
 	my $opt_det = $A->get_opt_details($opt_id);
+	my $opt_label = $C->query("select label from voptions where id=$opt_id and lang='de' limit 1")->[0];
 </%init>
 
 <p>
 	<b><% $prod_id %> - <% $prod_title %></b><br><br>
 
-	Empfohlene Zusatz-Option-ID: <% $opt_id %><br><br>
+	Empfohlene Zusatz-Option <% $opt_label %><br>
+	Opt-ID: <% $opt_id %><br><br>
 
 %	foreach (@{ $opt_det }) {
 %		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
 		&bull; <% $desc %> &ndash; CHF <% sprintf('%.2f', $amount) %>
 				&ndash; <small><% $ref %></small><br>
 %	}
+
+	<br><br>
 
 	<hr />
 	Sie können zurück zum Produkt gehen und die Upgrade-Option dazuwählen.
