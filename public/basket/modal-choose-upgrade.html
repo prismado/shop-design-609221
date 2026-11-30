@@ -32,7 +32,8 @@
 
 %	foreach (@{ $opt_det }) {
 %		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
-		XX (<% $ref %>) -- <% $label %> / <% $desc %> <% $amount %><br>
+		&bull; <% $desc %> &ndash; CHF <% sprintf('%.2f', $amount) %>
+				&ndash; <small><% $ref %></small><br>
 %	}
 
 	<hr />
