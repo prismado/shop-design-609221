@@ -53,6 +53,8 @@
 %		}
 	</div>
 
+	<& ../partials/inc_modal.html, id => 'choose-upgrade', title => 'Upgrade verfügbar' &>
+
 </div>
 
 <script>
@@ -69,5 +71,22 @@
 		form.appendChild(input);
 		document.body.appendChild(form);
 		form.submit();
+	}
+
+	// Modal "Upgrade verfügbar" (Tipp-Badge in basket_summary.html) — Inhalt wird aus
+	// basket/modal-choose-upgrade.html nachgeladen, damit der Text zentral in einer Datei bleibt.
+	function openChooseUpgradeModal() {
+		var body = document.getElementById('modal-body-choose-upgrade');
+		if (!body) return;
+
+		body.innerHTML = '<p class="text-sm text-gray-400">Lädt…</p>';
+		openModal('choose-upgrade');
+
+		fetch('/basket/modal-choose-upgrade.html')
+			.then(function (res) { return res.text(); })
+			.then(function (html) { body.innerHTML = html; })
+			.catch(function () {
+				body.innerHTML = '<p class="text-sm text-red-600">Inhalt konnte nicht geladen werden.</p>';
+			});
 	}
 </script>
