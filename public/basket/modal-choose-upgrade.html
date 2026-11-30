@@ -43,7 +43,7 @@
 
 %	foreach (@{ $opt_det }) {
 %		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
-%		if ($opt_label =~ /Office/i) {
+%		if ($opt_label =~ /\bOffice/i) {
 %			next unless $desc =~ /$lang_map{$lang}/;
 %		}
 		&bull; <% $desc %> &ndash; CHF <% sprintf('%.2f', $amount * (1 + $vat_perc / 100)) %><br>
