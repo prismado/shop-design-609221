@@ -32,11 +32,19 @@
 
 	<% $C->lbl('recommended_upgrade', $lang) %>: <b><% $opt_label %></b><br><br>
 
+% if ($opt_label =~ /Office/i) {
+%	foreach (@{ $opt_det }) {
+%		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
+		&bull; <% $desc %> &ndash; CHF <% sprintf('%.2f', $amount) %><br>
+%	}
+% }
+% else {
 %	foreach (@{ $opt_det }) {
 %		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
 		&bull; <% $desc %> &ndash; CHF <% sprintf('%.2f', $amount) %>
 				&ndash; <small><% $ref %></small><br>
 %	}
+% }
 
 	<br><br>
 
