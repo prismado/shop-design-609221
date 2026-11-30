@@ -13,12 +13,12 @@
 	my $cgi = $C->{CGI};
 
 	my $opt_id    = $cgi->param('opt_id')    + 0;
+	my $ref       = $cgi->param('ref');
 	my $basket_id = $cgi->param('basket_id') + 0;
-
-	# XXX basket_id , opt_id , ref 
 
 	push(@msgs, "Opt-ID $opt_id");
 	push(@msgs, "Basket-ID $basket_id");
+	push(@msgs, "Ref $ref");
 
 	my $res;
 	$res->{rc} = 0;
