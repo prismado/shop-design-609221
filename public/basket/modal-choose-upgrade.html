@@ -9,6 +9,7 @@
 	my $A = ScreenPoint::Auctionline->new($C);
 
 	my $perm = $C->get_user_perm();
+	my $lang = $C->getSessData('_current_lang') || 'de';
 
 	my $cgi = $C->{CGI};
 
@@ -29,8 +30,7 @@
 <p>
 	<b><% $prod_id %> - <% $prod_title %></b><br><br>
 
-	Empfohlen: <b><% $opt_label %></b><br><br>
-% # XX	Opt-ID: <% $opt_id %><br><br>
+	<% $C->lbl('recommended_upgrade', $lang) %>: <b><% $opt_label %></b><br><br>
 
 %	foreach (@{ $opt_det }) {
 %		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
