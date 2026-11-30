@@ -58,6 +58,9 @@
 					class="appearance-none w-4 h-4 flex-shrink-0 rounded-full border-2 border-gray-300
 						bg-white p-[3px] [background-clip:content-box] checked:border-red-600
 						checked:bg-red-600 transition"> <% $desc %>
+%				if ($perm->{is_devel}) {
+					<small>&rarr; <% $ref %></small>
+%				}
 			</span>
 			<span class="text-sm font-semibold text-gray-900 whitespace-nowrap">
 				CHF <% sprintf('%.2f', $amount * (1 + $vat_perc / 100)) %>
@@ -72,6 +75,4 @@
 				shadow transition-colors cursor-pointer">
 	</div>
 	</form>
-
-% # XXX	<small> Sie können zurück zum Produkt gehen und die Upgrade-Option dazuwählen.  </small>
 </p>
