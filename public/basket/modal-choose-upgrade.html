@@ -29,8 +29,8 @@
 <p>
 	<b><% $prod_id %> - <% $prod_title %></b><br><br>
 
-	Empfohlene Zusatz-Option <% $opt_label %><br>
-	Opt-ID: <% $opt_id %><br><br>
+	Empfohlen: <b><% $opt_label %></b><br><br>
+% # XX	Opt-ID: <% $opt_id %><br><br>
 
 %	foreach (@{ $opt_det }) {
 %		my ($opt_id, $style, $label, $desc, $ref, $amount, $stock) = split /\t/;
@@ -41,5 +41,7 @@
 	<br><br>
 
 	<hr />
+	<small>
 	Sie können zurück zum Produkt gehen und die Upgrade-Option dazuwählen.
+	</small>
 </p>
