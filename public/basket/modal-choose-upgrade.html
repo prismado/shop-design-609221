@@ -1,0 +1,22 @@
+<%init>
+	use utf8;
+	use ScreenPoint::Core;
+	use ScreenPoint::Auctionline;
+
+	# ---------- /basket/modal-choose-upgrade
+
+	my $C = ScreenPoint::Core->new($r, $m);
+	my $A = ScreenPoint::Auctionline->new($C);
+
+	my $perm = $C->get_user_perm();
+	# XXX my $uinf = $C->get_user_info($perm->{uid});
+
+	# XX my $cgi = $C->{CGI};
+
+	# XXX my @perms = sort map { /^perm_is_(.+)/ ? uc($1) : () } keys %$uinf;
+</%init>
+
+<p>
+	<% $C->now(12) %> &ndash;
+	Sie können zurück zum Produkt gehen und die Upgrade-Option dazuwählen.
+</p>
