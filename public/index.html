@@ -55,7 +55,9 @@
 <& partials/header.html, is_index => 1, perm => $perm, lang => $lang, A => $A, C => $C &>
 
 % if ($C->txt('content_top_notch_status', 'de') == 1) {
+	<% $C->txt('content_top_notch_header', 'de') %>
 	<% $C->txt('content_top_notch', 'de') %>
+	<% $C->txt('content_top_notch_footer', 'de') %>
 % }
 
 <!-- ===== HAUPTBEREICH: Navigation / Produkte / Tagesangebote ===== -->
