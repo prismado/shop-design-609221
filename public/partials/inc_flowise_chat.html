@@ -10,13 +10,15 @@
 	my $cookie_consent = $args{cookie_consent};
 	my $perm           = $args{perm}; # -- 16Nov2026
 	my $lang           = $args{lang} || 'de';
-	my $context        = $args{context} // ''; # -- 28Nov2026
+	my $context        = $args{context} || ''; # -- 28Nov2026
 
 	my $chatflowid = $C->get_safe_property('fw_chat_id_1', 'sys');
+	my $placeholder = 'Fragen Sie uns! Für weitere Services einfach einloggen.'; # -- 01Dec2026
 
 	my $sessionId = (split /\./, $C->{CONFIG}->{HTTP_HOST})[0] . '-' . $C->now(5); # -- 16Nov2026
 	if ($perm->{uid} > 0) {
 		$sessionId  = "$sessionId\-u$perm->{uid}";
+		$placeholder = 'Stellen Sie hier Ihre Frage';
 	}
 	else {
 		$sessionId  = "$sessionId\-s$perm->{sid}";
@@ -32,7 +34,8 @@
 	my $text_input_bg_color = '#0A1A14'; # -- (7)
 	my $text_input_color    = 'lightgreen';
 
-	my $botAvatarSrc = 'https://ops.zspace.ch/upload/logo-algonetic-24-500x500.png';
+	my $botAvatarSrc = $C->{CONFIG}->{chat_bot_avatar_url} // 'https://ops.zspace.ch/upload/logo-algonetic-24-500x500.png';
+	# XXX $botAvatarSrc = '/assets/images/logo/logo-ssg-quadrat-500x500.webp'; # -- 01Dec2026
 	#   $botAvatarSrc = '/assets/images/icons/logo_algonetic_lightgreen.avif';
 	my $iconSrc      = '/assets/images/icons/chat-icon-transp_602271.png';
 	   $iconSrc      = '/assets/images/icons/chat-icon-transp_lightgreen.avif';
@@ -54,7 +57,7 @@
     import Chatbot from "/assets/js/flowise-embed/web.js"
     Chatbot.init({
 	chatflowid: "<% $chatflowid %>",
-        apiHost: "https://fw1.h3.zspace.ch",
+        apiHost: "https://<% $C->{CONFIG}->{chat_api_host} || 'fw1.h3.zspace.ch' %>",
         chatflowConfig: {
             /* Chatflow Config */
 		sessionId: '<% $sessionId %>'
@@ -85,7 +88,6 @@
 % #		Sprechplase vor öffnen:
 		tooltipBackgroundColor: '#1c1512',
 		tooltipTextColor: 'white',
-% # XX		tooltipTextColor: 'lightgreen',
                 tooltipFontSize: 16
             },
 <%doc>
@@ -127,17 +129,20 @@
                 errorMessage: 'Damit kann ich Ihnen im Augenblick leider nicht dienen.',
 		backgroundColor: '<% $bot_window_color %>',
                 backgroundImage: 'enter image path or link',
-% #		height: 620,
 		height: 720,
                 width: 620,
                 fontSize: 16,
                 starterPrompts: [
-                    "Notebooks",
+                    "Tagesangebote",
                     "Smartphones",
                     "Zubehör",
 		    "Garantie auf Refurbished-Geräte",
                     "Weitere Dienstleistungen",
-		    "Warum wir"
+		    "Warum wir",
+%		if ($perm->{uid} > 0) {
+		    "Bestellstatus",
+%		}
+		    "Kontakt"
                 ],
                 starterPromptFontSize: 15,
                 clearChatOnReload: false,
@@ -157,7 +162,7 @@
                     avatarSrc: 'https://raw.githubusercontent.com/zahidkhawaja/langchain-chat-nextjs/main/public/usericon.png'
                 },
                 textInput: {
-			placeholder: 'Stellen Sie hier Ihre Frage',
+			placeholder: '<% $placeholder %>',
 			backgroundColor: '<% $text_input_bg_color %>',
 			textColor: '<% $text_input_color %>',
                     sendButtonColor: 'darkgreen',
