@@ -13,7 +13,6 @@
 	my $lang    = $cgi->param('lang') || 'de';
 
 	my $SID = $C->{sid} || $C->getSID();
-	# XXX my $lang = 'de';
 
 	my $opt_ids = $C->mquery(stmt => 'select id from options');
 
