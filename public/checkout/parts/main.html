@@ -132,8 +132,7 @@
 				return parts.join('.');
 			}
 
-			btn.addEventListener('click', function () {
-				var code = input.value.trim();
+			function redeemVoucher(code) {
 				result.textContent = '';
 				result.className = 'text-sm font-medium';
 				if (!code) return;
@@ -165,7 +164,15 @@
 						result.textContent = 'Gutschein konnte nicht geprüft werden.';
 						result.className = 'text-sm font-medium text-red-600';
 					});
-			});
+			}
+
+			btn.addEventListener('click', function () { redeemVoucher(input.value.trim()); });
+
+% 			# -- Voucher-Code bereits in der Session vorhanden (siehe $args{voucher_code}): Einlösen
+% 			# gleich automatisch auslösen, ohne dass der Benutzer nochmals auf "Einlösen" klicken muss.
+%			if ($args{voucher_code}) {
+				redeemVoucher('<% $args{voucher_code} %>');
+%			}
 		})();
 		</script>
 
