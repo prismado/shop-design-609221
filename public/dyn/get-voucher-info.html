@@ -1,6 +1,8 @@
 <%init>
 	use utf8;
 
+	# -- dyn/get-voucher-info
+
 	use ScreenPoint::Core;
 	use ScreenPoint::Auctionline;
 
@@ -19,7 +21,7 @@
 </%init>
 {
   "rc": <% $info->{is_valid} ? 0 : 1 %>,
-  "amount": <% $info->{amount} %>,
+  "amount": <% $C->round_amount( $A->add_vat( $info->{amount} ) ) + 0 %>,
   "perc": <% $info->{perc} // 0 %>,
   "message": "<% $info->{_msg} %>"
 }
