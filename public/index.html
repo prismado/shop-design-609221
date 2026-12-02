@@ -108,7 +108,7 @@
 	<& partials/inc_toast.html &>
 	<script>
 	<& partials/toast_js.html &>
-	<& partials/product_portlet_js.html &>
+	<& partials/product_portlet_js.html, lang => $lang, C => $C &>
 %	if ($tnote->{rows}) {
 %		foreach my $tn (@{$tnote->{notes}}) {
 %			# -- id / type (e.g. error) / created / title / body / delay (ms)
