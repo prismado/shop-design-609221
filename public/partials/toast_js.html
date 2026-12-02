@@ -13,14 +13,15 @@
 	var toastQueue   = [];
 	var toastShowing = false;
 
-	// -- imgUrl ist optional (z. B. Produkt-Thumbnail beim "In den Warenkorb"); bestehende
-	// Aufrufer ohne 4. Argument sind unverändert kompatibel.
-	function showToast(ok, message, delay, imgUrl) {
+	// -- imgUrl/url sind optional (z. B. Produkt-Thumbnail und Klick-Ziel beim "In den Warenkorb");
+	// bestehende Aufrufer ohne diese Argumente sind unverändert kompatibel.
+	function showToast(ok, message, delay, imgUrl, url) {
 		toastQueue.push({
 			ok:      ok,
 			message: message,
 			delay:   (typeof delay === 'number') ? delay : 4000,
-			imgUrl:  imgUrl || null
+			imgUrl:  imgUrl || null,
+			url:     url || null
 		});
 		if (!toastShowing) processToastQueue();
 	}
@@ -43,6 +44,13 @@
 		text.innerHTML = next.message;
 		text.classList.toggle('text-green-800', next.ok);
 		text.classList.toggle('text-red-700', !next.ok);
+
+		// -- Einfacher Fall (z. B. "In den Warenkorb" -> /basket): ganzer Toast klickbar per `url`,
+		// statt von Hand ein <a> in den Message-String zu mischen. message darf bei Bedarf weiterhin
+		// eigenes HTML enthalten (z. B. der "Rückgängig machen"-Link beim Entfernen aus dem Warenkorb,
+		// basket/index.html), dafür bleibt innerHTML nötig.
+		toast.classList.toggle('cursor-pointer', !!next.url);
+		toast.onclick = next.url ? function () { window.location.href = next.url; } : null;
 
 		toast.classList.remove('hidden');
 		toast.classList.add('flex');
