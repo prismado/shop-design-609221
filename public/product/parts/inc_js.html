@@ -1,4 +1,8 @@
-% use utf8;
+<%init>
+	use utf8;
+	my %args = $m->caller_args(0);
+	my $lang = $args{lang} || 'de';
+</%init>
 
 // Produkt-Optionen (z. B. Farbe/Grösse) — Auswahl asynchron an den Server melden
 function setProductOption(selectEl, optId, prodId) {
