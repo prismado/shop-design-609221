@@ -1,3 +1,9 @@
+<%init>
+	my %args = $m->caller_args(0);
+
+	my $lang = $args{lang} || 'de';
+	my $C    = $args{C};
+</%init>
 % use utf8;
 
 // "In den Warenkorb" für Produkt-Portlets (product_portlet.html) — kann mehrfach pro Seite
@@ -10,7 +16,8 @@ function addProductToBasket(el, prodId) {
 		.then(function (res) { return res.json(); })
 		.then(function (data) {
 			if (data.rc === 0) {
-				showToast(true, 'Der Artikel wurde hinzugefügt.', 6000, data.img);
+% #				Der Artikel wurde hinzugefügt
+				showToast(true, '<% $C->lbl('item_added', $lang) %>', 3500, data.img);
 
 				// -- Zähler & Mini-Basket-Cache aus derselben Quelle (fetchCartInfo, siehe
 				//    partials/header.html) aktuell halten, statt den Badge lokal hochzuzählen
