@@ -36,7 +36,8 @@ function refreshAssignedOptions(prodId) {
 	var total = document.getElementById('opt_610041_179');
 	if (!tbody) return;
 
-	fetch('/dyn/product-options-assigned.html?prod_id=' + encodeURIComponent(prodId))
+	fetch('/dyn/product-options-assigned.html?prod_id=' + encodeURIComponent(prodId)
+				+ '&lang=' + encodeURIComponent('<% $lang %>'))
 		.then(function (res) { return res.json(); })
 		.then(function (data) {
 			if (data.rc !== 0) return;
