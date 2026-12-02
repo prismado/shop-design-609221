@@ -1,0 +1,58 @@
+<style>
+	@keyframes topnotch-scroll {
+		from { transform: translateX(0); }
+		to   { transform: translateX(-50%); }
+	}
+	.topnotch-marquee .topnotch-track {
+		animation: topnotch-scroll 30s linear infinite;
+	}
+	.topnotch-marquee:hover .topnotch-track {
+		animation-play-state: paused;
+	}
+</style>
+
+<div class="topnotch-marquee w-full bg-[#1c1512] overflow-hidden py-2.5">
+	<div class="topnotch-track flex w-max items-center gap-10 whitespace-nowrap will-change-transform">
+
+		<div class="flex items-center gap-10 pr-10">
+			<span class="flex items-center gap-2 text-sm font-bold text-white">
+				🎁 BLACK FRIDAY <span class="text-red-500">2026</span> 🎁
+			</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+				Sonderangebote
+			</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="text-sm text-gray-300">Nur bis zum 8. Dezember!</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="text-sm font-semibold text-white">
+				Bis zu <span class="text-red-500">50&nbsp;%</span> Rabatt auf ALLES!
+			</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="text-sm text-gray-300">HP, Dell, Lenovo, Tablets, Smartphones, Zubehör u.v.m.</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="text-sm font-bold text-white">Jetzt zuschlagen und sparen!</span>
+		</div>
+
+		<div class="flex items-center gap-10 pr-10" aria-hidden="true">
+			<span class="flex items-center gap-2 text-sm font-bold text-white">
+				🎁 BLACK FRIDAY <span class="text-red-500">2026</span> 🎁
+			</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+				Sonderangebote
+			</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="text-sm text-gray-300">Nur bis zum 8. Dezember!</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="text-sm font-semibold text-white">
+				Bis zu <span class="text-red-500">50&nbsp;%</span> Rabatt auf ALLES!
+			</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="text-sm text-gray-300">HP, Dell, Lenovo, Tablets, Smartphones, Zubehör u.v.m.</span>
+			<span class="h-1 w-1 rounded-full bg-gray-600"></span>
+			<span class="text-sm font-bold text-white">Jetzt zuschlagen und sparen!</span>
+		</div>
+
+	</div>
+</div>
