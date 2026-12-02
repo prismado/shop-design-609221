@@ -26,12 +26,14 @@
 % # XX		<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3"><% $C->lbl('your_selection', $lang) %></h2>
 
 %		if ($bsk_itms->{item_count}) {
-			<p class="text-sm text-gray-600 leading-relaxed">
-				<% $bsk_itms->{item_count} %> <% $C->lbl('article', $lang) %></p>
-% #			Gute Wahl
-			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mt-3 mb-4">
-				<% $C->lbl('good_choice', $lang) %></p>
-			<div class="divide-y divide-gray-100 border border-gray-200 rounded-2xl overflow-hidden bg-white">
+			<div class="flex items-center justify-between">
+				<p class="text-sm text-gray-600 leading-relaxed">
+					<% $bsk_itms->{item_count} %> <% $C->lbl('article', $lang) %></p>
+% #				Gute Wahl
+				<p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+					<% $C->lbl('good_choice', $lang) %></p>
+			</div>
+			<div class="mt-4 divide-y divide-gray-100 border border-gray-200 rounded-2xl overflow-hidden bg-white">
 				<& basket_summary.html, bsk_itms => $bsk_itms, lang => $lang, C => $C, A => $A &>
 			</div>
 %		}
