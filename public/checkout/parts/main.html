@@ -134,9 +134,9 @@
 					.then(function (res) { return res.json(); })
 					.then(function (data) {
 						if (data.rc === 0) {
-%							# -- Aktueller Warenkorbwert: $bsk_itms->{basket_total}
 							var discount = data.perc > 0
-								? '-' + data.perc + '% – Wert: x % v. <% $bsk_itms->{basket_total} %>'
+								? '-' + data.perc + '% (CHF '
+									+ ((<% $bsk_itms->{basket_total} %>) * data.perc / 100).toFixed(2) + ')'
 								: 'CHF ' + data.amount + ' Rabatt';
 							result.textContent = discount + ' – ' + data.message;
 							result.className = 'text-sm font-medium text-green-700';
