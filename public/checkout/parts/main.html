@@ -119,10 +119,18 @@
 
 		<script>
 		(function () {
-			var input  = document.getElementById('voucher-input');
-			var btn    = document.getElementById('voucher-submit');
-			var result = document.getElementById('voucher-result');
+			var input      = document.getElementById('voucher-input');
+			var btn        = document.getElementById('voucher-submit');
+			var result     = document.getElementById('voucher-result');
+			var basketTotal = <% $bsk_itms->{basket_total} %>;
 			if (!input || !btn || !result) return;
+
+			// -- Schweizer Zahlenformat (Apostroph als 1000er-Trennzeichen), analog $C->decimal_mark().
+			function formatChf(n) {
+				var parts = n.toFixed(2).split('.');
+				parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+				return parts.join('.');
+			}
 
 			btn.addEventListener('click', function () {
 				var code = input.value.trim();
@@ -134,12 +142,20 @@
 					.then(function (res) { return res.json(); })
 					.then(function (data) {
 						if (data.rc === 0) {
+							var discountAmount = data.perc > 0
+								? basketTotal * data.perc / 100
+								: parseFloat(data.amount) || 0;
+
 							var discount = data.perc > 0
-								? '-' + data.perc + '% (CHF '
-									+ ((<% $bsk_itms->{basket_total} %>) * data.perc / 100).toFixed(2) + ')'
+								? '-' + data.perc + '% (CHF ' + discountAmount.toFixed(2) + ')'
 								: 'CHF ' + data.amount + ' Rabatt';
 							result.textContent = discount + ' – ' + data.message;
 							result.className = 'text-sm font-medium text-green-700';
+
+							var totalEl = document.getElementById('basket-total-amount');
+							if (totalEl) {
+								totalEl.textContent = formatChf(Math.max(0, basketTotal - discountAmount));
+							}
 						} else {
 							result.textContent = data.message;
 							result.className = 'text-sm font-medium text-red-600';

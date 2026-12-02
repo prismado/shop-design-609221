@@ -21,7 +21,7 @@
 % #			Total inkl. MwSt.
 			<% $C->txt('mail_total_incl_tax', $lang) %>:
 			<span class="ml-3 text-lg font-bold text-gray-900">
-				CHF <% $C->decimal_mark($total) %>
+				CHF <span id="basket-total-amount"><% $C->decimal_mark($total) %></span>
 			</span>
 		</span>
 </div>
