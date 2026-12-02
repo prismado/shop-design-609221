@@ -2,12 +2,11 @@
 	use utf8;
 	my %args = $m->caller_args(0);
 
+	my $lang    = $args{lang} || 'de';
 	my $opts    = $args{opts};
 	my $prod_id = $args{prod_id};
 	my $C       = $args{C};
 	my $A       = $args{A};
-
-	my $lang = 'de';
 </%init>
 
 % foreach my $opt_id (sort keys %$opts) {
@@ -19,12 +18,13 @@
 
 %		my $elems = $A->get_opt_details($opt_id, $lang, 0, 'ref ASC');
 		<div class="relative">
+% #			Bitte auswählen
 			<select id="opt-select-<% $opt_id %>" name="opt_<% $opt_id %>"
 				onchange="setProductOption(this, <% $opt_id %>, <% $prod_id %>)"
 				class="w-full appearance-none rounded-xl border border-gray-300 bg-white pl-4 pr-10 py-2.5
 					text-sm text-gray-800 cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-500
 					transition">
-				<option value="" disabled selected>Bitte auswählen</option>
+				<option value="" disabled selected><% $C->txt('option_choose', $lang) %></option>
 %			foreach (@$elems) {
 %				my ($id, $style, $opt_label, $desc, $ref, $amount, $stock, $det_id) = split /\t/;
 %				my $amnt_incl_vat = $A->add_vat($amount);
