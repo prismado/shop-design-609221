@@ -212,13 +212,14 @@
 		</div>
 
 
-% foreach my $d (@{$order_history->{status_recs}}) {
-%	my $text = $d->{text_hr} || $d->{xval};
-%	my $email = $C->query("select email from users where id=$d->{uid}")->[0] || '';
-	<% $C->trans_date_short($d->{created_at}) %> Status-ID <% $d->{status_id} %>: <% $d->{src} %> <% $text %>
-	<% $email %>
-	<br>
-% }
+%		foreach my $d (@{$order_history->{status_recs}}) {
+%			my $text = $d->{text_hr} || $d->{xval};
+%			my $email = $C->query("select email from users where id=$d->{uid}")->[0] || '';
+			<% $C->trans_date_short($d->{created_at}) %>
+			<code>Status-ID <% $d->{status_id} %></code> <% $d->{src} %> <% $text %>
+			<% $email %>
+			<br>
+%		}
 
 
 	</div>
