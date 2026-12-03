@@ -196,14 +196,6 @@
 			</div>
 		</div>
 
-% foreach my $d (@{$order_history->{status_recs}}) {
-%	my $text = $d->{text_hr} || $d->{xval};
-%	my $email = $C->query("select email from users where id=$d->{uid}")->[0] || '';
-	<% $C->trans_date_short($d->{created_at}) %> Status-ID <% $d->{status_id} %>: <% $d->{src} %> <% $text %>
-	<% $email %>
-	<br>
-% }
-
 % my $last_event = $track->{events}->[$#{$track->{events}}];
 % foreach (sort keys %$last_event) {
 % #  XX	XX -- <b><% $_ %></b> = <% $last_event->{$_} %><br>
@@ -218,6 +210,16 @@
 				</table>
 			</div>
 		</div>
+
+
+% foreach my $d (@{$order_history->{status_recs}}) {
+%	my $text = $d->{text_hr} || $d->{xval};
+%	my $email = $C->query("select email from users where id=$d->{uid}")->[0] || '';
+	<% $C->trans_date_short($d->{created_at}) %> Status-ID <% $d->{status_id} %>: <% $d->{src} %> <% $text %>
+	<% $email %>
+	<br>
+% }
+
 
 	</div>
 
