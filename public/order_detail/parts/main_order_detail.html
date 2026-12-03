@@ -213,7 +213,8 @@
 
 
 %	if ( defined $order_history->{status_recs} ) {
-		<h4 class="text-sm font-bold uppercase tracking-wider text-gray-400 mt-10 mb-4">Bestellverlauf</h4>
+		<h4 class="text-sm font-bold uppercase tracking-wider text-gray-400 mt-10 mb-4">
+			<% $C->lbl('order_history', $lang) %></h4>
 		<div class="rounded-2xl border border-gray-200 bg-white divide-y divide-gray-100 overflow-hidden">
 %		foreach my $d (@{$order_history->{status_recs}}) {
 %			my $text = $d->{text_hr} || $d->{xval};
