@@ -7,11 +7,19 @@
 	my $perm = $args{perm};
 	my $lang = $args{lang};
 	my $msgs = $args{msgs};
+	my $age_min = $args{age_min};
 	my $track= $args{track};
 	my $C    = $args{C};
 	my $A    = $args{A};
 
 	my $order_stmt = $A->get_order_statement(order_id => $order_id, add_vat => 1);
+
+	my $order_history; # -- 03Dec2026
+
+	if ($age_min / 60 > 12) {
+		push(@{$msgs}, "XX ist schon älter: $age_min min");
+		$order_history = $A->get_order_status(id => $order_id, role => 'customer');
+	}
 
 	# -- Lieferung nach Zürich wird vorbereitet
 	(my $delivery_prep_lbl = $C->lbl('delivery_prep_label', $lang)) =~ s/\{\{city\}\}/$order_stmt->{odat}->{deliv_city}/;
@@ -188,6 +196,11 @@
 %				}
 			</div>
 		</div>
+
+% foreach my $d (@{$order_history->{status_recs}}) {
+%	my $text = $d->{text_hr} || $d->{xval};
+	X -- <% $C->trans_date_short($d->{created_at}) %> "<% $d->{src} %>" <% $text %><br>
+% }
 
 % my $last_event = $track->{events}->[$#{$track->{events}}];
 % foreach (sort keys %$last_event) {
