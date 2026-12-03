@@ -213,15 +213,15 @@
 
 
 %	if ( defined $order_history->{status_recs} ) {
-		<h4 class="mt-10 mb-2">Bestellverlauf</h4>
-		<table clasx="">
+		<h4 class="mt-10 mb-4">Bestellverlauf</h4>
+		<table>
 %		foreach my $d (@{$order_history->{status_recs}}) {
 %			my $text = $d->{text_hr} || $d->{xval};
 %			my $email = $C->query("select email from users where id=$d->{uid}")->[0] || '';
 			<tr valign="top">
 				<td nowrap><% $C->trans_date_short($d->{created_at}) %></td>
-				<td class="pl-2"><code>Status-ID <% $d->{status_id} %></code></td>
-				<td class="pl-2"><% $d->{src} %> <% $text %> <% $email %></td>
+				<td class="pl-4"><code>Status-ID <% $d->{status_id} %></code></td>
+				<td class="pl-4"><% $d->{src} %> <% $text %> <% $email %></td>
 			</tr>
 %		}
 		</table>
