@@ -198,7 +198,7 @@
 
 % foreach my $d (@{$order_history->{status_recs}}) {
 %	my $text = $d->{text_hr} || $d->{xval};
-	X -- <% $C->trans_date_short($d->{created_at}) %> "<% $d->{src} %>" <% $text %><br>
+	<% $C->trans_date_short($d->{created_at}) %> Status-ID <% $d->{status_id} %>: <% $d->{src} %> <% $text %><br>
 % }
 
 % my $last_event = $track->{events}->[$#{$track->{events}}];
