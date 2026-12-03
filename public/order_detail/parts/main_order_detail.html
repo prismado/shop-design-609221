@@ -219,8 +219,8 @@
 %			my $email = $C->query("select email from users where id=$d->{uid}")->[0] || '';
 			<tr valign="top">
 				<td nowrap><% $C->trans_date_short($d->{created_at}) %></td>
-				<td><code>Status-ID <% $d->{status_id} %></code></td>
-				<td><% $d->{src} %> <% $text %> <% $email %></td>
+				<td class="pl-2"><code>Status-ID <% $d->{status_id} %></code></td>
+				<td class="pl-2"><% $d->{src} %> <% $text %> <% $email %></td>
 			</tr>
 %		}
 		</table>
