@@ -11092,6 +11092,9 @@
     .sm\:w-2\/5 {
       width: calc(2 / 5 * 100%);
     }
+    .sm\:w-28 {
+      width: calc(var(--spacing) * 28);
+    }
     .sm\:w-36 {
       width: calc(var(--spacing) * 36);
     }
@@ -11152,6 +11155,9 @@
     }
     .sm\:gap-3 {
       gap: calc(var(--spacing) * 3);
+    }
+    .sm\:gap-4 {
+      gap: calc(var(--spacing) * 4);
     }
     .sm\:gap-8 {
       gap: calc(var(--spacing) * 8);

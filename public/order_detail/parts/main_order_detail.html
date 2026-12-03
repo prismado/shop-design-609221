@@ -213,18 +213,28 @@
 
 
 %	if ( defined $order_history->{status_recs} ) {
-		<h4 class="mt-10 mb-4">Bestellverlauf</h4>
-		<table>
+		<h4 class="text-sm font-bold uppercase tracking-wider text-gray-400 mt-10 mb-4">Bestellverlauf</h4>
+		<div class="rounded-2xl border border-gray-200 bg-white divide-y divide-gray-100 overflow-hidden">
 %		foreach my $d (@{$order_history->{status_recs}}) {
 %			my $text = $d->{text_hr} || $d->{xval};
 %			my $email = $C->query("select email from users where id=$d->{uid}")->[0] || '';
-			<tr valign="top">
-				<td nowrap><% $C->trans_date_short($d->{created_at}) %></td>
-				<td class="pl-4"><code>Status-ID <% $d->{status_id} %></code></td>
-				<td class="pl-4"><% $d->{src} %> <% $text %> <% $email %></td>
-			</tr>
+			<div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 px-4 py-3 text-sm">
+				<span class="text-xs text-gray-400 sm:w-36 flex-shrink-0 whitespace-nowrap">
+					<% $C->trans_date_short($d->{created_at}) %>
+				</span>
+				<span class="inline-flex items-center flex-shrink-0 self-start rounded-full bg-gray-100
+						px-2.5 py-1 text-xs font-semibold text-gray-600 sm:w-28">
+					Status <% $d->{status_id} %>
+				</span>
+				<span class="text-gray-700 min-w-0">
+					<% $d->{src} %> <% $text %>
+%				if ($email) {
+					<span class="text-gray-400">&middot; <% $email %></span>
+%				}
+				</span>
+			</div>
 %		}
-		</table>
+		</div>
 %	}
 
 
