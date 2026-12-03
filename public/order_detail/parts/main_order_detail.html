@@ -213,7 +213,6 @@
 
 
 %	if ( defined $order_history->{status_recs} ) {
-		XX daten vorh.<br>
 %		foreach my $d (@{$order_history->{status_recs}}) {
 %			my $text = $d->{text_hr} || $d->{xval};
 %			my $email = $C->query("select email from users where id=$d->{uid}")->[0] || '';
