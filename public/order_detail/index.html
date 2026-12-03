@@ -57,7 +57,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Order-Detail <% $order_id %> | <% $C->{CONFIG}->{site_title} %> – Elektronik & Occasion-Geräte online kaufen</title>
+<title>Order-Detail <% $order_id %> | <% $C->{CONFIG}->{site_title} %></title>
 <meta name="description" content="ElectroNova: Elektronik, Occasion-Geräte und Zubehör mit 12 Monaten Garantie. Versand am Folge-Werktag.">
 % if ($conv_track_on) {
 %	# -- adx/manage-property.html?area=google_conv_tracking
@@ -90,6 +90,7 @@
 			order_id => $order_id,
 			perm     => $perm,
 			lang     => $lang,
+			age_min  => $age_min,
 			msgs     => \@msgs,
 			track    => $track,
 			A        => $A,
