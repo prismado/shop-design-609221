@@ -17,7 +17,7 @@
 	my $order_history; # -- 03Dec2026
 
 	if ($age_min / 60 > 12) {
-		push(@{$msgs}, "XX ist schon älter: $age_min min");
+		# XX push(@{$msgs}, "XX ist schon älter: $age_min min");
 		$order_history = $A->get_order_status(id => $order_id, role => 'customer');
 	}
 
