@@ -3,6 +3,8 @@
 
 	my %args = $m->caller_args(0);
 
+	my $C       = $args{C};
+	my $lang    = $args{lang};
 	my $email   = $args{email};
 	my $token   = $args{token} // '';
 </%init>
@@ -26,12 +28,13 @@
 							focus:outline-none focus:ring-2 focus:ring-red-500 transition">
 				</div>
 
+% #				Zugang zu Pro-Zone anfordern
 				<button type="submit" id="btn309200"
 					class="w-full mt-2 sm:w-auto inline-flex items-center justify-center bg-[#1c1512]
 						hover:bg-red-600 text-white text-sm font-semibold px-6 py-2.5 rounded-full
 						shadow transition-colors
 						disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#1c1512]">
-					<span id="btn309200-label">Zugang zu Pro-Zone anfordern</span>
+					<span id="btn309200-label"><% $C->txt('prozone_access', $lang) %></span>
 				</button>
 				</form>
 		</div>
