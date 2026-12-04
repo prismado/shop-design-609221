@@ -122,7 +122,7 @@
 		</div>
 
 		<div id="prozone-zone-inactive" class="<% $token_id ? 'hidden' : '' %>">
-			<& inc_prozone_user_input.html, email => $email, token => $token &>
+			<& inc_prozone_user_input.html, lang => $lang, email => $email, token => $token, C => $C &>
 		</div>
 
 %	if ($ENV{NODE_ENV} ne 'production' && !$token_id) {
