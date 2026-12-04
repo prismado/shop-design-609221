@@ -15,7 +15,8 @@
 % #				Zugang anfordern
 				<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">
 					<% $C->lbl('request_access', $lang) %></h2>
-				<p class="text-sm text-gray-500 mb-6 sm:min-h-10">Wir prüfen Ihre Anfrage und melden uns zeitnah.</p>
+% #				Wir prüfen Ihre Anfrage und melden uns zeitnah
+				<p class="text-sm text-gray-500 mb-6 sm:min-h-10"><% $C->lbl('reviewing_your_request', $lang) %></p>
 
 				<form method="post" onsubmit="event.preventDefault(); sendProzoneRequest(this);">
 				<input type="hidden" name="bGo" value="1">
