@@ -14,7 +14,7 @@
 	my $id = $cgi->param('id') + 0;
 	my $sid = $C->getSID(); # -- Important
 
-	my ($rc, $msg) = $A->add2basket_details(
+	my ($rc, $msg) = $A->add2basket_details( # -- msg: Safe-property E310151-1
 		id    => $id,
 		count => 1,
 		lang  => $lang,
@@ -34,5 +34,5 @@
 {
   "rc": <% $rc || 0 %>,
   "img": "<% $thumb %>",
-  "message": "<% $msg || 'n/a' %>, SID <% $C->{sid} %>"
+  "message": "<% $msg || 'n/a' %>"
 }
