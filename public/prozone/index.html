@@ -30,7 +30,8 @@
 	my $msg_type     = 'warning';
 	my $company_id   = 0;
 	my $token_id     = $C->getSessData('token_id') // 0;
-	my $msg          = $token_id ? '' : 'Der Zugang zum PRO-Bereich ist ausschliesslich für berechtigte Benutzer vorbehalten.';
+	my $msg          = $token_id ? '' : $C->txt('prozone_intro', $lang);
+	# XXX my $msg          = $token_id ? '' : 'Der Zugang zum PRO-Bereich ist ausschliesslich für berechtigte Benutzer vorbehalten.';
 	my $company_name = '';
 
 	if ($leave) {
