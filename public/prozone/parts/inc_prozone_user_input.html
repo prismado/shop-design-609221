@@ -45,7 +45,8 @@
 % #				Haben Sie bereits ein Token?
 				<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">
 					<% $C->lbl('already_have_a_token', $lang) %></h2>
-				<p class="text-sm text-gray-500 mb-6 sm:min-h-10">Geben Sie Ihr PRO-Zone-Token ein, um direkt fortzufahren.</p>
+% #				Geben Sie Ihr PRO-Zone-Token ein, um direkt fortzufahren
+				<p class="text-sm text-gray-500 mb-6 sm:min-h-10"><% $C->lbl('enter_prozone_token', $lang) %></p>
 
 				<form method="post" action="/prozone/">
 				<div class="mb-4">
