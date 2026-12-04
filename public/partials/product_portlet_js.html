@@ -11,6 +11,7 @@
 function addProductToBasket(el, prodId) {
 	var body = new URLSearchParams();
 	body.set('id', prodId);
+	body.set('lang', '<% $lang %>');
 
 	fetch('/dyn/add-to-basket.html', { method: 'POST', body: body })
 		.then(function (res) { return res.json(); })
