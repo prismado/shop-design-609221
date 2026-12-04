@@ -7,12 +7,13 @@
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
 
-	my $lang = 'de';
+	# XXX my $lang = 'de';
 
 	my $cgi = $C->{CGI};
 
-	my $id = $cgi->param('id') + 0;
-	my $sid = $C->getSID(); # -- Important
+	my $lang = $cgi->param('lang') || 'de';
+	my $id   = $cgi->param('id') + 0;
+	my $sid  = $C->getSID(); # -- Important
 
 	my ($rc, $msg) = $A->add2basket_details( # -- msg: Safe-property E310151-1
 		id    => $id,
