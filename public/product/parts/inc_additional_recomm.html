@@ -18,6 +18,7 @@
 </%init>
 <p><% $C->lbl('additional_recomm', $lang) %></p>
 
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-4">
 % while(my $r = $sth->fetch()) {
 %	my $p = $A->get_product_v2(id => $r->[0], public => 1, opts => 1);
 %	next if $r->[0] == $id;
@@ -25,3 +26,4 @@
 %	last if ++$counter > 3;
 	<& ../partials/product_portlet.html, id => $r->[0], prod => $p, A => $A, C => $C &>
 % }
+</div>
