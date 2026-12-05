@@ -14,6 +14,7 @@
 	my $q      = $cgi->param('q'); # -- 18Jun2024: Filter string for where clause "wcl"
 	my $chk    = $cgi->param('chk'); # -- 15Feb2024
 	my $omit   = $cgi->param('omit'); # -- 16Feb2024
+	my $compact= $cgi->param('compact') // 0; # -- 03Dec2026
 	my $theme  = $cgi->param('theme'); # -- 18Feb2024
 
 	# XXX my $debug = $C->getSessData('debug') || 0;
@@ -114,6 +115,7 @@
 					<div class="col-12 mb-3">
 						<div class="portlet">
 							<& _includes/show.html, mdata=>$mdata, macro=>$macro, fil=>$fil, q=>$q, chk=>$chk, chv=>$chv,
+								compact => $compact,
 								body_macro_name=>$body_macro_name, body_macro=>$body_macro,
 								omit=>$omit, theme=>$theme, C=>$C, A=>$A, perm=>$perm, debug=>$debug &>
 						</div>
