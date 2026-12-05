@@ -9,6 +9,7 @@
 	my $q     = $args{q};
 	my $omit  = $args{omit}; # -- Comma-separated
 	my $theme = $args{theme};
+	my $compact = $args{compact}; # -- 03Dec2026
 	my $debug = $args{debug};
 	my $perm  = $args{perm};
 
@@ -20,7 +21,9 @@
 <div class="portlet-body">
 %	if ($mdata->{type} eq 'DataTable') {
 		<prism-datatable table="<% $table %>" macro="<% $args{macro} %>" dt_ver="1.10.18" theme="<% $theme %>"
-			debug="<% $debug %>" fil="<% $C->uri_esc($fil) %>" q="<% $C->uri_esc($q) %>" omit="<% $omit %>" role="admin"></prism-datatable>
+			debug="<% $debug %>" fil="<% $C->uri_esc($fil) %>" q="<% $C->uri_esc($q) %>" omit="<% $omit %>"
+			compact="<% $compact %>" role="admin">
+		</prism-datatable>
 %	}
 
 %	if ($args{body_macro_name}) {
