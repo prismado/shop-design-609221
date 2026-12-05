@@ -9,6 +9,7 @@
 	my $result = $args{result};
 	my $C      = $args{C};
 	my $A      = $args{A};
+	my $prod_sort = $args{prod_sort} // '';
 	my $categ_pic = $args{categ_pic};
 
 	my $categ_desc = $C->txt("_categ_desc_$id", $lang);
@@ -44,6 +45,7 @@
 		</h2>
 %		if ($args{rows} > 1) {
 		<div class="text-xs">
+%			# -- Value of `$prod_sort`: 'price DESC' or 'price ASC' or ''
 			<a href="#!" onclick="event.preventDefault(); sortProducts('price DESC')">Preis hoch</a> &ndash;
 			<a href="#!" onclick="event.preventDefault(); sortProducts('price ASC')">Preis niedrig</a>
 		</div>
