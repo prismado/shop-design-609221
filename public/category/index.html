@@ -28,12 +28,12 @@
 		from	vproducts
 		where	cat_id=$id and lang='$lang' and `count` > 0 and `condition` != 'IN'
 			and campaign_id=0
-		limit	1000~;
+		limit	250~;
 	$stmt = qq~
 		select	id
 		from	vproducts
 		where	cat_id=$id and lang='de' and `count` > 0
-		limit	1000~ if $token_id;
+		limit	250~ if $token_id;
 
 	my $sth = $C->{dbh}->prepare($stmt);
 	   $sth->execute();
