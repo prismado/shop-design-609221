@@ -16,7 +16,8 @@
 
 	my $counter = 0;
 </%init>
-<p><% $C->lbl('additional_recomm', $lang) %></p>
+<h2 class="text-lg font-bold text-gray-900 mt-8 pt-6 border-t border-gray-200">
+	<% $C->lbl('additional_recomm', $lang) %></h2>
 
 <div class="divide-y divide-gray-100 mt-4">
 % while(my $r = $sth->fetch()) {
