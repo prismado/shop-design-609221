@@ -10,12 +10,13 @@
 	my $A      = $args{A};
 
 	my $sth = $C->{dbh}->prepare(
-		"select product_id, id from products2categ where cat_id IN ($prod->{cat_ids}) order by 2 DESC limit 3");
+		"select product_id, id from products2categ where cat_id IN ($prod->{cat_ids}) order by 2 DESC limit 10");
 	   $sth->execute();
 </%init>
 <p><% $C->lbl('additional_recomm', $lang) %></p>
 
 % while(my $r = $sth->fetch()) {
 %	my $p = $A->get_product_v2(id => $r->[0], public => 1);
-	<& ../partials/product_portlet.html, id => $p->{id}, prod => $p, A => $A, C => $C &>
+	XX <% $p->{_rc} %><br>
+	<& ../partials/product_portlet.html, id => $r->[0], prod => $p, A => $A, C => $C &>
 % }
