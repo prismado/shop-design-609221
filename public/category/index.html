@@ -12,6 +12,8 @@
 	my $cgi       = $C->{CGI};
 	my $id        = $cgi->param('id') + 0;
 	my $cat_label = $C->query("select label from categories where id=$id and lang='$lang'")->[0] || "n/a ($lang)";
+	my $categ_pic = -e "$C->{CONFIG}->{DOCUMENT_ROOT}/produkte/categ_pic_$id\.webp"
+				? "/produkte/categ_pic_$id\.webp" : '/assets/images/banner/banner-612053.webp'; # -- 05Dec2026
 
 	my $stmt = qq~
 		select	id
@@ -80,6 +82,7 @@
 			id        => $id,
 			lang      => $lang,
 			cat_label => $cat_label,
+			categ_pic => $categ_pic,
 			result    => \@result,
 			rows      => $sth->rows(),
 			C         => $C,
