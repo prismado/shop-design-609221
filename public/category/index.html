@@ -21,6 +21,8 @@
 		$categ_pic = "/produkte/categ_pic_$id\.webp";
 	}
 
+	my $prod_sort = $C->getSessData('_prod_sort') // '';
+
 	my $stmt = qq~
 		select	id
 		from	vproducts
@@ -54,7 +56,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kategorie <% $id %> | <% $C->{CONFIG}->{site_title} %> – Elektronik & Occasion-Geräte online kaufen</title>
+<title><% $prod_sort %> qqq Kategorie <% $id %> | <% $C->{CONFIG}->{site_title} %> – Elektronik & Occasion-Geräte online kaufen</title>
 <meta name="description" content="ElectroNova: Elektronik, Occasion-Geräte und Zubehör mit 12 Monaten Garantie. Versand am Folge-Werktag.">
 % if ($conv_track_on) {
 %	# -- adx/manage-property.html?area=google_conv_tracking
