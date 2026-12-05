@@ -34,13 +34,9 @@
 		4 => 'bg-green-50 text-green-700',
 	);
 
-	my $sth = $C->{dbh}->prepare(qq~
-		select	SUBSTR(xkey, 15, 10), xval
-		from	users_details
-		where	user_id=$perm->{uid} and xkey like 'wishlist_prod_%'
-		limit	9999
-	~);
-	$sth->execute() or $m->out("Err $DBI::errstr<hr>");
+	# XXX my $sth = $C->{dbh}->prepare(qq~
+	# XXX ~);
+	# XXX $sth->execute() or $m->out("Err $DBI::errstr<hr>");
 
 	my $last_order_date = $C->query("select instime from orders where uid=$perm->{uid} order by id desc limit 1")->[0];
 </%init>
