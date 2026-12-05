@@ -12,6 +12,7 @@
 	my $fil      = $cgi->param('fil'); # -- Filter 16Feb2024
 	my $omit     = $cgi->param('omit'); # -- 16Feb2024
 	my $theme    = $cgi->param('theme');
+	my $compact  = $cgi->param('compact') // 0; # -- 03Dec2026
 	my $debug    = $cgi->param('debug');
 
 	my $mdata = $C->prism_get_macro_param(macro=>$macro);
@@ -97,7 +98,7 @@ $(document).ready(function() {
 			},
 			"sSearchPlaceholder": "Suchbegriff oder Kunden-Nr"
 	},
-	"ajax": "_ajax/server_processing_generic.html?table=<% $table %>&q=<% $q %>&fil=<% $fil %>&macro=<% $macro %>&omit=<% $omit %><% $debug ? "&debug=$debug" : '' %>",
+	"ajax": "_ajax/server_processing_generic.html?table=<% $table %>&q=<% $q %>&fil=<% $fil %>&macro=<% $macro %>&omit=<% $omit %>&compact=<% $compact %><% $debug ? "&debug=$debug" : '' %>",
 	"order": []
     } );
 <%doc>
