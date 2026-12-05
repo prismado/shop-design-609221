@@ -24,6 +24,7 @@
 %	my $p = $A->get_product_v2(id => $r->[0], public => 1, opts => 1);
 %	next if $r->[0] == $id;
 %	next if $p->{_rc};
+%	next if $p->{campaign_id};
 %	last if ++$counter > 3;
 	<& ../partials/product_portlet_hor.html, id => $r->[0], prod => $p, A => $A, C => $C &>
 % }
