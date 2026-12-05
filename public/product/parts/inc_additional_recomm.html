@@ -19,6 +19,7 @@
 % while(my $r = $sth->fetch()) {
 %	my $p = $A->get_product_v2(id => $r->[0], public => 1);
 %	next if $r->[0] == $id;
-	XX <% $p->{_rc} %><br>
+%	next if $p->{_rc};
+% # XXX	XX <% $p->{_rc} %><br>
 	<& ../partials/product_portlet.html, id => $r->[0], prod => $p, A => $A, C => $C &>
 % }
