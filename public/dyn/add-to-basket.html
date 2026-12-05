@@ -7,8 +7,6 @@
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
 
-	# XXX my $lang = 'de';
-
 	my $cgi = $C->{CGI};
 
 	my $lang = $cgi->param('lang') || 'de';
