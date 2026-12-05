@@ -13,6 +13,8 @@
 	my $sth = $C->{dbh}->prepare(
 		"select product_id, id from products2categ where cat_id IN ($prod->{cat_ids}) order by 2 DESC limit 10");
 	   $sth->execute();
+
+	my $counter = 0;
 </%init>
 <p><% $C->lbl('additional_recomm', $lang) %></p>
 
@@ -20,5 +22,6 @@
 %	my $p = $A->get_product_v2(id => $r->[0], public => 1, opts => 1);
 %	next if $r->[0] == $id;
 %	next if $p->{_rc};
+%	last if ++$counter > 3;
 	<& ../partials/product_portlet.html, id => $r->[0], prod => $p, A => $A, C => $C &>
 % }
