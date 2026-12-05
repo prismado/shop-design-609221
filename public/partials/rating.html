@@ -34,11 +34,11 @@
 }
 </style>
 
-<div class="float-right mr-4 hidden-sm-down">
-	<a href="https://www.google.com/storepages?q=auctionline.ch&c=CH&so=NEWEST" target="_blank" class="text-dark">
-	<div class="w-full"><img alt="Google-Bewertung" title="Google-Bewertung" src="/assets/images/logo/Google-506-242.svg"> <% $cur_rating %>
-		<span class="star-wrapper full-stars">★★★★</span>
-		<span class="star-wrapper half-star" style="margin-left:-3px">★</span>
-	</div>
-	</a>
-</div>
+<a href="https://www.google.com/storepages?q=auctionline.ch&c=CH&so=NEWEST" target="_blank"
+		class="flex items-center gap-1.5 hover:text-neutral-900 transition">
+	<img src="/assets/images/logo/Google-506-242.svg" alt="Google-Bewertung" title="Google-Bewertung"
+		class="h-4 w-auto flex-shrink-0">
+	<span><% $cur_rating %></span>
+	<span class="star-wrapper full-stars">★★★★</span>
+	<span class="star-wrapper half-star" style="margin-left:-3px">★</span>
+</a>
