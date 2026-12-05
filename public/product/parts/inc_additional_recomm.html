@@ -9,7 +9,8 @@
 	my $C      = $args{C};
 	my $A      = $args{A};
 
-	my $sth = $C->{dbh}->prepare("select product_id from products2categ where cat_id IN ($prod->{cat_ids}) limit 3");
+	my $sth = $C->{dbh}->prepare(
+		"select product_id, id from products2categ where cat_id IN ($prod->{cat_ids}) order by 2 DESC limit 3");
 	   $sth->execute();
 </%init>
 <p><% $C->lbl('additional_recomm', $lang) %></p>
