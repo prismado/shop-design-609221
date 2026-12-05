@@ -7,14 +7,14 @@
 	my $perm   = $args{perm};
 	my $lang   = $args{lang};
 	my $C      = $args{C};
+	my $A      = $args{A};
 
 	my $sth = $C->{dbh}->prepare("select product_id from products2categ where cat_id IN ($prod->{cat_ids}) limit 3");
 	   $sth->execute();
 </%init>
 <p><% $C->lbl('additional_recomm', $lang) %></p>
 
-XX <% $prod->{cat_ids} %><br>
-
 % while(my $r = $sth->fetch()) {
-	XX <% $r->[0] %><br>
+%	my $p = $A->get_product_v2(id => $r->[0], public => 1);
+	XX <% $p->{title} %><br>
 % }
