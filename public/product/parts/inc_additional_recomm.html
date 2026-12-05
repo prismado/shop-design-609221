@@ -1,0 +1,12 @@
+<%init>
+	use utf8;
+
+	my %args = $m->caller_args(0);
+
+	my $id     = $args{id};
+	my $perm   = $args{perm};
+	my $lang   = $args{lang};
+	my $C      = $args{C};
+</%init>
+<p><% $C->lbl('additional_recomm', $lang) %></p>
+QQQ ID <% $id %>
