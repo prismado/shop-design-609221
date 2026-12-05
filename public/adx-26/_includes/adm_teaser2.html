@@ -32,7 +32,8 @@
 		$dbh->do(qq~insert into teaser (prod_id, xtext) VALUES (0, '')~) or $m->out("ERR $DBI::errstr<br>");
 		my $db_id = $C->query('select LAST_INSERT_ID()')->[0];
 		my $rc = copy $upload_tempfilename, "$ENV{DOCUMENT_ROOT}/img_slides/s$db_id\.jpg" or $m->out("ERR $!<br>");
-		$m->redirect("adm_edit_teaser.html?id=$db_id");
+		$m->redirect("teaser.html?id=$db_id");
+		# XXX $m->redirect("adm_edit_teaser.html?id=$db_id");
 	}
 	elsif ($updID) {
 		my $id = $cgi->param('id');
