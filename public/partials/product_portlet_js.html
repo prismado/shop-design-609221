@@ -18,7 +18,8 @@ function addProductToBasket(el, prodId) {
 		.then(function (data) {
 			if (data.rc === 0) {
 % #				Der Artikel wurde hinzugefügt
-				showToast(true, '<% $C->lbl('item_added', $lang) %>', 4000, data.img, '/basket');
+				showToast(true, '<% $C->lbl('item_added', $lang) %><br><% $C->txt('to_basket', $lang) %>',
+							5000, data.img, '/basket');
 
 				// -- Zähler & Mini-Basket-Cache aus derselben Quelle (fetchCartInfo, siehe
 				//    partials/header.html) aktuell halten, statt den Badge lokal hochzuzählen
