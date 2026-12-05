@@ -24,6 +24,7 @@
 	my $macro     = $cgi->param('macro');
 	my $fil       = $cgi->param('fil');
 	my $debug     = $cgi->param('debug') + 0;
+	my $compact   = $cgi->param('compact') // 0; # -- 03Dec2026
 
 	my $mdata = $C->prism_get_macro_param(macro=>$macro);
 	foreach (split /,/, $cgi->param('omit')) {
@@ -128,6 +129,10 @@
 				$val = qq~<span class="$mdata->{para}->{"db_col_$db_cols[$i]\_class"}">$val</span>~;
 			}
 
+			if (length($val) > 130 && $compact) { # -- 03Dec2026
+				$val = $C->shorten_title($val, 130);
+				$val =~ s/\</\&lt;/g;
+			}
 			push(@row, $val);
 		}
 		push(@json, \@row);
