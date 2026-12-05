@@ -12,8 +12,14 @@
 	my $cgi       = $C->{CGI};
 	my $id        = $cgi->param('id') + 0;
 	my $cat_label = $C->query("select label from categories where id=$id and lang='$lang'")->[0] || "n/a ($lang)";
-	my $categ_pic = -e "$C->{CONFIG}->{DOCUMENT_ROOT}/produkte/categ_pic_$id\.webp"
-				? "/produkte/categ_pic_$id\.webp" : '/assets/images/banner/banner-612053.webp'; # -- 05Dec2026
+
+	my $categ_pic = '/assets/images/banner/banner-612053.webp';
+	if (-e "$C->{CONFIG}->{DOCUMENT_ROOT}/produkte/categ_pic_$id\.avif") {
+		$categ_pic = "/produkte/categ_pic_$id\.avif";
+	}
+	elsif (-e "$C->{CONFIG}->{DOCUMENT_ROOT}/produkte/categ_pic_$id\.webp") {
+		$categ_pic = "/produkte/categ_pic_$id\.webp";
+	}
 
 	my $stmt = qq~
 		select	id
@@ -85,6 +91,7 @@
 			categ_pic => $categ_pic,
 			result    => \@result,
 			rows      => $sth->rows(),
+			perm      => $perm,
 			C         => $C,
 			A         => $A
 		&>
