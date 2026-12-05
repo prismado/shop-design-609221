@@ -8704,8 +8704,8 @@
   .h-px {
     height: 1px;
   }
-  .max-h-36 {
-    max-height: calc(var(--spacing) * 36);
+  .max-h-24 {
+    max-height: calc(var(--spacing) * 24);
   }
   .max-h-64 {
     max-height: calc(var(--spacing) * 64);
