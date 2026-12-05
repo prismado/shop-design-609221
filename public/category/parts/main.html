@@ -10,6 +10,9 @@
 	my $C      = $args{C};
 	my $A      = $args{A};
 	my $categ_pic = $args{categ_pic};
+
+	my $categ_desc = $C->txt("_categ_desc_$id", $lang);
+	   $categ_desc = $C->txt('sub_slogan', $lang) if $categ_desc =~ /^\* .+/;
 </%init>
 
 	<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
@@ -36,7 +39,7 @@
 %				}
 			</p>
 			<h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2"><% $args{cat_label} %></h1>
-			<p class="text-xs"><% $C->txt("_categ_desc_$id", $lang) %></p>
+			<p class="text-xs"><% $categ_desc %></p>
 		</div>
 	</div>
 
