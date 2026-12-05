@@ -30,6 +30,7 @@
 % }
 
 % unless ($counter) {
-	<p><% $C->lbl('daily_offers', $lang) %></p>
+%	my $daily_offer_cat_id = $A->get_daily_offer_categ()->{id};
+	<p><a href="/category/?id=16&frnd=daily-offer"><% $C->lbl('daily_offers', $lang) %></a></p>
 % }
 </div>
