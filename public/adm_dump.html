@@ -17,8 +17,9 @@
 	my $table  = $cgi->param('table');
 
 	if ($action eq 'dump') {
-		my $cmd = "mysqldump --no-create-info -u apache $ENV{db_name} -p$ENV{db_pass} $table > /tmp/zz_trash_$table\.sql 2>/tmp/zz_trash_$table\.err";
-		system($cmd) && print STDERR "ERR $!\n";
+		my $cmd = "mysqldump --no-create-info -h $ENV{db_host} -u apache $ENV{db_name} -p$ENV{db_pass} $table > /tmp/zz_trash_$table\.sql 2>/tmp/zz_trash_$table\.err";
+		system("mysql_enable_utf8mb4=1 mysql_enable_utf8=1 $cmd") && print STDERR "ERR $!\n";
+		# XXX system($cmd) && print STDERR "ERR $!\n";
 	}
 	elsif ($action eq 'restore-now') {
 		my $errstr = '';
@@ -38,11 +39,12 @@
 		else {
 			$C->log(msg=>"WARN: Going to restore $table ($bytes bytes of data)", importance=>1);
 
-			my $cmd = qq~echo "TRUNCATE $table" | mysql -u apache $ENV{db_name} -p$ENV{db_pass}~;
+			# XXX my $cmd = qq~echo "TRUNCATE $table" | mysql -u apache $ENV{db_name} -p$ENV{db_pass}~;
+			my $cmd = qq~echo "TRUNCATE $table" | mysql -u apache -h $ENV{db_host} $ENV{db_name} -p$ENV{db_pass}~;
 			system($cmd) && print STDERR "ERR $!\n";
 
-			$cmd = "mysql -u apache $ENV{db_name} -p$ENV{db_pass} < /tmp/zz_trash_$table\.txt 2>/tmp/zz_trash_$table\.err";
-			system($cmd) && print STDERR "ERR $!\n";
+			$cmd = "mysql -u apache -h $ENV{db_host} $ENV{db_name} -p$ENV{db_pass} < /tmp/zz_trash_$table\.txt 2>/tmp/zz_trash_$table\.err";
+			system("mysql_enable_utf8mb4=1 mysql_enable_utf8=1 $cmd") && print STDERR "ERR $!\n";
 		}
 	}
 
@@ -52,7 +54,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Admin Dump | <% $C->{CONFIG}->{site_title} %></title>
+<title>Admin Dump / Export | <% $C->{CONFIG}->{site_title} %></title>
 <&_includes/header_meta_theme.html&>
 </head>
 <&_includes/meta_top.html&>
