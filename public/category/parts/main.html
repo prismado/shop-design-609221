@@ -44,8 +44,8 @@
 		</h2>
 %		if ($args{rows} > 1) {
 		<div class="text-xs">
-			<a href="#!?/dyn/sort-order.html?sort=price+DESC">Preis hoch</a> &ndash;
-			<a href="#!?/dyn/sort-order.html?sort=price+ASC">Preis niedrig</a>
+			<a href="#!" onclick="event.preventDefault(); sortProducts('price DESC')">Preis hoch</a> &ndash;
+			<a href="#!" onclick="event.preventDefault(); sortProducts('price ASC')">Preis niedrig</a>
 		</div>
 %		}
 	</div>
@@ -61,3 +61,20 @@
 			<& ../../partials/product_portlet.html, id => $d->{id}, prod => $d, A => $A, C => $C &>
 %		}
 	</div>
+
+	<script>
+		// Sortierung ("Preis hoch"/"Preis niedrig") — wird in der Session gespeichert
+		// (dyn/sort-order.html), daher danach ein frischer GET-Request statt clientseitigem Re-Sort.
+		function sortProducts(sort) {
+			var body = new URLSearchParams();
+			body.set('sort', sort);
+
+			fetch('/dyn/sort-order.html', { method: 'POST', body: body })
+				.then(function () {
+					location.href = location.href;
+				})
+				.catch(function () {
+					showToast(false, 'Sortierung konnte nicht übernommen werden.');
+				});
+		}
+	</script>
