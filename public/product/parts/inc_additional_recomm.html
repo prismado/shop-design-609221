@@ -11,7 +11,7 @@
 	my $A      = $args{A};
 
 	my $sth = $C->{dbh}->prepare(
-		"select product_id, id from products2categ where cat_id IN ($prod->{cat_ids}) order by 2 DESC limit 10");
+		"select DISTINCT product_id from products2categ where cat_id IN ($prod->{cat_ids}) order by 1 DESC limit 10");
 	   $sth->execute();
 
 	my $counter = 0;
