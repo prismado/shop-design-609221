@@ -1,0 +1,80 @@
+<%init>
+	use ScreenPoint::Core;
+	use ScreenPoint::Auctionline;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+	my $A = ScreenPoint::Auctionline->new( $C );
+
+	unless ($C->is_admin()) {
+		$C->redir('/signin.html');
+	}
+
+	my $cgi = $C->{CGI};
+	my $UID = $C->getUID();
+	my $license = $C->get_license();
+
+	my $action = $cgi->param('action');
+	my $table  = $cgi->param('table');
+
+	if ($action eq 'dump') {
+		my $cmd = "mysqldump --no-create-info -u apache $ENV{db_name} -p$ENV{db_pass} $table > /tmp/zz_trash_$table\.sql 2>/tmp/zz_trash_$table\.err";
+		system($cmd) && print STDERR "ERR $!\n";
+	}
+	elsif ($action eq 'restore-now') {
+		my $errstr = '';
+		open(F, ">/tmp/zz_trash_$table\.txt") or ($errstr = $!);
+		print F $cgi->param('data');
+		close(F);
+
+		if ($errstr) {
+			$m->out("<span style='color:red; font-weight:bold'>ERROR $errstr</span><br>");
+		}
+
+		my $bytes = -s "/tmp/zz_trash_$table\.txt";
+
+		if ($bytes < 500) {
+			$C->log(msg=>"ERROR: Not going to restore $table ($bytes bytes of data)", importance=>1);
+		}
+		else {
+			$C->log(msg=>"WARN: Going to restore $table ($bytes bytes of data)", importance=>1);
+
+			my $cmd = qq~echo "TRUNCATE $table" | mysql -u apache $ENV{db_name} -p$ENV{db_pass}~;
+			system($cmd) && print STDERR "ERR $!\n";
+
+			$cmd = "mysql -u apache $ENV{db_name} -p$ENV{db_pass} < /tmp/zz_trash_$table\.txt 2>/tmp/zz_trash_$table\.err";
+			system($cmd) && print STDERR "ERR $!\n";
+		}
+	}
+
+	$r->content_type("text/html; charset=utf-8");
+</%init>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin Dump | <% $C->{CONFIG}->{site_title} %></title>
+<&_includes/header_meta_theme.html&>
+</head>
+<&_includes/meta_top.html&>
+<!--[if (gt IE 9)|!(IE)]><!-->
+<body class="">
+<!--<![endif]-->
+<&_includes/adm_navbar.html, C => $C, UID => $UID&>
+<&_includes/dashboard_mainmenu_hor.html, C => $C&>
+<div id="sidebar-nav"><& _includes/dashboard_sidebar_nav.html, license=>$license, C=>$C &></div>
+
+<div class="content">
+	<div class="container-fluid">
+	    <div class="row-fluid">
+	<& _includes/adm_dump.html, C=>$C, A=>$A, action=>$action, table=>$table &>
+	<& _includes/footer2.html, C=>$C &>
+	    </div>
+	</div>
+</div>
+
+<&_includes/meta_bootstrap_bottom.html&>
+</body>
+</html>
+<%doc>
+	__METACLONING__
+</%doc>
