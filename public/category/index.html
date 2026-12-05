@@ -23,20 +23,25 @@
 
 	my $prod_sort = $C->getSessData('_prod_sort') // '';
 
+	my $order_by = 'ORDER BY price ASC'  if $prod_sort eq 'price ASC';
+	   $order_by = 'ORDER BY price DESC' if $prod_sort eq 'price DESC';
+
 	my $stmt = qq~
 		select	id
 		from	vproducts
 		where	cat_id=$id and lang='$lang' and `count` > 0 and `condition` != 'IN'
 			and campaign_id=0
+		$order_by
 		limit	250~;
 	$stmt = qq~
 		select	id
 		from	vproducts
 		where	cat_id=$id and lang='de' and `count` > 0
+		$order_by
 		limit	250~ if $token_id;
 
 	my $sth = $C->{dbh}->prepare($stmt);
-	   $sth->execute();
+	   $sth->execute() or $m->out('<big>Error E612052</big><hr>');
 
 	my @result = ();
 	while(my $r = $sth->fetch()) {
