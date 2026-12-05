@@ -9,6 +9,7 @@
 	my $result = $args{result};
 	my $C      = $args{C};
 	my $A      = $args{A};
+	my $categ_pic = $args{categ_pic};
 </%init>
 
 	<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
@@ -16,7 +17,7 @@
 		<!-- Kategoriebild + Beschreibung -->
 		<div>
 % #			<img src="https://placehold.co/600x200/d8d8d8/a8a8a8?text=Kein%0ABild"
-			<img src="/assets/images/banner/banner-612053.webp"
+			<img src="<% $categ_pic %>"
 				class="w-full max-h-24 rounded-2xl object-cover border border-gray-200 bg-white"
 				loading="lazy">
 
