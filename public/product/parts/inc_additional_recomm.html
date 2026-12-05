@@ -27,4 +27,8 @@
 %	last if ++$counter > 3;
 	<& ../partials/product_portlet_hor.html, id => $r->[0], prod => $p, A => $A, C => $C &>
 % }
+
+% unless ($counter) {
+	<p>Keine</p>
+% }
 </div>
