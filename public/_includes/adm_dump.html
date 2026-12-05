@@ -11,15 +11,15 @@
 	my $err = \$empty;
 
 	if ($args{action} eq 'dump') {
-		$err  = $C->slurp_file("/tmp/zz_trash_$args{table}.err", "unlink=1");
-		$data = $C->slurp_file("/tmp/zz_trash_$args{table}.sql", "encode_amp=1");
+		$err  = $C->slurp_file_v2("/tmp/zz_trash_$args{table}.err", "unlink=1");
+		$data = $C->slurp_file_v2("/tmp/zz_trash_$args{table}.sql", "encode_amp=1");
 	}
 	elsif ($args{action} eq 'restore-now') {
 		$err = $C->slurp_file("/tmp/zz_trash_$args{table}.err", "unlink=1");
 	}
 </%init>
 <div style="margin-top:20px" class="pull-right">
-	Host: <% $C->getOwnHostname() %>
+	Host: <% $C->getOwnHostname() %> &middot; DB Host: <% $ENV{db_host} %>
 </div>
 % if ($args{action} =~ /^restore/) {
 	<h2>Restore Table</h2>
