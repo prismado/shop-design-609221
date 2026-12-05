@@ -13,7 +13,6 @@
 
 	my $weekday         = $C->map_weekday_de( $C->get_weekday(date => $C->now(7)) );
 	my $daily_title     = "am $weekday";
-	# XXX my $daily_offer_cid = $A->get_daily_offer_categ()->{id};
 
 	# -- Aktiv-Status für "Über uns" (statische Seiten ohne Kategorie-ID), analog zur
 	# Kategorie-Logik oben: erstes Pfadsegment der aktuellen Seite (z. B. "about/index" -> "about").
@@ -89,7 +88,8 @@
 				</div>
 %			}
 %			else {
-				<a href="/category/?id=<% $cid_elem %>&frnd=<% $url_frndly %>" data-cat-id="<% $cid_elem %>"
+% # XX				<a href="/category/?id=<% $cid_elem %>&frnd=<% $url_frndly %>" data-cat-id="<% $cid_elem %>"
+				<a href="/products/<% $url_frndly %>/<% $cid_elem %>" data-cat-id="<% $cid_elem %>"
 % 					if (!$is_main_cat) {
 						data-parent-id="<% $parent_id %>"
 % 					}
