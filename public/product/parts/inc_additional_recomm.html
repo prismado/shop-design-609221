@@ -18,7 +18,7 @@
 </%init>
 <p><% $C->lbl('additional_recomm', $lang) %></p>
 
-<div class="divide-y divide-gray-100 mt-4 max-w-xl">
+<div class="divide-y divide-gray-100 mt-4">
 % while(my $r = $sth->fetch()) {
 %	my $p = $A->get_product_v2(id => $r->[0], public => 1, opts => 1);
 %	next if $r->[0] == $id;
