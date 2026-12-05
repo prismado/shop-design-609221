@@ -24,6 +24,7 @@
 %	next if $r->[0] == $id;
 %	next if $p->{_rc};
 %	last if ++$counter > 3;
-	<& ../partials/product_portlet.html, id => $r->[0], prod => $p, A => $A, C => $C &>
+	<& ../partials/product_portlet_hor.html, id => $r->[0], prod => $p, A => $A, C => $C &>
+% # XX	<& ../partials/product_portlet.html, id => $r->[0], prod => $p, A => $A, C => $C &>
 % }
 </div>
