@@ -42,10 +42,12 @@
 		<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400">
 			<% $args{rows} || 'Keine' %> <% $C->lbl('products', $lang) %>
 		</h2>
+%		if ($args{rows} > 1) {
 		<div class="text-xs">
 			<a href="#!">Preis hoch</a> &ndash;
 			<a href="#!">Preis niedrig</a>
 		</div>
+%		}
 	</div>
 
 %	unless ($args{rows}) {
