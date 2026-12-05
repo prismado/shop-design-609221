@@ -55,8 +55,9 @@
 	</div>
 
 %	unless ($args{rows}) {
-		<div>
-			<p>Derzeit sind alle Artikel in dieser Kategorie ausverkauft.</p>
+		<div class="mt-6">
+			<& ../partials/inc_alert.html, msg => 'Derzeit sind alle Artikel in dieser Kategorie ausverkauft.',
+				type => 'warning' &>
 		</div>
 %	}
 
