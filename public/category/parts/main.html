@@ -46,8 +46,10 @@
 %		if ($args{rows} > 1) {
 		<div class="text-xs">
 %			# -- Value of `$prod_sort`: 'price DESC' or 'price ASC' or ''
-			<a href="#!" onclick="event.preventDefault(); sortProducts('price DESC')">Preis hoch</a> &ndash;
-			<a href="#!" onclick="event.preventDefault(); sortProducts('price ASC')">Preis niedrig</a>
+			<a href="#!" onclick="event.preventDefault(); sortProducts('price DESC')"
+					class="<% $prod_sort eq 'price DESC' ? 'font-bold text-gray-900' : '' %>">Preis hoch</a> &ndash;
+			<a href="#!" onclick="event.preventDefault(); sortProducts('price ASC')"
+					class="<% $prod_sort eq 'price ASC' ? 'font-bold text-gray-900' : '' %>">Preis niedrig</a>
 		</div>
 %		}
 	</div>
