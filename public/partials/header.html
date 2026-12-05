@@ -66,7 +66,8 @@
 			bg-white shadow-lg ring-1 ring-black/5 py-1.5 text-sm text-gray-700 z-50">
 %	# -- Skalar: $lang mit möglichen Werten 'de' / 'fr' / 'it' / 'en' — aktive Sprache ist bereits
 %	#    serverseitig bekannt, daher Markierung direkt hier statt per JS nachträglich zu raten.
-%	for my $opt (['de', 'DE', 'Deutsch'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['en', 'EN', 'English']) {
+%	# for my $opt (['de', 'DE', 'Deutsch'], ['fr', 'FR', 'Français'], ['it', 'IT', 'Italiano'], ['en', 'EN', 'English']) {
+%	for my $opt (['de', 'DE', 'Deutsch'], ['fr', 'FR', 'Français'], ['en', 'EN', 'English']) {
 %		my ($code, $label, $title) = @$opt;
 %		my $is_active = $lang eq $code;
 	<a href="/_change_lang.html?lang=<% $code %>">
