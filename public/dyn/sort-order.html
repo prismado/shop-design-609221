@@ -1,0 +1,23 @@
+<%init>
+	use utf8;
+
+	use ScreenPoint::Core;
+	# XX use ScreenPoint::Auctionline;
+
+	my $C = ScreenPoint::Core->new($r, $m);
+	# XX my $A = ScreenPoint::Auctionline->new($C);
+
+	my $cgi = $C->{CGI};
+
+	my $sort = $cgi->param('sort');
+
+	if ($sort eq 'price ASC' or $sort eq 'price DESC') {
+		$C->saveSessData('_prod_sort', $sort);
+	}
+
+	$r->content_type('application/json; charset=utf-8');
+</%init>
+{
+  "rc": 0,
+  "message": ""
+}
