@@ -24,12 +24,20 @@
 	# -- Pfad (aktive Kategorie + alle Vorfahren) vorab ermitteln, damit die Navigation nach einem
 	# Seitenwechsel bereits aufgeklappt gerendert wird, statt dass der Nutzer sich nach jedem Klick
 	# wieder neu zur selben Stelle durchklicken muss.
+	# `%expanded_ids` steuert die Sichtbarkeit eines Items selbst (aktive Kategorie + alle Vorfahren).
+	# `%expanded_parents` (nur die strikten Vorfahren, ohne die aktive Kategorie selbst) steuert den
+	# Chevron: Der soll nur dann "aufgeklappt" aussehen, wenn seine Kinder tatsächlich sichtbar sind —
+	# die aktive Kategorie selbst hat ihre eigenen Kinder ja (noch) nicht aufgeklappt.
 	my %expanded_ids;
+	my %expanded_parents;
 	if ($cur_cat_id) {
 		my $walk_id = $cur_cat_id;
 		my $guard = 0;
+		my $is_self = 1;
 		while ($walk_id && $guard++ < 20) {
 			$expanded_ids{$walk_id} = 1;
+			$expanded_parents{$walk_id} = 1 unless $is_self;
+			$is_self = 0;
 			$walk_id = $C->query("select parent_id from categories where id=$walk_id")->[0];
 		}
 	}
@@ -66,7 +74,13 @@
 %			my $url_frndly   = $C->url_friendly($label->{$cid_elem});
 %			my $has_children = $C->query("select count(*) from categories where parent_id=$cid_elem and visible=1")->[0];
 %			my $pre_expanded = $expanded_ids{$cid_elem} ? 1 : 0;
+%			my $pre_expanded_children = $expanded_parents{$cid_elem} ? 1 : 0;
 %			my $hidden_cls   = ($is_main_cat || $pre_expanded) ? '' : 'hidden ';
+%			# -- Für Elemente, die zusätzlich `inline-flex` benötigen (has_children-Zweig unten), kann
+%			# `hidden` nicht einfach dazu kombiniert werden: In der kompilierten CSS steht die
+%			# `.inline-flex`-Regel nach `.hidden`, wodurch sie bei gleicher Spezifität immer gewinnen
+%			# würde. Die Display-Klasse muss daher dort exklusiv (entweder/oder) gesetzt werden.
+%			my $display_cls  = ($is_main_cat || $pre_expanded) ? 'inline-flex' : 'hidden';
 %			my $depth_arrow  = '';
 %			my $is_active    = ($cur_cat_id && $cid_elem == $cur_cat_id) ? 1 : 0;
 %			my $active_cls   = $is_active
@@ -76,7 +90,7 @@
 				<!-- Zwei getrennte Klick-Ziele: Label navigiert zur Kategorie-Seite (dort auch
 					erreichbar für "verwaiste" Artikel ohne eigene Unterkategorie), Chevron klappt
 					nur die Unterkategorien auf/zu. -->
-				<div class="<% $hidden_cls %><% $active_cls %> flex-shrink-0 inline-flex items-center
+				<div class="<% $display_cls %> <% $active_cls %> flex-shrink-0 items-center
 						lg:bg-transparent rounded-full lg:rounded-none lg:border-l-2 lg:border-b
 						lg:border-b-gray-300 lg:last:border-b-0 hover:lg:border-red-600 transition-colors"
 % 					if (!$is_main_cat) {
@@ -85,20 +99,20 @@
 					>
 % # --					<a href="/category/?id=<% $cid_elem %>&frnd=<% $url_frndly %>"
 					<a href="/products/<% $url_frndly %>/<% $cid_elem %>"
-						class="whitespace-nowrap text-[15.4px] font-medium pl-3 pr-1 py-2 lg:pl-3 lg:pr-1.5
-							hover:text-red-700 transition-colors">
+						class="whitespace-nowrap text-[15.4px] font-medium <% $is_main_cat ? 'pl-3 lg:pl-3' : 'pl-8 lg:pl-8' %>
+							pr-1 py-2 lg:pr-1.5 hover:text-red-700 transition-colors">
 						<% $depth_arrow %>
 				<% $C->shorten_title($label->{$cid_elem}, 25) %>
 % #				<% $C->shorten_title($label->{$cid_elem}, 25) %><% $is_main_cat ? '' : ' Level-' . ($#cat_group + 1) %>
 					</a>
 					<button type="button" data-cat-id="<% $cid_elem %>"
-						aria-expanded="<% $pre_expanded ? 'true' : 'false' %>"
+						aria-expanded="<% $pre_expanded_children ? 'true' : 'false' %>"
 						aria-label="Unterkategorien anzeigen"
 						onclick="event.stopPropagation(); toggleCategory(<% $cid_elem %>)"
 						class="flex-shrink-0 p-2 pr-3 lg:pr-2.5 hover:text-red-700 transition-colors">
 						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
 						stroke="currentColor" class="chevron-icon w-3.5 h-3.5 transition-transform duration-200
-							<% $pre_expanded ? 'rotate-90' : '' %>">
+							<% $pre_expanded_children ? 'rotate-90' : '' %>">
 							<path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
 						</svg>
 					</button>
