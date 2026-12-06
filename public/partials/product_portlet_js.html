@@ -32,9 +32,11 @@ function addProductToBasket(el, prodId) {
 						cartBadge.classList.add('pop');
 					}
 				});
+			} else if (data.rc === 2 && el.dataset.origin === 'product_suggestion') {
+				// -- Pflichtoptionen (z. B. Kleidergrösse) müssen erst in der Detailansicht gewählt
+				//    werden — kein Fehler-Toast, sondern direkter Redirect dorthin.
+				window.location.href = '/product/?id=' + prodId;
 			} else {
-				// Falls rc===2 *in Kombination* mit data-origin "product_suggestion", so sollte
-				// KEIN Fehler angezeigt werden; stattdessen: Redirect zu /product/?id=<ProdId>
 				showToast(false, 'Fehler-Code ' + data.rc + ':<br>' + data.message);
 			}
 		})
