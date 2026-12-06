@@ -5,6 +5,7 @@
 
 	use ScreenPoint::Core;
 	use ScreenPoint::Auctionline;
+	use DBI;
 
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
@@ -24,7 +25,8 @@
 	# my $sid = $C->getSID();
 
 	my $sth = $C->{dbh}->prepare("select uname from users where email = ? OR uname = ? order by id limit 1");
-	   $sth->execute($user);
+	   $sth->execute($user, $user) or print STDERR "Error E612070: $DBI::errstr\n";
+	   # XXX $sth->execute($user) or print STDERR "Error E612070: $DBI::errstr\n";
 	my ($uname) = $sth->fetchrow_array;
 
 	my $res_link = $A->generate_user_reset_link(uname => $uname);
