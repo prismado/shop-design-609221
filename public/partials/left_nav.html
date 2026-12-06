@@ -20,6 +20,19 @@
 	my $is_static_section = grep { $cur_section eq $_ } qw(about contact services prozone privacy);
 
 	# -- Nur aktiv, solange weder eine Kategorie ausgewählt noch eine statische Seite aktiv ist
+
+	# -- Pfad (aktive Kategorie + alle Vorfahren) vorab ermitteln, damit die Navigation nach einem
+	# Seitenwechsel bereits aufgeklappt gerendert wird, statt dass der Nutzer sich nach jedem Klick
+	# wieder neu zur selben Stelle durchklicken muss.
+	my %expanded_ids;
+	if ($cur_cat_id) {
+		my $walk_id = $cur_cat_id;
+		my $guard = 0;
+		while ($walk_id && $guard++ < 20) {
+			$expanded_ids{$walk_id} = 1;
+			$walk_id = $C->query("select parent_id from categories where id=$walk_id")->[0];
+		}
+	}
 </%init>
   <!-- Navigation (links, ca. 15%) -->
   <aside class="mb-8 lg:mb-0 lg:sticky lg:self-start lg:z-20" style="top: var(--header-h, 0px)">
@@ -52,7 +65,8 @@
 %			my $is_main_cat  = $parent_id ? 0 : 1;
 %			my $url_frndly   = $C->url_friendly($label->{$cid_elem});
 %			my $has_children = $C->query("select count(*) from categories where parent_id=$cid_elem and visible=1")->[0];
-%			my $hidden_cls   = $is_main_cat ? '' : 'hidden ';
+%			my $pre_expanded = $expanded_ids{$cid_elem} ? 1 : 0;
+%			my $hidden_cls   = ($is_main_cat || $pre_expanded) ? '' : 'hidden ';
 %			my $depth_arrow  = '';
 %			my $is_active    = ($cur_cat_id && $cid_elem == $cur_cat_id) ? 1 : 0;
 %			my $active_cls   = $is_active
@@ -77,12 +91,14 @@
 				<% $C->shorten_title($label->{$cid_elem}, 25) %>
 % #				<% $C->shorten_title($label->{$cid_elem}, 25) %><% $is_main_cat ? '' : ' Level-' . ($#cat_group + 1) %>
 					</a>
-					<button type="button" data-cat-id="<% $cid_elem %>" aria-expanded="false"
+					<button type="button" data-cat-id="<% $cid_elem %>"
+						aria-expanded="<% $pre_expanded ? 'true' : 'false' %>"
 						aria-label="Unterkategorien anzeigen"
 						onclick="event.stopPropagation(); toggleCategory(<% $cid_elem %>)"
 						class="flex-shrink-0 p-2 pr-3 lg:pr-2.5 hover:text-red-700 transition-colors">
 						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-						stroke="currentColor" class="chevron-icon w-3.5 h-3.5 transition-transform duration-200">
+						stroke="currentColor" class="chevron-icon w-3.5 h-3.5 transition-transform duration-200
+							<% $pre_expanded ? 'rotate-90' : '' %>">
 							<path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
 						</svg>
 					</button>
