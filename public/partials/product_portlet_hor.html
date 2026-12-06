@@ -57,7 +57,7 @@
 %	else {
 %		# -- Das Produkt kann direkt im Warenkorb gespeichert werden via POST zu /dyn/add-to-basket.html
 %		#    Implementierung siehe @product/parts/main.html Zeile 227
-		<a href="#!" onclick="event.preventDefault(); addProductToBasket(this, <% $id %>)">
+		<a href="#!" data-origin="product_suggestion" onclick="event.preventDefault(); addProductToBasket(this, <% $id %>)">
 %	}
 %	unless ($prod->{_rc}) {
 		<button class="flex-shrink-0 bg-[#1c1512] hover:bg-red-600 text-white p-2.5
