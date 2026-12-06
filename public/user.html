@@ -1,0 +1,12 @@
+<%init>
+	use ScreenPoint::Core;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+
+	my $id = $C->{CGI}->param('id');
+
+	$m->redirect("adm_user.html?id=$id");
+</%init>
+<%doc>
+	__METACLONING__
+</%doc>
