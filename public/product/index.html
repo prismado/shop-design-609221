@@ -27,7 +27,7 @@
 		$C->redir('/prozone/index.html') unless $token_id == $prod->{campaign_id};
 	}
 
-	$prod->{_rc} = 0 if $prod->{_rc} == 5; # -- Override in this theme // 06Dec2026
+	$prod->{_rc} = 0 if $prod->{_rc} == 5; # -- Override in this theme. Set article to invisible if needed // 06Dec2026
 
 	my $options_total = $A->get_cur_options_from_session($id); # -- Betrag / $id = Prod-ID
 	my $conv_track_on = $C->get_property('google_conv_tracking_on', '_global', 'sys'); # -- 27Nov2026
