@@ -33,6 +33,8 @@ function addProductToBasket(el, prodId) {
 					}
 				});
 			} else {
+				// Falls rc===2 *in Kombination* mit data-origin "product_suggestion", so sollte
+				// KEIN Fehler angezeigt werden; stattdessen: Redirect zu /product/?id=<ProdId>
 				showToast(false, 'Fehler-Code ' + data.rc + ':<br>' + data.message);
 			}
 		})
