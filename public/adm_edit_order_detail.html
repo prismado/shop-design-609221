@@ -1,0 +1,44 @@
+<%init>
+	use ScreenPoint::Core;
+	# use ScreenPoint::Trace;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+	# my $T = ScreenPoint::Trace->new( $C );
+
+	unless ($C->is_logged_in()) {
+		$C->redir('/signin.html');
+	}
+
+	my $cgi = $C->{CGI};
+	my $UID = $C->getUID();
+</%init>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shipping Detail &middot; <%$C->{CONFIG}->{site_title}%></title>
+<&_includes/header_meta_theme.html&>
+</head>
+<&_includes/meta_top.html&>
+<!--[if (gt IE 9)|!(IE)]><!-->
+<body class="">
+<!--<![endif]-->
+<&_includes/dashboard_navbar.html, C => $C, UID => $UID&>
+<&_includes/dashboard_mainmenu_hor.html, C => $C&>
+<div id="sidebar-nav"><&_includes/dashboard_sidebar_nav.html, C => $C&></div>
+
+<div class="content">
+	<div class="container-fluid">
+	    <div class="row-fluid">
+	<&_includes/adm_edit_order_detail.html, C => $C&>
+	<&_includes/footer2.html, C => $C&>
+	    </div>
+	</div>
+</div>
+
+<&_includes/meta_bootstrap_bottom.html&>
+</body>
+</html>
+<%doc>
+	__METACLONING__
+</%doc>
