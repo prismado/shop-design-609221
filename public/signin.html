@@ -134,7 +134,7 @@
 <footer class="fixed bottom-0 left-0 right-0 border-t border-[var(--border)] bg-[var(--bg)] py-3.5 px-6 flex justify-between items-center">
     <span class="text-[0.68rem] text-[var(--txt-3)] tracking-wide">© 2026 <% $C->txt('site_company') %> | Zürich</span>
     <span class="text-[0.68rem] text-[var(--txt-3)] tracking-wide">
-	<% $C->txt('site_addr', 'de') %> · CH-<% $C->txt('site_zip', 'de') %> Zürich</span>
+	<% $C->txt('site_addr', 'de') %> · CH-<% $C->txt('site_zip', 'de') %> <% $C->txt('site_city', 'de') %></span>
 </footer>
 
 <& partials/inc_toast.html &>
