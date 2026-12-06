@@ -1,0 +1,34 @@
+<%init>
+	my %args = $m->caller_args(0);
+	my $C = $args{C};
+	my $A = $args{A};
+	my $id = $args{id};
+	my $d = $A->get_product($id);
+	my $lang = $C->getSessData('_current_lang') || 'de';
+	my $aktionPreis = $d->{price_incl_vat} != $d->{price_orig_incl_vat} ? 1 : 0;
+</%init>
+% if ($d->{price_incl_vat} != $d->{price_orig_incl_vat}) {
+	<span class="aktionsOffer"></span>
+% }
+<a href="article-<%$id%>-<%$d->{title_enc}%>.html"><img style='width:190px' title="" src="produkte/p<%$id%>_orig.jpg" alt=""></a><br>
+<h4 style='width:170px'><%$d->{title}%></h4>
+% if ($d->{pfeat}->{"0000\t_redir_search\tREDIR"} or $d->{pfeat}->{"0000\t_redir_cat\tREDIR"}) {
+	<div class="aktionPreis groupTitle"><nobr>Artikel ab CHF <%$d->{price_incl_vat}%></nobr></div>			
+	<div class="aktionButtons"><a href="article-<%$id%>-<%$d->{title_enc}%>.html"><i class="fa fa-chevron-circle-right"></i>Gruppen Ansicht</a></div>
+% }
+% elsif ($d->{condition} eq 'IP') {
+	<a class="green" href="article-<%$id%>-<%$d->{title_enc}%>.html"><i class="fa fa-info"></i>Infos</a>
+	<div class="aktionButtons"><a class="green" href="article-<%$id%>-<%$d->{title_enc}%>.html"><i class="fa fa-chevron-circle-right"></i>Zur Seite</a></div>
+% }
+% else {
+%	# -- $aktionPreis
+	<span class="badge badge-success">CHF <%$C->decimal_mark($C->round_amount($d->{price_incl_vat}))%></span><br><br>
+
+	<a href="basket2.html?id=<%$id%>"><button class="btn btn-info">Warenkorb</button></a>
+	<a href="express_checkout.html?id=<%$id%>"><button class="btn btn-warning">Expresskauf</button></a>
+% } 
+<div style='width:180px'><%$d->{description}%></div>
+<br>
+<%doc>
+	__METACLONING__
+</%doc>

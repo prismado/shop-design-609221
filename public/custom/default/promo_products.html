@@ -1,0 +1,15 @@
+<%init>
+	my %args = $m->caller_args(0);
+	my $C = $args{C};
+	my $A = $args{A};
+</%init>
+<div class="span12 row">
+% foreach (@{$A->promo_ids()}) {
+	<div style='width:255px' class="row pull-left">
+	<&render_promo_prod.html, id=>$_, A=>$A, C=>$C&>
+	</div>
+% }
+</div>
+<%doc>
+	__METACLONING__
+</%doc>

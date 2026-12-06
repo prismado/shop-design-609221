@@ -1,0 +1,28 @@
+<%init>
+	use ScreenPoint::Core;
+	use ScreenPoint::M; # -- Pseudo Mason object
+
+	my $m = ScreenPoint::M->new();
+	my $C = ScreenPoint::Core->new( $r, $m );
+
+	my %s = %HTML::Mason::Commands::session;
+
+	my $uinf = $s{uinf};
+</%init>
+Sehr geehrt<% $uinf->{gender} == 2 ? 'e Frau' : 'er Herr'%> <% $uinf->{lastname} %><br><br>
+
+<% $C->prp('invitation_to_registration') %><br>
+
+Ihre E-Mail: <% $uinf->{email} %><br><br>
+
+<a href="https://<% $C->{CONFIG}->{HTTP_HOST} %>/send_pwd.html?email_pwd=<% $uinf->{email} %>&pwd_send=1">Passwort abrufen</a><br><br>
+
+Freundliche Gr&uuml;sse<br><br>
+
+<b><% $C->prp('site_company') %></b><br>
+<small>
+<% $C->prp('site_addr') %><br>
+<% $C->prp('site_zip') %> <% $C->prp('site_city') %><br>
+</small>
+
+% # -- __METACLONING__

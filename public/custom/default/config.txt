@@ -1,0 +1,4 @@
+name	default
+descripton	Default thema of publigate shop
+author	publigate
+meta	__METACLONING__

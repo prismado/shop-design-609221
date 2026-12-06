@@ -1,0 +1,24 @@
+<%init>
+	my %s = %HTML::Mason::Commands::session;
+
+	my $C       = $s{C};
+	my $x_param = $s{x_param};
+
+	my $key = '';
+
+	my $user_id = $C->query("select user_id from $s{table} where id=$s{id}")->[0];
+	my $uname   = $C->query("select uname from users where id=$user_id")->[0];
+
+	if ($s{table} eq 'config') {
+	}
+	elsif ($s{table} eq 'orders_status') {
+		# XXX $order_id = $C->query("select order_id from orders_status where id=$s{id}")->[0];
+	}
+</%init>
+D-Now: <% $C->now(4) %> &mdash; UID <% $user_id %> / User: <b><% $uname %></b>
+
+<p>[ <a href="#">tbd</a> ]</p>
+
+<%doc>
+	__METACLONING__
+</%doc>

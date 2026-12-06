@@ -1,0 +1,28 @@
+<%init>
+	my %s = %HTML::Mason::Commands::session;
+
+	my $C       = $s{C};
+	my $x_param = $s{x_param};
+
+	my $key = '';
+	my $order_id = 0;
+
+	if ($s{table} eq 'config') {
+		$key = $C->query("select `key` from config where id=$s{id}")->[0];
+	}
+	elsif ($s{table} eq 'orders_status') {
+		$order_id = $C->query("select order_id from orders_status where id=$s{id}")->[0];
+	}
+</%init>
+<span style="font-size:0.9rem">
+	Table: <b><% $s{table} %></b> / ID: <b><% $s{id} %></b> <% $key %> | Date Now: <% $C->now(4) %>
+</span>
+
+% if ($order_id) {
+	<br />
+	<p>[ <a href="admix.html?func=orders&id=<% $order_id %>">Order-ID <% $order_id %></a> ]</p>
+% }
+
+<%doc>
+	__METACLONING__
+</%doc>

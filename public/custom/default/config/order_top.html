@@ -1,0 +1,28 @@
+<%init>
+	my %s = %HTML::Mason::Commands::session;
+
+	my $C       = $s{C};
+
+	my $sth = $C->{dbh}->prepare(qq~
+		select	id, xkey, xval
+		from	orders_details
+		where	order_id=$s{id} and xkey NOT like 'pr%' and xkey NOT like 'XX %' and xkey NOT like 'stock\_%' and xkey != '_version'
+			and xkey != 'ship_free_as_of' and xkey != 'weight' and xkey != 'delivery_date' and xkey NOT like 'pay\_%'
+		order	by 2 limit 999
+	~);
+	$sth->execute();
+</%init>
+<h3>Order-ID: <% $s{id} %></h3>
+
+<p>
+	[ <a href="admix.html?func=orders&id=<% $s{id} %>">Order-ID <% $s{id} %></a> ]
+</p>
+
+% while(my $r = $sth->fetch()) {
+%	my ($id, $xkey, $xval) = @{$r};
+	&bull; <a href="adm_db_edit.html?table=orders_details&wcl=id%3D<% $id %>"><% $id %></a> &middot; <b><% $xkey %></b> = <code><% $xval %></code><br>
+% }
+
+<%doc>
+	__METACLONING__
+</%doc>
