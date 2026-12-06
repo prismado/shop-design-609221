@@ -1,0 +1,30 @@
+{
+	"createdAt": "29Apr2024",
+	"onlineHelp": [
+        {
+            "mnemonic": "art_no",
+            "title": "Artikelnummer",
+	    "zz_tbd": "test",
+	    "zz_foo": {
+		"foo-9":  "fooval-9",
+		"bar-10": "barval-10"
+	    },
+            "desc": "Kurze Beschreibung der A.",
+            "url": "https://beispiel.com/funktionA"
+        },
+
+        {
+            "mnemonic": "foo_bar",
+            "title": "Be-Funktion",
+            "desc": "Eine kurze Beschreibung der Funktion B.",
+            "url": "https://beispiel.com/funktionB"
+        },
+
+        {
+            "mnemonic": "foo_bar (2)",
+            "title": "Be-Funktion 2",
+            "desc": "Kurze 2. Beschreibung der Funktion B.",
+            "url": "https://beispiel.com/funktionB"
+        }
+    ]
+}

@@ -1,0 +1,108 @@
+{
+	"createdAt": "04Jul2024",
+
+	"x_areas": "1=user / 3=Payment / 4 / 7 / 9 / 10=online_help / 11=Devel / 12=API/3rd parties / 13=Basisdaten / 14=Pro-Zone / 15=Docker / 16=AI / 17=Darstellung",
+
+	"onlineHelp": [
+
+        {
+            "mnemonic": "order",
+	    "area_code": 4,
+	    "title": { "de":  "Bestellungen" },
+	    "desc":  { "de":  "Bearbeiten von Bestellungen" }
+        },
+
+	{
+            "mnemonic": "user",
+	    "area_code": 1,
+	    "title": { "de":  "Benutzer" },
+	    "desc":  { "de":  "Kunden, Benutzer und Administratoren" }
+	},
+
+        {
+            "mnemonic": "product",
+	    "area_code": 7,
+	    "audience": "adm",
+	    "title": { "de":  "Produkt- und Artikelbearbeitung" },
+	    "desc":  { "de":  "Erstellen und Bearbeiten von Artikeln" }
+	},
+
+        {
+            "mnemonic": "prozone",
+	    "area_code": 14,
+	    "audience": "adm",
+	    "title": { "de":  "Pro-Zone" },
+	    "desc":  { "de":  "Mitarbeiter-Shop<!-- prozone -->" }
+	},
+
+	{
+            "mnemonic": "payment",
+	    "area_code": 3,
+	    "title": { "de":  "Payment" },
+	    "desc":  { "de":  "Online-Zahlungen<!-- Payment,Payrexx -->" }
+	},
+
+        {
+            "mnemonic": "ai",
+	    "area_code": 16,
+	    "audience": "adm",
+	    "title": { "de":  "K&uuml;nstliche Intelligenz" },
+	    "desc":  { "de":  "Einstellungen der KI" }
+	},
+
+        {
+            "mnemonic": "master_data",
+	    "area_code": 13,
+	    "audience": "adm",
+	    "title": { "de":  "Stammdaten" },
+	    "desc":  { "de":  "Setup / Basisdaten" }
+	},
+
+        {
+            "mnemonic": "design",
+	    "area_code": 17,
+	    "audience": "adm",
+	    "title": { "de":  "Darstellung und Inhalt" },
+	    "desc":  { "de":  "Design / Layout / Schriftarten (Fonts)" }
+	},
+
+        {
+            "mnemonic": "api",
+	    "area_code": 12,
+	    "audience": "adm",
+	    "title": { "de":  "Schnittstellen / Um-Systeme" },
+	    "desc":  { "de":  "API" }
+	},
+
+	{
+            "mnemonic": "errors",
+	    "area_code": 9,
+	    "title": { "de":  "Fehlerbehandlung / Fehlersuche" },
+	    "desc":  { "de":  "Fehlermeldungen" }
+	},
+
+	{
+            "mnemonic": "help",
+	    "area_code": 10,
+	    "title": { "de":  "Online-Hilfe" },
+	    "desc":  { "de":  "..." }
+        },
+
+	{
+            "mnemonic": "developer",
+	    "area_code": 11,
+	    "audience": "dev",
+	    "title": { "de":  "Developer / Entwickler" },
+	    "desc":  { "de":  "..." }
+        },
+
+	{
+            "mnemonic": "docker",
+	    "area_code": 15,
+	    "audience": "dev",
+	    "title": { "de":  "Docker / Container" },
+	    "desc":  { "de":  "..." }
+        }
+
+    ]
+}
