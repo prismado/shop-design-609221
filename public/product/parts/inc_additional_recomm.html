@@ -10,15 +10,34 @@
 	my $C      = $args{C};
 	my $A      = $args{A};
 
-	my $sth = $C->{dbh}->prepare(
-		"select DISTINCT product_id from products2categ where cat_id IN ($prod->{cat_ids}) order by 1 DESC limit 10");
-	   $sth->execute();
+	# XXX my $sth = $C->{dbh}->prepare(
+	# XXX	"select DISTINCT product_id from products2categ where cat_id IN ($prod->{cat_ids}) order by 1 DESC limit 10");
+	# XXX   $sth->execute();
 
-	my $counter = 0;
+	my $sale_suggestion = $A->get_sale_suggestion(id => $id, limit => 3);
+
+	# XXX my $counter = 0;
 </%init>
 <h2 class="text-lg font-bold text-gray-900 mt-8 pt-6 border-t border-gray-200">
 	<% $C->lbl('additional_recomm', $lang) %></h2>
 
+<div class="divide-y divide-gray-100 mt-4">
+% foreach my $su (@{$sale_suggestion->{suggestion}}) {
+%	my %prod = (
+%		title               => $su->{title},
+%		description         => $su->{desc},
+%		price_incl_vat_fmt  => $su->{price_enduser_fmt},
+%		price_orig_incl_vat => $C->round_amount($A->add_vat($su->{price})),
+%		discount_perc       => $su->{discount_perc_int},
+%		title_enc           => $C->url_friendly($su->{title}),
+%		image               => { url => "/produkte/p$su->{id}_thmb." . $su->{image}->{ext} }
+%	);
+	<& ../partials/product_portlet_hor.html, id => $su->{id}, prod => \%prod, A => $A, C => $C &>
+% }
+</div>
+
+<%doc>
+XXX:
 <div class="divide-y divide-gray-100 mt-4">
 % while(my $r = $sth->fetch()) {
 %	my $p = $A->get_product_v2(id => $r->[0], public => 1, opts => 1);
@@ -35,3 +54,5 @@
 	<p><a href="/products/daily-offer/<% $daily_offer_cat_id %>"><% $C->lbl('daily_offers', $lang) %></a></p>
 % }
 </div>
+/XXX
+</%doc>
