@@ -1,0 +1,106 @@
+<%init>
+	use ScreenPoint::Core;
+	use ScreenPoint::Auctionline;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+	my $A = ScreenPoint::Auctionline->new($C);
+
+	my $lang = $C->getSessData('_current_lang') || 'de';
+
+	unless ($C->is_admin()) { # -- AFTER getSessData!
+		$m->redirect('/not_auth.html?x=logout');
+	}
+
+	my $id = $C->{CGI}->param('id');
+
+	if ($C->{CGI}->param('bDelUser')) {
+		my ($rc, $msg) = $A->del_user($id);
+		$m->out("$rc / $msg<br>");
+	}
+</%init>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML dir=ltr lang=<% $lang %>>
+<HEAD>
+<title><% $C->p('page_title') %> - <% $C->{CONFIG}->{'site_title'} %> <% $lang %></title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="stylesheet" type="text/css" href="css/stylesheet_admin.css">
+</HEAD>
+<BODY>
+<TABLE border=0 cellSpacing=0 cellPadding=0 width=<% $C->p('main_width') %>>
+    <TR>
+      <TD width=281><a href='/'><img border=0 src='images/logo_admin.png'></a></TD>
+      <TD><& _includes/main_nav_admin.html, CORE => $C &></TD>
+    </TR>
+</TABLE>
+<TABLE style="PADDING-TOP: 8px" border=0 cellSpacing=0 cellPadding=0 width="100%">
+  <TR><TD>&nbsp;</TD></TR>
+</TABLE>
+<TABLE border=0 cellSpacing=0 cellPadding=0 width="1000">
+  <TBODY>
+    <TR vAlign=top>
+      <TD width=205><TABLE id="menuleft" border=0 cellSpacing=0 cellPadding=0 width=205>
+	  <TBODY>
+	    <TR>
+	      <TD vAlign=top><TABLE border=0 cellSpacing=0 cellPadding=0 width="100%">
+		  <TBODY>
+% # XXX		    <TR><TD class="cat_title" align=left>Kategorien</TD></TR>
+		    <TR>
+		      <TD><TABLE style="PADDING-BOTTOM: 10px" border=0 cellSpacing=0 cellPadding=0 width=220>
+			  <TBODY>
+			    <TR>
+			      <TD vAlign=top><TABLE class="infoBox" border=0 cellSpacing=0 cellPadding=0 width="100%">
+% # XXX				    <TR><TD><& _includes/categ_admin.html, CORE => $C &></TD></TR>
+				</TABLE></TD>
+			    </TR>
+			  </TBODY>
+			</TABLE></TD>
+<%doc>
+XXX:
+		    </TR>
+			<TR><TD align=left class="cat_title">Funktionen</TD></TR>
+			<tr><td height=11></td></tr>
+			<tr><td height=22>&bull; <a href='admix.html?func=users'>Ben&uuml;tzer</a></td></tr>
+			<tr><td height=22>&bull; <a href='admix.html?func=options'>Art. Optionen</a></td></tr>
+			<tr><td height=22>&bull; <a href='admix.html?func=hiddenshop'>Mitarbeier-Aktionen</a></td></tr>
+		    <TR><TD vAlign=top></TD></TR>
+/XXX
+</%doc>
+		  </TBODY>
+		</TABLE></TD>
+	    </TR>
+	  </TBODY>
+	</TABLE></TD>
+      <TD width="100%">
+
+	<a href='admix.html?func=orders'>Bestellungen</a> &mdash; 
+	<a href='admix.html?func=items'>Artikel verwalten</a> &mdash; 
+	<a href='admix.html?func=promo'>Promo-Artikel</a> &mdash;
+	[ <a href='admix.html?func=log&imp=3'>Logfile</a> &mdash; <a href='admix.html?func=log'>Show all</a> ]<br><br>
+
+	<& _includes/admix_user_detail.html, id => $id, CORE => $C, A => $A &>
+
+% if ($C->is_devel()) {
+        <br><br>
+	<form>
+	<input type=hidden name=id value='<% $id %>'>
+	Devel: <input type=submit name=bDelUser value='User L&ouml;schen' style='color:red'>
+	</form>
+% # XXX	<& _includes/debug.html, CORE => $C &>
+% }
+
+	</TD>
+    </TR>
+  </TBODY>
+</TABLE>
+
+<%perl>
+	unless ($C->is_logged_in()) {
+		$r->internal_redirect('/not_auth.html');
+		$m->auto_send_headers(0);
+		$m->clear_buffer;
+		$m->abort;
+	}
+</%perl>
+
+</BODY>
+</HTML>
