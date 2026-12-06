@@ -51,7 +51,8 @@
 %			my $parent_id    = $C->query("select parent_id from categories where id=$cid_elem")->[0];
 %			my $is_main_cat  = $parent_id ? 0 : 1;
 %			my $url_frndly   = $C->url_friendly($label->{$cid_elem});
-%			my $has_children = $C->query("select count(*) from categories where parent_id=$cid_elem")->[0];
+%			# XXX my $has_children = $C->query("select count(*) from categories where parent_id=$cid_elem")->[0];
+%			my $has_children = $C->query("select count(*) from categories where parent_id=$cid_elem and visible=1")->[0];
 %			my $hidden_cls   = $is_main_cat ? '' : 'hidden ';
 %			my $depth_arrow  = '';
 %			my $is_active    = ($cur_cat_id && $cid_elem == $cur_cat_id) ? 1 : 0;
