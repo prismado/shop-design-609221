@@ -32,7 +32,7 @@
 
 	  <button type="button" onclick="saveToWishlist(this, <% $id %>)"
 			class="absolute top-3 right-3 bg-white/90 backdrop-blur p-2
-				rounded-full shadow hover:bg-white transition" aria-label="Zur Merkliste hinzufügen">
+				rounded-full shadow hover:bg-white transition cursor-pointer" aria-label="Zur Merkliste hinzufügen">
 		<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
 				stroke-width="1.5" stroke="currentColor" class="w-[18px] h-[18px] text-gray-600">
 			<path stroke-linecap="round" stroke-linejoin="round"
@@ -81,7 +81,7 @@
 %	}
 %	unless ($prod->{_rc}) {
             <button class="bg-[#1c1512] hover:bg-red-600 text-white p-3
-				rounded-full transition shadow flex-shrink-0" aria-label="In den Warenkorb">
+				rounded-full transition shadow flex-shrink-0 cursor-pointer" aria-label="In den Warenkorb">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
 				stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                 	<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.836l.383
