@@ -16,7 +16,6 @@
 	my $show_invisible = $cgi->param('show_invisible') + 0;
 	   $show_invisible = '' if $show_all;
 
-	# XXX my $debug = $C->getSessData('debug') || 0;
 	my $debug = 0; # -- 07Sep2026
 	my $perm  = $C->get_user_perm();
 	my $appenv= $C->get_safe_property('SHOP_CONFIG_ENV', 'sys'); # -- 07Sep2026
@@ -27,9 +26,10 @@
 		(my $label_fr = $cgi->param('label_fr')) =~ s/'/''/g;
 		my $max_id = $C->query('select MAX(id)+1 from categories')->[0];
 		my $errstr = '';
-		$C->{dbh}->do(qq~insert into categories (id, parent_id, lang, label, ref) values ($max_id, 0, 'de', '$label_de', '')~) or $errstr = $DBI::errstr;
-		$C->{dbh}->do(qq~insert into categories (id, parent_id, lang, label, ref) values ($max_id, 0, 'en', '$label_en', '')~);
-		$C->{dbh}->do(qq~insert into categories (id, parent_id, lang, label, ref) values ($max_id, 0, 'fr', '$label_fr', '')~);
+		# -- 06Dec2026: Hint: No column `ref` in usual Prismado Shops. Used in SSP for deparment (BKS, DVIKAPO, DGS...)
+		$C->{dbh}->do(qq~insert into categories (id, parent_id, lang, label) values ($max_id, 0, 'de', '$label_de')~) or $errstr = $DBI::errstr;
+		$C->{dbh}->do(qq~insert into categories (id, parent_id, lang, label) values ($max_id, 0, 'en', '$label_en')~);
+		$C->{dbh}->do(qq~insert into categories (id, parent_id, lang, label) values ($max_id, 0, 'fr', '$label_fr')~);
 		$C->create_toast_note(body=>"Neue Kategorie ID $max_id<br>$label_de $errstr<br>$label_en<br>$label_fr");
 	}
 	elsif ($cgi->param('delid')) {
