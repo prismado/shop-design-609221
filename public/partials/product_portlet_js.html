@@ -33,7 +33,7 @@ function addProductToBasket(el, prodId) {
 					}
 				});
 			} else {
-				showToast(false, 'Fehler ' + data.rc + ': ' + data.message);
+				showToast(false, 'Fehler-Code ' + data.rc + ':<br>' + data.message);
 			}
 		})
 		.catch(function () {
