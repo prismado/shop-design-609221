@@ -102,13 +102,24 @@
 		<tr>
 		<td nowrap><% $C->trans_date_short($d->{created_at}) %></td>
 		<td style="color:#a1a1a1; text-align:center; font-size:0.9em;"><% $d->{status_id} %></td>
-		<td class="td_max_w600">
-%			if ($d->{status_id} == 226 && $xval =~ /.*\{\{(\d+)\}\}/) {
+		<td class="td_max_w600"
+%			if ($d->{status_id} == 500) {
+				style='background-color:#FFF0D6; color:#9A5B00;'
+%			}
+		>
+%			if ($d->{status_id} == 226 && $xval =~ /.*\{\{(.+)\}\}/) {
 %				my $edi_order_nr = $1;
+%				$deeplink_url = 'https://mediamarktsaturn.mirakl.net/mmp/shop/order/' if $edi_order_nr =~ /\d+\_\d+/; # -- 10Oct2026
+%				my ($partner_domain) = $deeplink_url =~ m{https?://([^/)\]]+)}; # -- 11Oct2026
 %				$xval = qq~EDI Order Nr. <a target="_blank" href="$deeplink_url$edi_order_nr">$edi_order_nr</a> &#8599;
-%					<span style="font-size:0.66rem; color:#919191; margin-left:10px;">partner.galaxus.ch</span>~;
+%					<span style="font-size:0.66rem; color:#919191; margin-left:10px;">$partner_domain</span>~;
 %				if ($perm->{is_devel}) {
+%					if ($deeplink_url =~ /mirakl\.net/) {
+%						$xval = "$xval &ndash; <a href=\"/_systex/data/import/edi/ORDP_2_$edi_order_nr\.json\">JSON</a>";
+%					}
+%					else {
 %					$xval = "$xval &mdash; <a href=\"/_systex/data/import/edi/GORDP_10391065_$edi_order_nr\.xml\">XML</a>";
+%					}
 %				}
 %			}
 %			elsif ($xval =~ /\bE501092\b.*(\d+) x Prod-ID (\d+) requested/) {
