@@ -34,8 +34,7 @@
 		$dbh->do("DELETE FROM orders_details WHERE order_id=$id");
 		$dbh->do("DELETE FROM orders_products WHERE order_id=$id");
 		$dbh->do("DELETE FROM orders_status   WHERE order_id=$id");
-		$m->redirect('orders.html');
-		# XXX $m->redirect('adm_orders.html');
+		$m->redirect('adm_orders.html');
 	}
 	elsif ($action eq 'update_notes') {
 		my $merchant_notes = $C->{CGI}->param('merchant_notes');
@@ -130,24 +129,45 @@
 		my $date    = $C->{CGI}->param('otime');
 		my $save_as = $C->{CGI}->param('pdf_save_as');
 		my @b_arr = ();
-		my $ord_items = $A->get_order_items(order_id=>$order_id, show_options=>1);
+		my $ord_items = $A->get_order_items(order_id=>$order_id, show_options=>1, purpose => 'pdf_delivery_note');
+		my $prod_id_memo = 0;
+		my %f_prozone_set = ();
 		foreach my $row (@{ $ord_items->{item_rows} }) {
 			# -- $row->{prod_id}
+			$prod_id_memo = $row->{prod_id} if $row->{prod_id};
 			my $art_no = $A->get_product_art_no(id=>$row->{prod_id})->{art_no};
-			my %d = ( date=>$row->{art_no}, art_no=>$art_no, text=>$row->{title}, quant=>$row->{count}, price=>$row->{unit_price_inc_vat} );
+		# my %d = ( date=>$row->{art_no}, art_no=>$art_no, text=>$row->{title}, quant=>$row->{count}, price=>$row->{unit_price_inc_vat} );
+			my $title = $row->{title}; # -- 06Nov2026
+			if (!$row->{count} && length($row->{title}) > 6) {
+				my $p = $A->get_product_v2(id => $prod_id_memo);
+				my $prozone_info = '';
+				if ($p->{campaign_id} && !$f_prozone_set{$prod_id_memo}) {
+					$prozone_info = $C->query(qq~
+						select	SUBSTR(name, 1, 20)
+						from	companies
+						where	id=(select company_id from campaign_data where id=$p->{campaign_id} limit 1)
+					~)->[0];
+					$title = "-- $prozone_info $row->{title}";
+					# XX $title = "-- $prozone_info - $p->{desc_keyw}";
+					$f_prozone_set{$prod_id_memo} = 1;
+				}
+			}
+			my %d = ( date=>$row->{art_no}, art_no=>$art_no, text=>$title, quant=>$row->{count}, XXprice=>0 );
 			push(@b_arr, \%d);
 		}
 		my $date_ch_short = $C->trans_date_short_nt($date);
 		my $x_subj   = "Auftrag $order_id vom $date_ch_short";
-		   $x_subj   = "Auftrag $odat->{x_cust_order_ref} vom $date_ch_short" if $odat->{x_order_id};
-		my $sub_info = $odat->{x_order_id} ? "SSG Nr. $order_id" : '';
+		if ($odat->{x_order_id}) {
+			my $x_order_ref = $odat->{x_cust_order_ref} || $odat->{x_order_id};
+			$x_subj         = "Auftrag $x_order_ref vom $date_ch_short";
+		}
 		my $legal_note = $odat->{x_order_id} ? $C->txt('delivery_legal_note_edi', 'de') : $C->txt('delivery_legal_note', 'de');
 
 		my $bill = $C->create_pdf_delivery_note(
 			cid	      => $ord_items->{x_uid},
 			inv_no	      => $order_id,
 			subject	      => "Lieferschein $x_subj",
-			subtitle      => "Betrifft	(139)Online-Einkauf $sub_info",
+			subtitle      => "Best.-Nr.	(139)$order_id - Online-Einkauf",
 			subtitle_2    => "Ihre Kunden-Nr.	(139)$ord_items->{x_uid}",
 			legal_note    => $legal_note,
 			add_info      => "LS Nr. $id\-" . $C->now(10),
@@ -160,7 +180,7 @@
 			debug	      => $C->{CGI}->param('debug')
 		);
 		(my $save_as_short = $save_as) =~ s/^upload\///;
-		$A->set_order_status($order_id, 104, "Delivery Note created: $save_as_short", 'Admin UI');
+		$A->set_order_status($order_id, 104, "Delivery Note created: $save_as_short", 'Admin UI (OD)');
 	}
 	elsif ($bMailBill) {
 		my $doc     = $C->{CGI}->param('doc');
@@ -207,7 +227,7 @@
 
 	my %pay_meth_hr = (
 		1=>'cc', 2=>'cod', 3=>'bill', 4=>'paypal', 5=>'postcard', 6=>'prepay', 7=>'postcard direct', 9=>'2Checkout',
-		10=>'PCI 3', 11=>'TWINT', 14=>'Saferpay', 15=>'TWINT (SIX)', 16=>'Payrexx AG'
+		10=>'PCI 3', 11=>'TWINT', 14=>'Saferpay', 15=>'TWINT (SIX)', 16=>'Payrexx AG', 17=>'EDI Marktplatz'
 	);
 	$pay_meth_hr{$pay_meth} ||= "* $pay_meth *";
 	my %status_hr = ( 1=>'New', 3=>'<span class="badge badge-warning">STORNO</span>', 4=>'<span class="badge badge-success"><big>Okay</big></span>' );
@@ -275,7 +295,7 @@ function adjust_quant(id, quant, req_prod_id) {
 }
 function confirm_remove_order() {
 	if (confirm('+++ Okay to remove Order-ID <% $id %>? +++')) {
-		document.location='order.html?id=<% $id %>&action=del';
+		document.location='adm_order.html?id=<% $id %>&action=del';
 	}
 }
 % if ($bGenPDF or $bGenPDF2) {
@@ -341,7 +361,8 @@ Pay Method <b><%$pay_meth%> &middot; <% ucfirst $pay_meth_hr{$pay_meth} %></b> &
 
   <table>
   <tr>
-	<th style="text-align:left; padding-bottom:10px">Invoice</th>
+	<th style="text-align:left; padding-bottom:10px">Invoice <span
+		style="font-size:75%; color:#717171;">&ndash; <% uc $odat->{lang} %></span></th>
 	<th style="text-align:left; padding-bottom:10px; padding-left:111px">Delivery</th>
   </tr>
   <tr valign="top"><td>
@@ -367,7 +388,9 @@ Pay Method <b><%$pay_meth%> &middot; <% ucfirst $pay_meth_hr{$pay_meth} %></b> &
 %	}
 	<a href="user.html?id=<%$odat->{uid}%>"><%$odat->{deliv_firstname}%> <%$C->trim($odat->{deliv_lastname}) || 'n.a.'%></a><br>
 	<% $odat->{deliv_street} || 'N/A' %><br>
-	<% $odat->{deliv_country} %>-<% $odat->{deliv_zip} %> <% $odat->{deliv_city} || 'N/A' %>
+	<% $odat->{deliv_country} %>-<% $odat->{deliv_zip} %> <% $odat->{deliv_city} || 'N/A' %><br><br>
+
+	<% $odat->{deliv_phone} || 'Kein Telefon' %>
   </td></tr></table>
 
 </div>
@@ -476,8 +499,7 @@ Pay Method <b><%$pay_meth%> &middot; <% ucfirst $pay_meth_hr{$pay_meth} %></b> &
 % }
 
 <a href='sendmail.html?order_id=<% $id %>'>Send E-Mail</a> ... &mdash;
-	<a href='order-detail.html?id=<%$id%>'>Merchant E-Mail</a> &mdash;
-% # XXX	<a href='adm_order_detail.html?id=<%$id%>'>Merchant E-Mail</a> &mdash;
+	<a href='adm_order_detail.html?id=<%$id%>'>Merchant E-Mail</a> &mdash;
 	<a href='adm_order_detail_cust.html?id=<% $id %><% $debug ? '&debug=1' : ''%>'>Customer View</a>
 
 % if (@appmsgs) {
@@ -525,7 +547,7 @@ Pay Method <b><%$pay_meth%> &middot; <% ucfirst $pay_meth_hr{$pay_meth} %></b> &
 	<input type="submit" value="Update">
 	</form>
 
-	Dev <a href="../_callback/?payment_host=<%$C->{CONFIG}->{HTTP_HOST}%>&refno=<%$id%>&x=success">Complete Order</a><br>
+	Dev <a href="_callback/?payment_host=<%$C->{CONFIG}->{HTTP_HOST}%>&refno=<%$id%>&x=success">Complete Order</a><br>
 
 <script type="text/javascript">
 	function confirm_del(id) {
