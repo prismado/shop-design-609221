@@ -45,7 +45,8 @@
 
 					Freundliche Gr&uuml;sse<br>~ . $C->txt('site_company');
 			$C->mail_x(
-				to      => 'testxx@algonetic.ch',
+				# XXX to      => 'testxx@algonetic.ch',
+				to      => $email,
 				subject => 'PRO-Zone',
 				data    => \$mailtext
 			);
