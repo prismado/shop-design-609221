@@ -1,0 +1,54 @@
+<%init>
+	use ScreenPoint::Core;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+
+	my $cgi = $C->{CGI};
+
+	my $user   = $cgi->param('user');
+	my $pass   = $cgi->param('pass');
+
+	my $rc  = 0;
+	my $msg = '';
+	my $f_migrated = 0; # -- 09Jul2026
+
+	# XX my ($rc, $msg) = $C->authen(user=>$user, pass=>$pass, actiox=>'stay');
+
+
+	# ---------- Temp // 09Jul2026
+	my $sth = $C->{dbh}->prepare('SELECT id, password_hash, status FROM users WHERE uname = ? LIMIT 1');
+	   $sth->execute($user);
+	my ($uid, $password_hash, $user_status_id) = $sth->fetchrow_array;
+
+	if (length($password_hash) > 50) {
+		($rc, $msg) = $C->authen2(user => $user, pass => $pass);
+	}
+	else {
+		($rc, $msg) = $C->authen(user=>$user, pass=>$pass, action=>'stay');
+		# XXX $C->set_password2(uid => $uid, new_pass => $pass) unless $rc;
+		unless ($rc) {
+			$C->set_password2(uid => $uid, new_pass => $pass);
+			$C->log(msg => "N607100: UID $uid zu Argon2 migriert", service => '_sign_in');
+		}
+		$f_migrated = 1;
+	}
+	# ---------- /Temp
+
+
+	if ($rc) {
+		my $referer = $ENV{HTTP_REFERER} || $ENV{SCRIPT_URL};
+
+		$C->create_toast_note(
+			title => 'Loginfehler',
+			body  => qq~$msg<br><br>
+				Klicken Sie bei Bedarf auf Anmelden &rarr; Passwort vergessen~,
+			type  => 'danger',
+			style => '.toast, .max-w-300 { max-width: 400px !important; opacity: 0.95; }',
+			fs    => 16,
+			delay => 10000
+		);
+		$m->redirect($referer);
+	}
+
+	$m->redirect($ENV{HTTP_REFERER} || $ENV{SCRIPT_URL}) if $f_migrated; # -- temp!! Diese Zeile kann bald geloescht werden
+</%init>
