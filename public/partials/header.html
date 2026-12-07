@@ -114,7 +114,7 @@
                  Verschachtelte <a>-Tags (für "Adm") sind laut HTML-Spec ungültig und führten dazu,
                  dass die äussere Navigation die innere überstimmt hat. -->
             <div class="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-white
-              hover:bg-white/10 transition cursor-default">
+              hover:bg-white/10 transition cursor-default" onclick="toggleProfileMenu(event)">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
               </svg>
@@ -141,7 +141,7 @@
 %	}
 
 %	if ($perm->{uid} > 0) {
-            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100
+            <div id="profile-menu-panel" class="invisible opacity-0 group-hover:visible group-hover:opacity-100
                 absolute right-0 top-full w-44 rounded-xl bg-white shadow-lg ring-1 ring-black/5
                 py-1.5 text-sm text-gray-700 transition z-50">
               <a href="/account" class="flex items-center gap-2 px-4 py-2 hover:bg-red-50">
@@ -361,6 +361,41 @@
 		setTimeout(function () {
 			document.addEventListener('click', closeCartPreviewOnOutsideClick);
 		}, 0);
+	}
+
+	// -- Profil-Menü (Account-Icon): Auf Tablets/Smartphones gibt es kein Hover, daher öffnet ein
+	//    Tap das Menü (gleiches Öffnen-/Schliessen-Prinzip wie beim Warenkorb-Vorschau-Panel oben).
+	//    Auf Desktop (hasRealHover) bleibt es unverändert: Dort übernimmt bereits group-hover per CSS.
+	var profileMenuOpen = false;
+
+	function toggleProfileMenu(e) {
+		if (hasRealHover()) return;
+
+		e.stopPropagation();
+		var panel = document.getElementById('profile-menu-panel');
+		if (!panel) return;
+
+		profileMenuOpen = !profileMenuOpen;
+		panel.classList.toggle('invisible', !profileMenuOpen);
+		panel.classList.toggle('opacity-0', !profileMenuOpen);
+		panel.classList.toggle('visible', profileMenuOpen);
+		panel.classList.toggle('opacity-100', profileMenuOpen);
+
+		if (profileMenuOpen) {
+			setTimeout(function () {
+				document.addEventListener('click', closeProfileMenuOnOutsideClick);
+			}, 0);
+		}
+	}
+
+	function closeProfileMenuOnOutsideClick(e) {
+		var panel = document.getElementById('profile-menu-panel');
+		if (panel && panel.contains(e.target)) return;
+
+		profileMenuOpen = false;
+		panel.classList.add('invisible', 'opacity-0');
+		panel.classList.remove('visible', 'opacity-100');
+		document.removeEventListener('click', closeProfileMenuOnOutsideClick);
 	}
 
 	// -- Volltextsuche mit Type-ahead: ab 2 Zeichen wird /dyn/get-search-result.html abgefragt
