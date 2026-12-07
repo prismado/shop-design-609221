@@ -19,7 +19,7 @@
 	my $msg = '';
 
 	foreach ($cgi->all_parameters) {
-		$C->log(msg => "$_ = " . $cgi->param($_), service => 'dyn/resend-login', importance => 1);
+		$C->log(msg => "$_ = " . $cgi->param($_), service => 'dyn/resend-login', importance => 2);
 	}
 
 	# my $sid = $C->getSID();
