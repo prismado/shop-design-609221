@@ -10,7 +10,7 @@
 	my $sth = $C->{dbh}->prepare(qq~
 		select	DISTINCT id
 		from	vproducts
-		where	lang='de' and campaign_id=$token_id
+		where	lang='de' and campaign_id=$token_id and `count` > 0
 		limit	2000
 	~);
 	$sth->execute();
