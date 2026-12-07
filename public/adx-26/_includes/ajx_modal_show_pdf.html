@@ -56,7 +56,8 @@
 	<h3 style="margin-top:-10px; font-size:1.5rem"><i class="icon icon-qrcode"></i> PDF QR Invoice &middot; Order-ID <% $id %></h3>
 
 	<div class="ExternalFiles" style="margin-top:20px">
-		<iframe class="form-control" style="width:78vw; height:80vh" src="<% $pdf_sess{pdf_save_as} %>"></iframe>
+		<iframe class="form-control" style="width:78vw; height:80vh" src="/<% $pdf_sess{pdf_save_as} %>"></iframe>
+% # XX		<iframe class="form-control" style="width:78vw; height:80vh" src="<% $pdf_sess{pdf_save_as} %>"></iframe>
 	</div>
 
 %  if ($is_devel) {
