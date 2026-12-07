@@ -98,8 +98,13 @@ foreach my $order_ref (@{ $data->{orders} }) {
     print "BESTELLUNG - V0.8002\n";
     print "=" x 80, "\n";
 
-	open my $report_fh, '>:encoding(UTF-8)', "/tmp/zz_trash_$order{order_id}.txt"
+	my $now10 = $C->now(10); # -- 07Dec2026
+
+	open my $report_fh, '>:encoding(UTF-8)', "/tmp/zz_trash_$order{order_id}_$now10\.txt"
 		or die "Kann Datei nicht öffnen: $!";
+
+	printf {$report_fh} "%-31s %s\n", 'x_process_time_start', $C->now(2); # -- 07Dec2026
+	printf {$report_fh} "\n";
 
 	foreach (sort keys %order) {
 		next unless defined $order{$_};
@@ -301,6 +306,9 @@ foreach my $order_ref (@{ $data->{orders} }) {
 		}
 	}
 	# /XX temp ---------------------------------------
+
+	printf {$report_fh} "\n";
+	printf {$report_fh} "%-31s %s\n", 'x_process_time_end', $C->now(2); # -- 07Dec2026
 
 	close $report_fh;
 }
