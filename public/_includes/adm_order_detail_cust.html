@@ -102,7 +102,11 @@
 </form>
 
 <p>
-	[ <a href="adm_order_detail_cust.html?bResend=1&id=<% $id %>&version=4"><big><b>Resend to the Customer with PDF Receipt</b></big></a> ]
+	<big>
+		[ <a href="adm_order_detail_cust.html?bResend=1&id=<% $id %>&version=4">
+			<b>Resend to the Customer with PDF Receipt</b>
+		</a> ]
+	</big>
 		&ndash; (<% $args{cust_email} %>)
 </p>
 
@@ -114,7 +118,7 @@
 	<a style='color:maroon; font-weight:bold' href='admix.html?func=orders&id=<% $id %>'>Del</a> ...
 % }
 <%doc>
-	Algo-23
+	Algo-23 / Algo-26
 
 	__METACLONING__
 </%doc>
