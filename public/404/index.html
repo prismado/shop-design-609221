@@ -13,7 +13,7 @@
 	# -- Whitelist statt Blacklist: Nur übliche URL-Pfad-Zeichen bleiben erhalten, alles andere wird
 	# entfernt. Da keines der erlaubten Zeichen in HTML eine Sonderbedeutung hat, ist dadurch auch
 	# kein HTML-Escaping für die Anzeige nötig.
-	(my $searched = $ENV{REDIRECT_URL} // '') =~ tr{a-zA-Z0-9_./~-}{}cd;
+	(my $searched = $ENV{REDIRECT_URL} // '') =~ tr{a-zA-Z0-9_./~#-}{}cd;
 </%init>
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
