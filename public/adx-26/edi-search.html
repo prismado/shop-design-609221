@@ -8,16 +8,20 @@
 	my $A = ScreenPoint::Auctionline->new($C);
 
 	my $cgi = $C->{CGI};
-	my $edi_order_nr = $cgi->param('edi_order_nr') + 0;
+	my $edi_order_nr = $cgi->param('edi_order_nr');
 	my $bSearch      = $cgi->param('bSearch');
 	my $narrow       = $cgi->param('narrow');
 
 	my $debug = $C->getSessData('debug') || 0;
 	my $perm  = $C->get_user_perm();
 
-	if ($edi_order_nr && length($edi_order_nr) < 8) {
-		$C->create_toast_note(body=>'<center>EDI-Nummer muss mindestens 8-stellig sein</center>', type=>'error', width=>'405px', fs=>18, delay=>8000);
-		# XXX $edi_order_nr = 0;
+	my $edi_order_nr_valid = $edi_order_nr =~ /\A[%0-9A-Za-z_-]+\z/ ? 1 : 0; # -- 15Oct2026
+	   $edi_order_nr_valid = 0 if length($edi_order_nr) < 8;
+
+	# XXX if ($edi_order_nr && length($edi_order_nr) < 8) {
+	if ($edi_order_nr && !$edi_order_nr_valid) {
+		$C->create_toast_note(body=>'<center>EDI-Nummer ist ung&uuml;ltig: mindestens 8 Stellen</center>',
+					type => 'error', width => '405px', fs => 18, delay => 7000);
 	}
 
 	my @breadcrumb = ();
@@ -65,7 +69,10 @@
 				<div class="row gutters-sm">
 					<div class="col-12 mb-3">
 						<div class="portlet">
-							<& _includes/edi-search.html, A=>$A, C=>$C, bSearch=>$bSearch, debug=>$debug &>
+							<& _includes/edi-search.html, A=>$A, C=>$C,
+								edi_order_nr_valid => $edi_order_nr_valid,
+								bSearch=>$bSearch, debug=>$debug
+							&>
 						</div>
 					</div>
 				</div>
