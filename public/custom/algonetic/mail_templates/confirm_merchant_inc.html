@@ -29,6 +29,7 @@
 		pc3 => $C->prop('creditcard'),
 		twi => 'TWINT',
 		prx => 'Payrexx AG',
+		edi => 'EDI (Marktplatz)',
 		six => $C->prop('creditcard')
 	);
 
@@ -155,6 +156,19 @@
 	<% ${$order_stmt->{out}} %>
 </table>
 
+% # ----------------------------------------------------------------------------------------------------------------------------
+<%perl>
+	my $sth = $C->{dbh}->prepare(
+		"select xval from orders_status where order_id=$s{order_id} and status_id IN (800,950) order by id desc limit 3");
+	   $sth->execute();
+</%perl>
+<p style="margin-top:15px;">
+% while(my $r = $sth->fetch()) {
+	<% $C->web_enc($r->[0]) %><br>
+% }
+</p>
+% # ----------------------------------------------------------------------------------------------------------------------------
+
 <hr noshade size="1" align="left" style="width:98%" />
 % if ($odat->{remarks}) {
 	<p style="background-color:#ffffb3"><b>Kunden-Bemerkung:</b><br>
@@ -180,7 +194,7 @@ href="https://<%$C->{CONFIG}->{HTTP_HOST}%>/adm_order.html?id=<%$s{order_id}%>">
 
 <br />
 % # --------------------------- "...-A6" stands for ALGO Version 6
-<span style="font-size:0.7rem; color:#b0b0b0"><center>[ Vorlage V # 308212-A9 &ndash; Prismado &ndash; confirm_merchant_inc ]</center></span>
+<span style="font-size:0.7rem; color:#b0b0b0"><center>[ Vorlage V # 308212-A10 &ndash; Prismado &ndash; confirm_merchant_inc ]</center></span>
 </body>
 </html>
 <!-- ============================== Confirmation Merchant End ============================== -->
