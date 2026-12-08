@@ -43,9 +43,12 @@
 
 					Der Token-Code f&uuml;r Ihre PRO-Zone lautet: <b>$token</b><br><br>
 
+					PRO-Zone URL:
+				<a href="https://$C->{CONFIG}->{HTTP_HOST}/prozone">https://$C->{CONFIG}->{HTTP_HOST}/prozone</a>
+					<br><br>
+
 					Freundliche Gr&uuml;sse<br>~ . $C->txt('site_company');
 			$C->mail_x(
-				# XXX to      => 'testxx@algonetic.ch',
 				to      => $email,
 				subject => 'PRO-Zone',
 				data    => \$mailtext
