@@ -7,6 +7,14 @@
 	my $searched = $args{searched};
 	my $C    = $args{C};
 	my $A    = $args{A};
+
+	my $suggest_msg;
+	if ($searched =~ /\.html$/) {
+		(my $try_url = $searched) =~ s/\.html$//;
+		$suggest_msg = qq{Sie haben "$searched" eingegeben.<br><br>}
+			. qq{Die URL könnte sich geändert haben. Möchten Sie vielleicht }
+			. qq{<a href="$try_url" class="text-gray-900 underline hover:text-red-700"><b>$try_url</b></a> versuchen?};
+	}
 </%init>
 
 	<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
@@ -17,14 +25,10 @@
 				loading="lazy">
 
 			<div class="mt-10 mb-10">
-%				if ($searched =~ /\.html$/) {
-%					(my $try_url = $searched) =~ s/\.html$//;
-					<p class="mb-12">
-						Sie haben <span class="text-red-600">"<% $searched %>"</span> eingegeben.<br><br>
-
-						Die URL könnte sich geändert haben.<br>
-						Möchten Sie vielleicht <a href="<% $try_url %>" class="text-gray-900 underline hover:text-red-700"><b><% $try_url %></b></a> versuchen?
-					</p>
+%				if ($suggest_msg) {
+				<div class="mb-12">
+					<& ../partials/inc_alert.html, msg => $suggest_msg, type => 'info' &>
+				</div>
 %				}
 				<hr />
 				<h2 class="text-sm font-bold ZZuppercase tracking-wider ZZtext-gray-400 mt-1 mb-3">
