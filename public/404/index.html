@@ -8,6 +8,9 @@
 
 	my $perm = $C->get_user_perm();
 
+	# -- $ENV{REQUEST_URI}
+	my $searched = $ENV{REDIRECT_URL};
+
 	# XXX my $cgi = $C->{CGI};
 	# XXX my $debug = $cgi->param('debug');
 </%init>
@@ -42,7 +45,7 @@
 
 	<!-- Produkte (Mitte, ca. 70%) -->
 	<section>
-		<& parts/404_main.html, C => $C, A => $A &>
+		<& parts/404_main.html, searched => $searched, C => $C, A => $A &>
 	</section>
 
 </div>
