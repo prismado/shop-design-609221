@@ -48,7 +48,6 @@ my $A = ScreenPoint::Auctionline->new($C);
 
 my $START_TIME = strftime('%Y-%m-%dT%H%%3A%M%%3A00Z', gmtime(time() - 21600)); # -- 6 hrs
 my $END_TIME   = strftime('%Y-%m-%dT%H%%3A%M%%3A00Z', gmtime(time() +  7200));
-# my $END_TIME   = strftime('%Y-%m-%dT23%%3A59%%3A59Z', gmtime(time()));
 my $API_KEY    = $Options{api_token};
 my $API_EP     = $Options{api_endpoint};
 my $SHOP_ID    = $Options{shop_id} + 0;
@@ -100,9 +99,9 @@ foreach my $order_ref (@{ $data->{orders} }) {
     print "BESTELLUNG - V0.8002\n";
     print "=" x 80, "\n";
 
-	my $now10 = $C->now(10); # -- 07Dec2026
+	my $now13 = $C->now(13); # -- 08Dec2026
 
-	open my $report_fh, '>:encoding(UTF-8)', "/tmp/zz_trash_$order{order_id}_$now10\.txt"
+	open my $report_fh, '>:encoding(UTF-8)', "/tmp/zz_trash_$order{order_id}_$now13\.txt"
 		or die "Kann Datei nicht öffnen: $!";
 
 	printf {$report_fh} "%-31s %s\n", 'x_process_time_start', $C->now(2); # -- 07Dec2026
