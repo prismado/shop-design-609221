@@ -4,6 +4,7 @@
 	my %args = $m->caller_args(0);
 
 	my $perm = $args{perm};
+	my $searched = $args{searched};
 	my $C    = $args{C};
 	my $A    = $args{A};
 </%init>
@@ -16,6 +17,9 @@
 				loading="lazy">
 
 			<div class="mt-10 mb-10">
+%				if ($searched =~ /\.html$/) {
+					Sie haben "<% $searched %>" eingegeben.<br><br>
+%				}
 				<h2 class="text-sm font-bold ZZuppercase tracking-wider ZZtext-gray-400 mb-3">
 					Vorschläge aus unserem Sortiment
 				</h2>
