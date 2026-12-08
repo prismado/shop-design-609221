@@ -40,7 +40,8 @@
 %		my $img_exists = -e "$C->{CONFIG}->{DOCUMENT_ROOT}$img_url" ? 1 : 0;
 %		   $img_url = 'https://placehold.co/250x250/FAFAFA/CCCCCC?text=Kein+Bild%0Avorhanden' unless $img_exists;
 
-		<a href="/product/?id=<% $id %>" class="group block bg-white rounded-xl border border-gray-200 p-2.5
+% #		/product/?id=<% $id %>
+	<a href="/product/<% $prod->{title_enc} %>/<% $id %>" class="group block bg-white rounded-xl border border-gray-200 p-2.5
 					hover:shadow-md hover:border-red-300 transition">
 			<div class="relative mb-2 overflow-hidden rounded-lg">
 				<img src="<% $img_url %>" alt="Tagesangebot" loading="lazy"
