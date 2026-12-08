@@ -10,10 +10,10 @@
 	my $lang = $C->getSessData('_current_lang') || 'de';
 
 	# -- $ENV{REQUEST_URI}
-	# -- Vollständiges HTML-Escaping (inkl. '&' selbst) statt nur '<'/'>' zu entfernen: Sonst liesse
-	# sich die Entfernung über die Entity-Schreibweise umgehen (z. B. "&lt;script&gt;" im Pfad), die
-	# der Browser beim Rendern wieder zu echten Tags dekodieren würde.
-	(my $searched = $ENV{REDIRECT_URL} // '') =~ s/([&<>"'])/'&#' . ord($1) . ';'/ge;
+	# -- Whitelist statt Blacklist: Nur übliche URL-Pfad-Zeichen bleiben erhalten, alles andere wird
+	# entfernt. Da keines der erlaubten Zeichen in HTML eine Sonderbedeutung hat, ist dadurch auch
+	# kein HTML-Escaping für die Anzeige nötig.
+	(my $searched = $ENV{REDIRECT_URL} // '') =~ tr{a-zA-Z0-9_./~-}{}cd;
 </%init>
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
