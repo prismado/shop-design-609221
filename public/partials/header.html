@@ -154,6 +154,12 @@
                 </svg>
                 Profil
               </a>
+%		if ($perm->{is_admin}) {
+			<a href="/adx-26/orders"
+				class="flex items-center gap-2 px-4 py-2 hover:bg-red-50">
+				X Bestellungen
+			</a>
+%		}
 %		if ($perm->{is_devel}) {
 			<a href="/adx/manage-property.html?area=content_top_notch"
 				class="flex items-center gap-2 px-4 py-2 hover:bg-red-50">
