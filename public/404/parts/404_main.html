@@ -12,14 +12,9 @@
 	my $suggest_msg;
 
 	if ($searched eq '/prozone.html') {
-		$suggest_msg = qq~
-			<b>Diese Adresse hat sich geändert</b><br><br>
-
-			PRO-Zone<br><br>
-
-			Neue URL: <a class="text-gray-900 underline hover:text-red-700"
-				href="/prozone">https://$C->{CONFIG}->{HTTP_HOST}/prozone</a>
-		~;
+		$suggest_msg = qq{<b>Die PRO-Zone ist umgezogen.</b><br><br>}
+			. qq{Bitte verwenden Sie die neue Adresse: }
+			. qq{<a href="/prozone" class="text-gray-900 underline hover:text-red-700"><b>/prozone</b></a>};
 	}
 	elsif ($searched =~ /\.html$/) {
 		(my $try_url = $searched) =~ s/\.html$//;
