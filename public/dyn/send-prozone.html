@@ -32,9 +32,9 @@
 	}
 
 	if ($bGo && length($email) > 4) {
-		my $second_level_dom = $C->grep_2nd_level_dom($maildom);
+		# XX my $second_level_dom = $C->grep_2nd_level_dom($maildom);
 		$company_id = $C->query(
-			"select company_id from campaign_maildom where mail_domain='$second_level_dom' order by id desc limit 1")->[0];
+			"select company_id from campaign_maildom where mail_domain='$maildom' order by id desc limit 1")->[0];
 		if ($company_id) {
 			my ($token, $token_id) = @{$C->query(
 			"select token, id from campaign_data where company_id=$company_id order by id desc limit 1")};
@@ -56,7 +56,8 @@
 			$reenable = 1;
 		}
 		else {
-			push(@msgs, "Nicht gefunden: $second_level_dom");
+			# XX push(@msgs, "Nicht gefunden: $second_level_dom");
+			push(@msgs, "Nicht gefunden: $maildom");
 			$rc       = 1;
 			$reenable = 1;
 		}
