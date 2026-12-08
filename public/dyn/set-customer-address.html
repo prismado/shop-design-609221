@@ -24,8 +24,6 @@
 	}
 	else {
 		# -- Benutzer existiert noch nicht
-		$C->log(msg => "N610071: Benutzer existiert noch nicht",
-				service => 'set-customer-address', importance => 1);
 		my %data = ();
 		   $data{cust_name}    = $cgi->param('firstname_2') // '';
 		   $data{cust_surname} = $cgi->param('lastname_2')  // '';
@@ -35,12 +33,11 @@
 			$data{"cust_$key_new"} = $cgi->param($key);
 		}
 		($rc, $msg) = $A->create_user(\%data);
-		# XX $C->log(msg => "RC $rc $msg, UID $A->{uid}", importance => 1);
-		$C->framework_login(uname => $data{cust_email}) unless $rc;
-	}
 
-	foreach ($cgi->all_parameters) {
-		# XX $C->log(msg => "XX $_ = " . $cgi->param($_), service => 'set-customer-address', XXimportance => 1);
+		$C->log(msg => "N610071: Benutzer $data{cust_email} wurde erstellt: RC $rc $msg",
+				service => 'set-customer-address', importance => 2);
+
+		$C->framework_login(uname => $data{cust_email}) unless $rc;
 	}
 
 	# -- JSON-Ausgabe mit UTF-8-Kodierung
