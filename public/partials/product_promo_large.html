@@ -13,6 +13,7 @@
 		push(@mnd_opts, $label);
 		$mand_count++;
 	}
+	$prod->{mand_count} = $mand_count;
 
 	my $img_url    = $prod->{image}->{url};
 	   $img_url    = '/assets/images/no_image.webp' unless $prod->{image}->{ext};
