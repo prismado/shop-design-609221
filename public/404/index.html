@@ -7,6 +7,7 @@
 	my $A = ScreenPoint::Auctionline->new($C);
 
 	my $perm = $C->get_user_perm();
+	my $lang = 'de';
 
 	# -- $ENV{REQUEST_URI}
 	(my $searched = $ENV{REDIRECT_URL}) =~ tr/<>//d;
@@ -42,7 +43,7 @@
 
 	<!-- Produkte (Mitte, ca. 70%) -->
 	<section>
-		<& parts/404_main.html, searched => $searched, C => $C, A => $A &>
+		<& parts/404_main.html, lang => $lang, searched => $searched, C => $C, A => $A &>
 	</section>
 
 </div>
