@@ -14,7 +14,7 @@
 	if ($searched eq '/prozone.html') {
 		$suggest_msg = qq{<b>Die PRO-Zone ist umgezogen.</b><br><br>}
 			. qq{Bitte verwenden Sie die neue Adresse: }
-			. qq{<a href="/prozone" class="text-gray-900 underline hover:text-red-700"><b>/prozone</b></a><br><br>}
+	. qq{<a href="/prozone" class="text-gray-900 underline hover:text-red-700"><b>https://$C->{CONFIG}->{HTTP_HOST}/prozone</b></a><br><br>}
 			. qq{Bitte passen Sie Ihr Lesezeichen bzw. die Verlinkung in Ihrem Intranet entsprechend an.};
 	}
 	elsif ($searched =~ /\.html$/) {
