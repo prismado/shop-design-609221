@@ -1,10 +1,14 @@
 <%init>
 	my %args = $m->caller_args(0);
 
+	use utf8; # -- 09Dec2026
+
 	my $C     = $args{C};
 	my $A     = $args{A};
 	my $id    = $args{id};
 	my $prod  = $args{prod};
+
+	# -- $prod->{extra}: 1=Neugerät / 2=Refurbished
 
 	my $img_url    = $prod->{image}->{url};
 	   $img_url    = '/assets/images/no_image.webp' unless $prod->{image}->{ext};
