@@ -8,6 +8,9 @@
 	my $id    = $args{id};
 	my $prod  = $args{prod};
 
+	my $lang    = $args{lang}    || 'de';       # -- 09Dec2026
+	my $lbl_new = $args{lbl_new} || 'Neugerät'; # -- 09Dec2026
+
 	# -- $prod->{extra}: 1=Neugerät / 2=Refurbished
 
 	my $img_url    = $prod->{image}->{url};
@@ -35,7 +38,7 @@
 %		}
 %		if ($prod->{extra} == 1) {
 			<span class="bg-green-50 text-green-700 border border-green-200 text-[11px] font-bold
-				uppercase tracking-wide px-2.5 py-1 rounded-full shadow-sm">Neugerät</span>
+				uppercase tracking-wide px-2.5 py-1 rounded-full shadow-sm"><% $lbl_new %></span>
 %		}
 		</div>
 %	}
