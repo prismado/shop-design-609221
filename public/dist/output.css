@@ -11035,6 +11035,14 @@
   .has-\[\:checked\]\:bg-white:has(:is(:checked)) {
     background-color: var(--color-white);
   }
+  @media (width >= 600px) {
+    .min-\[600px\]\:block {
+      display: block;
+    }
+    .min-\[600px\]\:hidden {
+      display: none;
+    }
+  }
   @media (width >= 40rem) {
     .sm\:absolute {
       position: absolute;
