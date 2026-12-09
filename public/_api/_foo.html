@@ -1,0 +1,95 @@
+<%init>
+	use utf8;
+	binmode STDERR, ':encoding(UTF-8)';
+
+	# -- Created: 12Jun2026
+
+	use Prismado::API;
+	use JSON::PP;
+	use MIME::Base64 qw(decode_base64);
+	use CGI qw(-utf8);
+	use JSON::PP qw(decode_json);
+	use ScreenPoint::Core;
+	use Data::Dumper;
+
+	my $C = ScreenPoint::Core->new($r, $m);
+
+	my $API = Prismado::API->new();
+	my $cgi = CGI->new;
+
+	(my $token = $r->headers_in->{'Authorization'}) =~ s/^Bearer //;
+
+	my $token_decoded = decode_base64($token); # -- e.g. 60516101707.2914c2a3b5835bed4d553293b2fdaa59.ag.serviceportal.swiss.169
+
+	my $api_uid = 0;
+	if ($token eq 'NjA1MTYxMDE3MDcuMjkxNGMyYTNiNTgzNWJlZDRkNTUzMjkzYjJmZGFhNTkuYWcuc2VydmljZXBvcnRhbC5zd2lzcy4xNjk=') {
+		$api_uid = (split /\./, $token_decoded)[5] + 0;
+	}
+
+	my $hostname    = `hostname`; chomp $hostname;
+	my $result_code = 0;
+
+	my %para = ();
+	foreach (split /\&/, $ENV{QUERY_STRING}) {
+		my ($key, $val) = split /\=/;
+		$para{$key} = $val;
+	}
+
+	my $json = $cgi->param('POSTDATA');
+	my $jdata;
+	eval { $jdata = decode_json($json); };
+	$result_code = 2 if $@;
+
+	if ($api_uid > 0) {
+		foreach my $key (keys %$jdata) {
+			my $val = $jdata->{$key};
+			print STDERR "XX $key = $val\n";
+			
+			$API->log(action => "[ json ] - $key = $val", service => $ENV{REMOTE_ADDR});
+			if ( $val =~ /^HASH/ ) {
+				foreach (keys %$val) {
+					if ($val->{$_} =~ /^HASH/) {
+						$API->log(action => "[ json ] - HASH $_ = " . Dumper $val->{$_});
+					}
+					else {
+						$API->log(action => "[ json ] - $key / $_ = $val->{$_}");
+					}
+				}
+			}
+		}
+	}
+	else {
+		$result_code = 1;
+	}
+
+	# -- true/false-Wert: JSON::PP::true
+
+	my $data = {
+		hostname => $hostname,
+		version  => "0.8003",
+		api_uid     => $api_uid,
+		result_code => $result_code,
+		message     => "Tbd, pid $$"
+	};
+
+	$r->content_type("text/plain; charset=utf-8");
+</%init>
+<% JSON::PP
+    ->new
+    ->utf8
+    ->pretty
+    ->canonical
+    ->encode($data)
+%>
+<%doc>
+curl -X POST \
+  'https://shop.im1.algonetic.ch/_api/_foo' \
+  -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer ${TOKEN}" \
+  --data-raw '{
+    "ssy_order_id": 9,
+    "u_type": "INV"
+  }'
+
+# alter table log MODIFY COLUMN `action` VARCHAR(511) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
+</%doc>

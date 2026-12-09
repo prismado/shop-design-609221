@@ -1,0 +1,67 @@
+<%init>
+	use utf8;
+
+	# -- Created: 12Jun2026
+
+	use Prismado::API;
+	use JSON::PP;
+	use MIME::Base64 qw(decode_base64);
+
+	my $API = Prismado::API->new();
+
+	my $errors = $API->get_errors(
+		time_range_sec => 600,
+		within_min     => 300
+	);
+
+	(my $token = $r->headers_in->{'Authorization'}) =~ s/^Bearer //;
+
+	my $token_decoded = decode_base64($token); # -- e.g. 60516101707.2914c2a3b5835bed4d553293b2fdaa59.ag.serviceportal.swiss.169
+
+	my $api_uid = 0;
+	if ($token eq 'NjA1MTYxMDE3MDcuMjkxNGMyYTNiNTgzNWJlZDRkNTUzMjkzYjJmZGFhNTkuYWcuc2VydmljZXBvcnRhbC5zd2lzcy4xNjk=') {
+		$api_uid = (split /\./, $token_decoded)[5] + 0;
+	}
+
+	my $hostname = `hostname`;
+	chomp $hostname;
+
+	# -- true/false-Wert: JSON::PP::true
+
+	my $data = {
+		hostname => $hostname,
+		version  => "$errors->{version}",
+		errors   => {
+			count      => $errors->{error_count},
+			last_at    => $errors->{last_error},
+			within_min => $errors->{within_min}
+		},
+		api_uid     => $api_uid,
+		result_code => $errors->{error_count} ? 1 : 0,
+		message     => "$errors->{error_count} schwerwiegende Fehler ($errors->{last_error})"
+	};
+
+	$r->content_type("text/plain; charset=utf-8");
+</%init>
+<% JSON::PP
+    ->new
+    ->utf8
+    ->pretty
+    ->canonical
+    ->encode($data)
+%>
+<%doc>
+curl -X GET "https://www2.auctionline.ch/_api/get_errors" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN"
+
+	{
+	   "errors" : {
+	      "count" : 0,
+	      "country" : "CH",
+	      "last_at" : null
+	   },
+	   "hostname" : "shop.im1.algonetic.ch",
+	   "version" : "0.8005"
+	}
+</%doc>

@@ -1,0 +1,45 @@
+<%init>
+	use utf8;
+
+	use Prismado::API;
+	use JSON::PP;
+	use MIME::Base64 qw(decode_base64);
+
+	my $API = Prismado::API->new();
+
+	my $foo = $API->_foo();
+
+	(my $token = $r->headers_in->{'Authorization'}) =~ s/^Bearer //;
+
+	my $token_decoded = decode_base64($token); # -- e.g. 60516101707.2914c2a3b5835bed4d553293b2fdaa59.ag.serviceportal.swiss.169
+
+	if ($token eq 'NjA1MTYxMDE3MDcuMjkxNGMyYTNiNTgzNWJlZDRkNTUzMjkzYjJmZGFhNTkuYWcuc2VydmljZXBvcnRhbC5zd2lzcy4xNjk=') {
+	}
+
+	my $hostname = `hostname`;
+	chomp $hostname;
+
+	my $data = {
+		system  => $hostname,
+		version => 1,
+		active  => JSON::PP::true,
+		roles   => ["admin", "user"],
+		address => {
+			city    => "Switzerland",
+			country => "CH",
+		},
+		methods => [
+			{ id => 1, name => "Foo $$" },
+			{ id => 2, name => "Bar" },
+		],
+	};
+
+	$r->content_type("text/plain; charset=utf-8");
+</%init>
+<% JSON::PP
+    ->new
+    ->utf8
+    ->pretty
+    ->canonical
+    ->encode($data)
+%>
