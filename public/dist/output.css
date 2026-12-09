@@ -11332,6 +11332,9 @@
     .lg\:top-1\/2 {
       top: calc(1 / 2 * 100%);
     }
+    .lg\:top-\[var\(--header-h\,0px\)\] {
+      top: var(--header-h,0px);
+    }
     .lg\:left-full {
       left: 100%;
     }
