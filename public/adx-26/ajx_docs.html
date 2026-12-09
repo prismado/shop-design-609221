@@ -1,0 +1,56 @@
+<%init>
+	use ScreenPoint::Core;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+
+	my $cgi = $C->{CGI};
+
+	my $debug = $cgi->param('debug');
+	my $uid   = $cgi->param('uid');
+	my $del   = $cgi->param('del');
+
+	if ($del) {
+		$C->log(msg=>"Delete $del from UID $uid", importance=>1);
+		unlink "$ENV{DOCUMENT_ROOT}/produkte/docs/uid_$uid\_$del";
+		$m->redirect("user.html?id=$uid");
+	}
+</%init>
+% if ($debug) {
+<input type="hidden" name="debug" value="1">
+% }
+<input stylx='font-size:10px' type="file" name="file" />
+<input class="btn" name="bUpd" type="submit" value="Go">
+<br /><br />
+
+% opendir(D, "$ENV{DOCUMENT_ROOT}/produkte/docs");
+
+<table class="table table-hover">
+<thead>
+	<tr>
+	<th>File</th>
+	<th style="width:12%; text-align:right">Size</th>
+	<th style="text-align:center; width:6%">Delete</th>
+	</tr>
+</thead>
+% my $i = 0;
+% while(my $f = readdir(D)) {
+%	next unless $f =~ /^uid_$uid\_/;
+%	$i++;
+%	my $size = -s "$ENV{DOCUMENT_ROOT}/produkte/docs/$f";
+%	(my $f_disp = $f) =~ s/^uid_$uid\_//;
+	<tr>
+	<td><a href="produkte/docs/<%$f%>"><%$f_disp%></a></td>
+	<td style="text-align:right"><%int($size / 1024)%> KB</td>
+	<td style="text-align:center"><a style="color:red" href="ajx_docs.html?del=<%$f_disp%>&uid=<%$uid%>"><i class="icon-remove"></i></a></td>
+	</tr>
+% }
+% unless ($i) {
+	<tr><td colspan="3">No documents at this time</td></tr>
+% }
+</table>
+
+% closedir(D);
+
+<%doc>
+	__METACLONING__
+</%doc>
