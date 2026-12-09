@@ -39,7 +39,7 @@
 %	my $size = -s "$ENV{DOCUMENT_ROOT}/produkte/docs/$f";
 %	(my $f_disp = $f) =~ s/^uid_$uid\_//;
 	<tr>
-	<td><a href="produkte/docs/<%$f%>"><%$f_disp%></a></td>
+	<td><a href="../produkte/docs/<% $f %>"><% $f_disp %></a></td>
 	<td style="text-align:right"><%int($size / 1024)%> KB</td>
 	<td style="text-align:center"><a style="color:red" href="ajx_docs.html?del=<%$f_disp%>&uid=<%$uid%>"><i class="icon-remove"></i></a></td>
 	</tr>
