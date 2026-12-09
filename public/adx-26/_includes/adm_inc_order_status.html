@@ -96,19 +96,30 @@
 %				$xval =~ s/qr_bill_$id\_$pdf_ref\.pdf/$a_tag href="upload\/qr_bill_$id\_$pdf_ref\.pdf">qr_bill_$id\_$pdf_ref\.pdf<\/a>/;
 %			}
 %			else {
-%				$xval =~ s/dn_$id\_$pdf_ref\.pdf/$a_tag href="\/upload\/dn_$id\_$pdf_ref\.pdf">dn_$id\_$pdf_ref\.pdf<\/a>/;
+%				$xval =~ s/dn_$id\_$pdf_ref\.pdf/$a_tag href="upload\/dn_$id\_$pdf_ref\.pdf">dn_$id\_$pdf_ref\.pdf<\/a>/;
 %			}
 %		}
 		<tr>
 		<td nowrap><% $C->trans_date_short($d->{created_at}) %></td>
 		<td style="color:#a1a1a1; text-align:center; font-size:0.9em;"><% $d->{status_id} %></td>
-		<td class="td_max_w600">
-%			if ($d->{status_id} == 226 && $xval =~ /.*\{\{(\d+)\}\}/) {
+		<td class="td_max_w600"
+%			if ($d->{status_id} == 500) {
+				style='background-color:#FFF0D6; color:#9A5B00;'
+%			}
+		>
+%			if ($d->{status_id} == 226 && $xval =~ /.*\{\{(.+)\}\}/) {
 %				my $edi_order_nr = $1;
+%				$deeplink_url = 'https://mediamarktsaturn.mirakl.net/mmp/shop/order/' if $edi_order_nr =~ /\d+\_\d+/; # -- 10Oct2026
+%				my ($partner_domain) = $deeplink_url =~ m{https?://([^/)\]]+)}; # -- 11Oct2026
 %				$xval = qq~EDI Order Nr. <a target="_blank" href="$deeplink_url$edi_order_nr">$edi_order_nr</a> &#8599;
-%					<span style="font-size:0.66rem; color:#919191; margin-left:10px;">partner.galaxus.ch</span>~;
+%					<span style="font-size:0.66rem; color:#919191; margin-left:10px;">$partner_domain</span>~;
 %				if ($perm->{is_devel}) {
+%					if ($deeplink_url =~ /mirakl\.net/) {
+%						$xval = "$xval &ndash; <a href=\"/_systex/data/import/edi/ORDP_2_$edi_order_nr\.json\">JSON</a>";
+%					}
+%					else {
 %					$xval = "$xval &mdash; <a href=\"/_systex/data/import/edi/GORDP_10391065_$edi_order_nr\.xml\">XML</a>";
+%					}
 %				}
 %			}
 %			elsif ($xval =~ /\bE501092\b.*(\d+) x Prod-ID (\d+) requested/) {
@@ -123,7 +134,7 @@
 %			}
 %			if ($d->{status_id} == 400 && $odat->{dhl_shipmentTrackingNumber}) {
 				/ <% $odat->{dhl_shipmentTrackingNumber} %>
-				&middot; <a href="../<% $odat->{dhl_doc_path} %>">Express Label <% $odat->{deliv_city} %></a>
+				&middot; <a href="<% $odat->{dhl_doc_path} %>">Express Label <% $odat->{deliv_city} %></a>
 				&middot; <a target="_blank" rel="noopener noreferrer"
 			href="<% $dhl_track_url %>&tracking-id=<% $odat->{dhl_shipmentTrackingNumber} %>"><% $C->get_safe_property('unicode_truck_9951', 'sys') %></a>
 				&middot; <a style="font-size:0.66rem;" href="/adx/dev-lab-shipment.html?order_id=<% $id %>">Tracking</a>
@@ -146,8 +157,7 @@
 				N/A
 %			}
 %			if ($args{is_devel} or $perma_debug) {
-				<a class="pull-right"
-				href="/adm_db_edit.html?table=orders_status&wcl=id%3D<% $d->{id} %>"><i class="icon-pencil"></i><small>e</small></a>
+				<a class="pull-right" href="adm_db_edit.html?table=orders_status&wcl=id%3D<% $d->{id} %>"><i class="icon-pencil"></i><small>e</small></a>
 %			}
 		</td>
 		</tr>
