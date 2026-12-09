@@ -4,7 +4,7 @@
 
 MC="minio-client"
 
-UPLOAD_DIR="/var/www/apps/www.auctionline.ch/html/upload"
+UPLOAD_DIR="/var/www/apps/www-new.auctionline.ch/html/upload"
 TARGET="s3-algo/backup-ssg/auctionline/upload/"
 # TARGET="local/backup-ssg/auctionline/upload/"
 
