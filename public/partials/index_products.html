@@ -8,6 +8,8 @@
 	my $lang           = $args{lang};
 	my $debug          = $args{debug};
 
+	my $lbl_new = $C->lbl('new_device', $lang); # -- 09Dec2026
+
 	my $token_id = $C->getSessData('token_id') // 0;
 </%init>
 
@@ -23,7 +25,15 @@
 %		my $hl = $A->get_product_v2(id => $prod_id, lang => $lang, public => 1, opts => 1);
 %		next if $hl->{_rc}; # -- 05Nov2026
 %		next if $hl->{campaign_id};
-		<& product_portlet.html, id => $prod_id, prod => $hl, lang => $lang, A => $A, C => $C, debug => $debug &>
+		<& product_portlet.html,
+			id      => $prod_id,
+			prod    => $hl,
+			lang    => $lang,
+			lbl_new => $lbl_new,
+			A       => $A,
+			C       => $C,
+			debug   => $debug
+		&>
 %	}
 % }
 
