@@ -25,7 +25,7 @@
 
 	my @appmsgs = ();
 	my $order_id = $id;
-	my $order_stmt = $A->get_order_statement(order_id=>$order_id, link_products=>0, add_vat=>$add_vat, debug=>$debug);
+	my $order_stmt = $A->get_order_statement(order_id=>$order_id, link_products=>2, add_vat=>$add_vat, debug=>$debug);
 	my $cfg_order_detail = $C->get_safe_property('order_detail', 'sys')+0;
 	(my $merchant_notes_enc = $odat->{merchant_notes}) =~ s/</&lt;/g;
 
