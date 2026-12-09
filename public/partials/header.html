@@ -144,9 +144,7 @@
 
 %	if ($perm->{uid} > 0) {
             <div id="profile-menu-panel" class="invisible opacity-0 group-hover:visible group-hover:opacity-100
-                fixed right-4 top-[calc(var(--header-h)+8px)] w-48
-                max-h-[calc(100vh-var(--header-h)-24px)] overflow-y-auto
-                sm:absolute sm:right-0 sm:top-full sm:w-44 sm:max-h-none sm:overflow-visible
+                absolute right-0 top-full w-44
                 rounded-xl bg-white shadow-lg ring-1 ring-black/5
                 py-1.5 text-sm text-gray-700 transition z-50">
               <a href="/account" class="flex items-center gap-2 px-4 py-2 hover:bg-red-50">
@@ -432,6 +430,21 @@
 		panel.classList.add('invisible', 'opacity-0');
 		panel.classList.remove('visible', 'opacity-100');
 		document.removeEventListener('click', closeProfileMenuOnOutsideClick);
+	}
+
+	// -- Positionierung des Profil-Menüs hängt vom Eingabegerät ab, nicht von der Fensterbreite: Bei
+	//    echtem Hover (Desktop-Maus) muss das Panel direkt am Trigger "andocken" (CSS-Default oben,
+	//    absolute/right-0/top-full), sonst reisst beim Rüberfahren der Maus eine Lücke den :hover-Kontakt
+	//    ab und das Menü verschwindet, bevor man es erreicht. Nur auf Touch-Geräten (kein Hover, Tap
+	//    öffnet über toggleProfileMenu) wird stattdessen fixiert/zentriert positioniert, unabhängig davon,
+	//    ob das Fenster gerade schmal oder breit ist.
+	if (!hasRealHover()) {
+		var profilePanel = document.getElementById('profile-menu-panel');
+		if (profilePanel) {
+			profilePanel.classList.remove('absolute', 'right-0', 'top-full', 'w-44');
+			profilePanel.classList.add('fixed', 'right-4', 'top-[calc(var(--header-h)+8px)]', 'w-48',
+				'max-h-[calc(100vh-var(--header-h)-24px)]', 'overflow-y-auto');
+		}
 	}
 
 	// -- Volltextsuche mit Type-ahead: ab 2 Zeichen wird /dyn/get-search-result.html abgefragt

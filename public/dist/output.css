@@ -8841,6 +8841,9 @@
   .w-40 {
     width: calc(var(--spacing) * 40);
   }
+  .w-44 {
+    width: calc(var(--spacing) * 44);
+  }
   .w-48 {
     width: calc(var(--spacing) * 48);
   }
@@ -11095,9 +11098,6 @@
     .sm\:h-36 {
       height: calc(var(--spacing) * 36);
     }
-    .sm\:max-h-none {
-      max-height: none;
-    }
     .sm\:min-h-10 {
       min-height: calc(var(--spacing) * 10);
     }
@@ -11109,9 +11109,6 @@
     }
     .sm\:w-36 {
       width: calc(var(--spacing) * 36);
-    }
-    .sm\:w-44 {
-      width: calc(var(--spacing) * 44);
     }
     .sm\:w-64 {
       width: calc(var(--spacing) * 64);
@@ -11179,9 +11176,6 @@
     }
     .sm\:self-center {
       align-self: center;
-    }
-    .sm\:overflow-visible {
-      overflow: visible;
     }
     .sm\:p-0 {
       padding: 0px;
