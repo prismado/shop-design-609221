@@ -8734,6 +8734,9 @@
   .max-h-\[192px\] {
     max-height: 192px;
   }
+  .max-h-\[calc\(100vh-var\(--header-h\)-24px\)\] {
+    max-height: calc(100vh - var(--header-h) - 24px);
+  }
   .min-h-0 {
     min-height: 0px;
   }
@@ -11092,6 +11095,9 @@
     .sm\:h-36 {
       height: calc(var(--spacing) * 36);
     }
+    .sm\:max-h-none {
+      max-height: none;
+    }
     .sm\:min-h-10 {
       min-height: calc(var(--spacing) * 10);
     }
@@ -11173,6 +11179,9 @@
     }
     .sm\:self-center {
       align-self: center;
+    }
+    .sm\:overflow-visible {
+      overflow: visible;
     }
     .sm\:p-0 {
       padding: 0px;
