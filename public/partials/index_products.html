@@ -17,7 +17,8 @@
 %	foreach my $prod_id (@{$A->promo_ids()}) {
 %		my $hl = $A->get_product_v2(id => $prod_id, lang => $lang, public => 1);
 %		next if $hl->{campaign_id} && $token_id != $hl->{campaign_id};
-		<& product_portlet.html, id => $hl->{id}, prod => $hl, lang => $lang, A => $A, C => $C, debug => $debug &>
+		<& product_portlet.html, id => $prod_id, prod => $hl, lang => $lang, A => $A, C => $C, debug => $debug &>
+% # XXX		<& product_portlet.html, id => $hl->{id}, prod => $hl, lang => $lang, A => $A, C => $C, debug => $debug &>
 %	}
 % }
 % else {
