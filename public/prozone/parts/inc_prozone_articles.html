@@ -52,7 +52,27 @@
 		</div>
 
 		<div class="flex items-center justify-between w-44 flex-shrink-0">
-			<span class="text-sm text-gray-500"><% $prd->{count_product} %> Stk.</span>
+% #			<span class="text-sm text-gray-500"><% $prd->{count_product} %> Stk.</span>
+
+<div class="flex items-center gap-2">
+  <span
+    class="inline-flex items-center gap-1.5
+           rounded-full bg-emerald-50
+           px-3 py-1.5
+           text-sm font-semibold
+           text-emerald-700
+           whitespace-nowrap">
+    <!-- Check Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 11.08V12a8 8 0 1 1-4.75-7.31"/>
+      <path d="m9 11 3 3L22 4"/>
+    </svg>
+
+	<% $prd->{count_product} %> Stk.
+  </span>
+</div>
+
 			<span class="text-base font-bold text-gray-900 whitespace-nowrap text-right">
 				CHF <% $prd->{price_incl_vat_fmt} %>
 			</span>
