@@ -87,7 +87,13 @@
 <body class="min-h-screen bg-gray-100 flex items-center justify-center font-sans">
 <div class="w-full max-w-sm">
 
-	<a href="/"><img src="/assets/images/logo_transp.webp" class="mx-auto mb-6 w-40"></a>
+	<div style="background-color:#263746; padding:5px;">
+	<a href="/">
+% #		<img src="/assets/images/logo_transp.webp" class="mx-auto mb-6 w-40">
+		<img src="/assets/images/logo/logo_shop_square_dark_bg_500x500_algonetic.webp" alt="Logo" class="h-10 w-auto">
+		<span style="color:white;">Prismado E-Commerce</span>
+	</a>
+	</div>
 
 %	if ($uid) {
 		Login UID <% $uid %> / <% $uname %> akzeptiert / SSO: <% $C->getSessData('signin_sso') + 0 %><br>
