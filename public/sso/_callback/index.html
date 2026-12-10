@@ -28,7 +28,6 @@
 	# XXX my $ms_client_id     = $C->get_safe_property('sso_ms_client_id',     'sys');
 	my $ms_client_id     = $C->{CONFIG}->{sso_entra_client_id};
 	my $ms_client_secret = $C->{CONFIG}->{sso_entra_secret};
-	# XXX my $ms_client_secret = $C->get_safe_property('sso_ms_client_secret', 'sys');
 	my $proto            = $C->{CONFIG}->{HTTP_HOST} eq 'localhost' ? 'http' : 'https';
 
 	if ($code) {
@@ -38,7 +37,6 @@
 					"&grant_type=authorization_code&code=$code&scope=openid+profile&redirect_uri=$redirect_uri";
 
 		$res = $C->lwp_post_raw_v2(
-			# XXX URL          => 'https://login.microsoftonline.com/organizations/oauth2/v2.0/token',
 			URL          => "https://login.microsoftonline.com/$authority/oauth2/v2.0/token",
 			content_type => 'application/x-www-form-urlencoded',
 			debug        => 0, # -- 0, 1, or 2
