@@ -1,0 +1,41 @@
+<%init>
+	use utf8;
+
+	my %args = $m->caller_args(0);
+
+	my $lang = $args{lang};
+	my $perm = $args{perm};
+	my $C    = $args{C};
+
+	my $image_url = $C->lbl('about_banner_url') || '/assets/images/banner-about-us.webp';
+</%init>
+
+	<div class="flex flex-col gap-6">
+
+		<div>
+			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">About
+%				if ($perm->{is_admin}) {
+					&middot; <a href="/adx/property.html?id=<% $args{prp_id} %>">&#128393; Edit</a>
+					&middot; <a href="/adx/masterdata?pane=2">Upload</a>
+					&middot; <a href="/adx/manage-property.html?area=lbl_about">Label</a>
+%				}
+			</p>
+			<h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+				<% $C->lbl('about', $lang) %>
+			</h1>
+		</div>
+
+		<div>
+			<img src="<% $image_url %>"
+				class="w-full sm:w-96 sm:float-left sm:mr-6 mb-4 rounded-2xl object-cover border border-gray-200
+					bg-white" loading="lazy">
+
+			<p class="text-sm text-gray-600 leading-relaxed">
+% # XXX				<% $C->txt('content', $lang, 'custom/algonetic/html/info_help') %>
+				<% $C->txt('content', $lang, 'custom/algonetic/html/info_agb') %>
+% #				<% $C->txt('content', $lang, "custom/$C->{CONFIG}->{theme}/html/info_agb") %>
+			</p>
+		</div>
+
+	</div>
+

@@ -1,0 +1,58 @@
+<%init>
+	use utf8;
+	use ScreenPoint::Core;
+	use ScreenPoint::Auctionline;
+
+	my $C = ScreenPoint::Core->new($r, $m);
+	my $A = ScreenPoint::Auctionline->new($C);
+
+	my $perm = $C->get_user_perm();
+	my $lang = $C->getSessData('_current_lang') || 'de';
+
+	my $prp_id = $C->query(
+		"select id from properties where `key`='content_$lang' and page LIKE '%\/html\/info_help' limit 1")->[0];
+
+	my $cgi = $C->{CGI};
+
+	my $debug = $cgi->param('debug');
+</%init>
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGBs | <% $C->{CONFIG}->{site_title} %></title>
+<meta name="description" content="ElectroNova: Elektronik, Occasion-Geräte und Zubehör mit 12 Monaten Garantie. Versand am Folge-Werktag.">
+<link rel="preconnect" href="https://placehold.co">
+<link rel="stylesheet" href="/dist/output.min.css">
+<style>
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; }
+  .reveal.in-view { animation: fadeInUp .5s ease-out forwards; }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  .pop { animation: pop .35s ease-out; }
+  ::-webkit-scrollbar { height: 6px; width: 6px; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body class="bg-white text-gray-800 antialiased min-h-screen flex flex-col">
+
+<& partials/header.html, lang => $lang, perm => $perm, A => $A, C => $C &>
+
+<!-- ===== HAUPTBEREICH: Navigation / Produkte / Tagesangebote ===== -->
+<div class="flex-1 w-full max-w-[1800px] mx-auto px-4 md:px-6 py-8 lg:grid lg:grid-cols-[15fr_85fr] lg:gap-6 lg:items-start">
+
+	<& partials/left_nav.html, lang => $lang, A => $A, C => $C &>
+
+	<section>
+		<& parts/main.html, lang => $lang, perm => $perm, prp_id => $prp_id, C => $C &>
+	</section>
+
+</div>
+
+<& partials/footer.html, lang => $lang, C => $C &>
+<& partials/footer_js.html, C => $C &>
+
+</body>
+</html>
