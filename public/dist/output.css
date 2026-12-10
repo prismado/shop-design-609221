@@ -8871,6 +8871,9 @@
   .w-auto {
     width: auto;
   }
+  .w-fit {
+    width: fit-content;
+  }
   .w-full {
     width: 100%;
   }
@@ -9570,6 +9573,9 @@
   }
   .bg-\[\#1c1512\] {
     background-color: #1c1512;
+  }
+  .bg-\[\#263746\] {
+    background-color: #263746;
   }
   .bg-\[\#DCE9DF\] {
     background-color: #DCE9DF;
