@@ -3,6 +3,7 @@
 	use ScreenPoint::Core;
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $perm = $C->get_user_perm();
+	$m->redirect('/') if $perm->{uid} > 0; # -- 10Dec2026
 </%init>
 <!DOCTYPE html>
 <html lang="de" data-theme="light">
