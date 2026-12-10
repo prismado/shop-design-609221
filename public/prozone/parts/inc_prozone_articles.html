@@ -11,7 +11,7 @@
 		select	DISTINCT id
 		from	vproducts
 		where	lang='de' and campaign_id=$token_id and `count` > 0
-		limit	2000
+		limit	200
 	~);
 	$sth->execute();
 </%init>
