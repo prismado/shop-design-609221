@@ -32,18 +32,13 @@
 		</div>
 
 		<% $C->txt('warranty_declaration', $lang) %>
-<%doc>
-XXX:
-/XXX
-</%doc>
 
-		<h4>Haben Sie weitere Fragen?</h4>
+% # XX		<h4>Haben Sie weitere Fragen?</h4>
 
 		<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
 			<!-- Unternehmen -->
 			<div class="rounded-2xl border border-gray-200 bg-white p-5">
-% # XXX				<img style="width:130px;" src="/<% $pdfconf->{logo_path} %>" class="mb-4">
 
 				<p class="font-semibold text-gray-900"><% $C->txt('site_company') %></p>
 				<p class="text-sm text-gray-500 mt-1"><% $pdfconf->{company_vat_no} %></p>
@@ -54,18 +49,6 @@ XXX:
 			<div class="rounded-2xl border border-gray-200 bg-white p-5">
 <%doc>
 XXX:
-				<div class="flex items-start gap-3 mb-4">
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-						stroke="currentColor" class="w-5 h-5 text-gray-400 flex-shrink-0">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-						<path stroke-linecap="round" stroke-linejoin="round"
-							d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-					</svg>
-					<address class="not-italic text-sm text-gray-600 leading-relaxed">
-						<% $C->txt('site_addr') %><br>
-						CH-<% $C->txt('site_zip') %> <% $C->txt('site_city') %>
-					</address>
-				</div>
 /XXX
 </%doc>
 
@@ -103,9 +86,6 @@ XXX:
 				</div>
 			</div>
 
-%			foreach (sort keys %$pdfconf) {
-% # XXX				XX <% $_ %> = <% $pdfconf->{$_} %><br>
-%			}
 		</div>
 
 	</div>
