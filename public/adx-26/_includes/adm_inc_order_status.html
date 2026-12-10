@@ -142,7 +142,7 @@
 %			if ($d->{status_id} == 500) {
 				&middot; <b>Handlungsbedarf!</b>
 				&rarr; <a class="badge badge-success" rel="tooltip" data-original-title="Alarmierung beenden" data-placement="top"
-					href="adm_order.html?id=<% $id %>&action=action&status_id=501&status_dbid=<% $d->{id} %>">Quittieren</a>
+					href="order.html?id=<% $id %>&action=action&status_id=501&status_dbid=<% $d->{id} %>">Quittieren</a>
 %			}
 %			elsif ($d->{status_id} == 501 && $args{is_devel}) {
 				&rarr; <a href="adm_order.html?XXXfunc=orders&id=<% $id %>&action=action&status_id=500&status_dbid=<% $d->{id} %>">Reakt.</a>
