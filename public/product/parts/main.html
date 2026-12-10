@@ -175,6 +175,7 @@
 			href="/products/<% $C->url_friendly($prod->{cat_name}) %>/<% $prod->{cat_id} %>"><% $prod->{cat_names} %></a>
 			</p>
 			<p class="text-xs mt-4 font-bold uppercase tracking-wider text-gray-400 mb-1"><% $prod->{brand} %>
+				&ndash; <% $prod->{extra} == 1 ? $C->lbl('new_device', $lang) : 'Refurbished' %>
 %				if ($perm->{is_admin}) {
 					&ndash; <a class="text-red-500" href="../adx/edit-product.html?id=<% $id %>">Edit</a>
 %				}
