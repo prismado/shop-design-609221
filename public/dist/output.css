@@ -8734,9 +8734,6 @@
   .max-h-\[192px\] {
     max-height: 192px;
   }
-  .max-h-\[calc\(100vh-var\(--header-h\)-24px\)\] {
-    max-height: calc(100vh - var(--header-h) - 24px);
-  }
   .min-h-0 {
     min-height: 0px;
   }
@@ -8843,9 +8840,6 @@
   }
   .w-44 {
     width: calc(var(--spacing) * 44);
-  }
-  .w-48 {
-    width: calc(var(--spacing) * 48);
   }
   .w-50 {
     width: calc(var(--spacing) * 50);
