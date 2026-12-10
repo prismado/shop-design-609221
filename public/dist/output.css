@@ -11103,9 +11103,6 @@
     .sm\:min-h-10 {
       min-height: calc(var(--spacing) * 10);
     }
-    .sm\:w-1\/2 {
-      width: calc(1 / 2 * 100%);
-    }
     .sm\:w-2\/5 {
       width: calc(2 / 5 * 100%);
     }
@@ -11124,8 +11121,14 @@
     .sm\:w-96 {
       width: calc(var(--spacing) * 96);
     }
+    .sm\:w-\[15\%\] {
+      width: 15%;
+    }
     .sm\:w-\[55\%\] {
       width: 55%;
+    }
+    .sm\:w-\[85\%\] {
+      width: 85%;
     }
     .sm\:w-\[400px\] {
       width: 400px;
