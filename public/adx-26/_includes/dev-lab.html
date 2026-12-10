@@ -116,7 +116,8 @@
 	<h4 class="mt-5">Network Tools / Queries</h4>
 	<p>
 		<tt>Prismado::API / getIP(host =&gt; 'algonetic.com')</tt><br>
-		algonetic.com: IP = <% $PA->getIP(host => 'algonetic.com')->{ip} %>
+		algonetic.com: IP = <% $PA->getIP(host => 'algonetic.com')->{ip} %><br>
+		$ENV{HTTP_X_REAL_IP} &rarr; "<% $ENV{HTTP_X_REAL_IP} %>"
 	</p>
 
 
