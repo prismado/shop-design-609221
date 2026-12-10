@@ -7,7 +7,7 @@
 	my $perm = $args{perm};
 	my $C    = $args{C};
 
-	my $image_url = $C->lbl('about_banner_url') || '/assets/images/banner-about-us.webp';
+	# my $image_url = $C->lbl('about_banner_url') || '/assets/images/banner-about-us.webp';
 </%init>
 
 	<div class="flex flex-col gap-6">
@@ -27,9 +27,11 @@
 		</div>
 
 		<div>
+<%doc>
 			<img src="<% $image_url %>"
 				class="w-full sm:w-96 sm:float-left sm:mr-6 mb-4 rounded-2xl object-cover border border-gray-200
 					bg-white" loading="lazy">
+</%doc>
 
 			<p class="text-sm text-gray-600 leading-relaxed">
 				<% $C->txt('content', $lang, 'custom/algonetic/html/info_agb') %>
