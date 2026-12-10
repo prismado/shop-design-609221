@@ -116,8 +116,7 @@
                  Verschachtelte <a>-Tags (für "Adm") sind laut HTML-Spec ungültig und führten dazu,
                  dass die äussere Navigation die innere überstimmt hat. -->
             <div class="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-white
-              hover:bg-white/10 transition cursor-default" onclick="toggleProfileMenu(event)"
-              onmouseenter="clampProfileMenuPosition()">
+              hover:bg-white/10 transition cursor-default" onclick="toggleProfileMenu(event)">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
               </svg>
@@ -145,9 +144,9 @@
 
 %	if ($perm->{uid} > 0) {
             <div id="profile-menu-panel" class="invisible opacity-0 group-hover:visible group-hover:opacity-100
-                absolute right-0 top-full w-44
+                absolute left-0 top-full w-44
                 rounded-xl bg-white shadow-lg ring-1 ring-black/5
-                py-1.5 text-sm text-gray-700 transition z-50">
+                py-1.5 text-sm text-gray-700 transition-opacity z-50">
               <a href="/account" class="flex items-center gap-2 px-4 py-2 hover:bg-red-50">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                   stroke="currentColor" class="w-4 h-4 text-gray-400">
@@ -400,7 +399,9 @@
 
 	// -- Profil-Menü (Account-Icon): Auf Tablets/Smartphones gibt es kein Hover, daher öffnet ein
 	//    Tap das Menü (gleiches Öffnen-/Schliessen-Prinzip wie beim Warenkorb-Vorschau-Panel oben).
-	//    Auf Desktop (hasRealHover) bleibt es unverändert: Dort übernimmt bereits group-hover per CSS.
+	//    Auf Desktop (hasRealHover) übernimmt CSS group-hover das Ein-/Ausblenden: Das Panel dockt
+	//    linksbündig direkt unter dem Trigger an (kein Gap, siehe Markup oben), eine Überlappung mit
+	//    der grauen Info-Leiste darunter ist dabei gewünscht/unproblematisch.
 	var profileMenuOpen = false;
 
 	function toggleProfileMenu(e) {
@@ -431,40 +432,6 @@
 		panel.classList.add('invisible', 'opacity-0');
 		panel.classList.remove('visible', 'opacity-100');
 		document.removeEventListener('click', closeProfileMenuOnOutsideClick);
-	}
-
-	// -- Positionierung des Profil-Menüs hängt vom Eingabegerät ab, nicht von der Fensterbreite: Bei
-	//    echtem Hover (Desktop-Maus) muss das Panel direkt am Trigger "andocken" (CSS-Default oben,
-	//    absolute/right-0/top-full), sonst reisst beim Rüberfahren der Maus eine Lücke den :hover-Kontakt
-	//    ab und das Menü verschwindet, bevor man es erreicht. Nur auf Touch-Geräten (kein Hover, Tap
-	//    öffnet über toggleProfileMenu) wird stattdessen fixiert/zentriert positioniert, unabhängig davon,
-	//    ob das Fenster gerade schmal oder breit ist.
-	if (!hasRealHover()) {
-		var profilePanel = document.getElementById('profile-menu-panel');
-		if (profilePanel) {
-			profilePanel.classList.remove('absolute', 'right-0', 'top-full', 'w-44');
-			profilePanel.classList.add('fixed', 'right-4', 'top-[calc(var(--header-h)+8px)]', 'w-48',
-				'max-h-[calc(100vh-var(--header-h)-24px)]', 'overflow-y-auto');
-		}
-	}
-
-	// -- Bei "andockender" Hover-Positionierung (absolute/right-0, siehe oben) richtet sich das Panel
-	//    nach der rechten Kante seines Trigger-Containers — der ist bei ausgeblendetem Benutzernamen
-	//    (schmales Fenster, "hidden sm:inline") nur icon-breit und kann je nach Position in der
-	//    Icon-Zeile so weit links liegen, dass das 176px breite Panel über den linken Fensterrand
-	//    hinausragt und dort abgeschnitten wird. Deshalb bei jedem Hover-Start die tatsächliche
-	//    Geometrie messen und nötigenfalls nach rechts verschieben.
-	function clampProfileMenuPosition() {
-		if (!hasRealHover()) return;
-
-		var panel = document.getElementById('profile-menu-panel');
-		if (!panel) return;
-
-		panel.style.transform = '';
-		var rect = panel.getBoundingClientRect();
-		if (rect.left < 8) {
-			panel.style.transform = 'translateX(' + (8 - rect.left) + 'px)';
-		}
 	}
 
 	// -- Volltextsuche mit Type-ahead: ab 2 Zeichen wird /dyn/get-search-result.html abgefragt
