@@ -47,7 +47,8 @@
 			$C->{dbh}->do("update orders_status SET created_at='$time', uid=0 where id=$r_set_o_stat->{status_dbid}");
 		}
 
-		$m->redirect("adm_order.html?id=$id");
+		$m->redirect("order.html?id=$id");
+		# XXX $m->redirect("adm_order.html?id=$id");
 	}
 	elsif ($bAdjQuant) {
 		my $text         = $cgi->param('text') || '* Kein Text *';
