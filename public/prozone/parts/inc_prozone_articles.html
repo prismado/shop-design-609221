@@ -41,9 +41,12 @@
 			<a href="/product/?id=<% $id %>" class="font-bold text-black text-[15.4px]
 				hover:text-red-600 transition line-clamp-1"><% $prd->{title} %></a>
 			<p class="text-sm text-gray-500 line-clamp-1 mt-0.5"><% $prd->{desc_keyw} %></p>
+		</div>
+
+		<div class="w-48 flex-shrink-0 min-w-0">
 % # XX			<a href="/category/?id=<% $prd->{cat_id} %>" class="block text-xs text-gray-400
 			<a href="/products/all/<% $prd->{cat_id} %>" class="block text-xs text-gray-400
-				hover:text-red-600 transition mt-0.5"><% $prd->{cat_names} %></a>
+				hover:text-red-600 transition line-clamp-2"><% $prd->{cat_names} %></a>
 		</div>
 
 		<div class="flex items-center gap-6 flex-shrink-0">
