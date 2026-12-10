@@ -119,7 +119,8 @@
 		algonetic.com: IP = <% $PA->getIP(host => 'algonetic.com')->{ip} %><br>
 		$ENV{HTTP_X_REAL_IP} &rarr; "<% $ENV{HTTP_X_REAL_IP} %>"<br>
 		$ENV{X_REMOTE_ADDR} &rarr; "<% $ENV{X_REMOTE_ADDR} %>"<br>
-		$ENV{REMOTE_ADDR} &rarr; "<% $ENV{REMOTE_ADDR} %>"
+		$ENV{REMOTE_ADDR} &rarr; "<% $ENV{REMOTE_ADDR} %>"<br>
+		<code>my $remote_addr = $ENV{HTTP_X_REAL_IP} || $ENV{HTTP_X_REMOTE_ADDR} || $ENV{REMOTE_ADDR};</code>
 	</p>
 
 
