@@ -3,6 +3,7 @@
 
 	my %args = $m->caller_args(0);
 
+	my $lang    = $args{lang};
 	my $perm    = $args{perm};
 	my $pdfconf = $args{pdfconf};
 	my $C       = $args{C};
@@ -30,19 +31,11 @@
 			</div>
 		</div>
 
-		<h4 class="text-lg">SSG Garantie</h4>
-		<p>
-			Die Swiss Solution Group AG gewährt auf ihren Geräten eine Garantie von 12 Monaten für Occasions-Geräte und 24 Monate für Neugeräte ab Kaufdatum.<br><br>
-
-Bitte beachten Sie, dass diese Garantie nicht für Akkus gilt. Akkus sind von der Garantie ausgeschlossen.
-		</p>
-
-		<h4>Garantieabwicklung</h4>
-		<p>
-		Garantieabwicklung: Im Falle eines Defekts innerhalb der Garantiefrist werden wir das Occasionsgerät nach eigenem Ermessen reparieren oder austauschen.<br><br>
-
-Bitte kontaktieren Sie unseren Kundensupport, um die Abwicklung der Garantie zu starten. Die Kontaktdaten finden Sie oben.
-		</p>
+		<% $C->txt('warranty_declaration', $lang) %>
+<%doc>
+XXX:
+/XXX
+</%doc>
 
 		<h4>Haben Sie weitere Fragen?</h4>
 
@@ -50,7 +43,7 @@ Bitte kontaktieren Sie unseren Kundensupport, um die Abwicklung der Garantie zu 
 
 			<!-- Unternehmen -->
 			<div class="rounded-2xl border border-gray-200 bg-white p-5">
-				<img style="width:130px;" src="/<% $pdfconf->{logo_path} %>" class="mb-4">
+% # XXX				<img style="width:130px;" src="/<% $pdfconf->{logo_path} %>" class="mb-4">
 
 				<p class="font-semibold text-gray-900"><% $C->txt('site_company') %></p>
 				<p class="text-sm text-gray-500 mt-1"><% $pdfconf->{company_vat_no} %></p>
@@ -59,6 +52,8 @@ Bitte kontaktieren Sie unseren Kundensupport, um die Abwicklung der Garantie zu 
 
 			<!-- Kontaktdaten -->
 			<div class="rounded-2xl border border-gray-200 bg-white p-5">
+<%doc>
+XXX:
 				<div class="flex items-start gap-3 mb-4">
 					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
 						stroke="currentColor" class="w-5 h-5 text-gray-400 flex-shrink-0">
@@ -71,6 +66,8 @@ Bitte kontaktieren Sie unseren Kundensupport, um die Abwicklung der Garantie zu 
 						CH-<% $C->txt('site_zip') %> <% $C->txt('site_city') %>
 					</address>
 				</div>
+/XXX
+</%doc>
 
 				<div class="flex items-center gap-3 mb-3">
 					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
