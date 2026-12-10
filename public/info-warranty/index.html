@@ -9,7 +9,6 @@
 	my $perm           = $C->get_user_perm();
 	my $lang           = $C->getSessData('_current_lang') || 'de';
 	my $cookie_consent = $C->get_cookie_consent();
-	# XXX my $pdfconf        = $C->load_config(table => 'pdf_config');
 
 	my $cgi = $C->{CGI};
 
@@ -22,8 +21,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Warranty | Garantie | <% $C->{CONFIG}->{site_title} %></title>
 <meta name="description" content="ElectroNova: Elektronik, Occasion-Geräte und Zubehör mit 12 Monaten Garantie. Versand am Folge-Werktag.">
-<link rel="preconnect" href="https://placehold.co">
-<link rel="stylesheet" href="/dist/output.min.css">
+% # XX <link rel="preconnect" href="https://placehold.co">
+<link rel="stylesheet" href="/dist/output-612101.min.css">
 <style>
   @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
   .reveal { opacity: 0; }
