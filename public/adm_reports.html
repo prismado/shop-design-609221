@@ -1,0 +1,59 @@
+<%init>
+	use ScreenPoint::Core;
+	use ScreenPoint::Auctionline;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+	my $A = ScreenPoint::Auctionline->new( $C );
+
+	unless ($C->is_admin()) {
+		$C->redir('/signin.html');
+	}
+
+	my $cgi = $C->{CGI};
+	my $UID = $C->getUID();
+	my $license = $C->get_license();
+
+	my $hide_chart = $cgi->param('hide_chart');
+
+	my @report = ();
+	foreach (sort @{$A->get_sales()}) {
+		my ($month, $count, $pay_meths) = split /\t/;
+		my $m = (split /\-/, $month)[1];
+		push(@report, "[$m,$count]");
+	}
+</%init>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports &middot; <%$C->{CONFIG}->{site_title}%></title>
+<&_includes/header_meta_theme_wide.html&>
+<script src="lib/jquery.peity.min.js"></script>
+% unless ($hide_chart) {
+<script src="lib/flot/jquery.flot.js"></script>
+<&_includes/chart_flot.html, report=>\@report, A=>$A, C=>$C&>
+% }
+</head>
+<&_includes/meta_top.html&>
+<!--[if (gt IE 9)|!(IE)]><!-->
+<body class="">
+<!--<![endif]-->
+<&_includes/adm_navbar.html, C => $C, UID => $UID&>
+<&_includes/dashboard_mainmenu_hor.html, C => $C&>
+<div id="sidebar-nav"><& _includes/dashboard_sidebar_nav.html, func=>'reports', license=>$license, C=>$C &></div>
+
+<div class="content">
+	<div class="container-fluid">
+	    <div class="row-fluid">
+	<& _includes/adm_reports.html, hide_chart=>$hide_chart, C=>$C, A=>$A &>
+	<&_includes/footer2.html, C => $C&>
+	    </div>
+	</div>
+</div>
+
+<&_includes/meta_bootstrap_bottom.html&>
+</body>
+</html>
+<%doc>
+	__METACLONING__
+</%doc>
