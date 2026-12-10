@@ -7782,6 +7782,9 @@
   .my-6 {
     margin-block: calc(var(--spacing) * 6);
   }
+  .my-10 {
+    margin-block: calc(var(--spacing) * 10);
+  }
   @layer daisyui.l1.l2.l3 {
     .label {
       display: inline-flex;
