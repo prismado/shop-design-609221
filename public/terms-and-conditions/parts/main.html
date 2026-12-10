@@ -21,7 +21,8 @@
 %				}
 			</p>
 			<h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
-				<% $C->lbl('about', $lang) %>
+				<% $C->txt('agbs', $lang) %>
+% # XX				<% $C->lbl('about', $lang) %>
 			</h1>
 		</div>
 
@@ -31,7 +32,6 @@
 					bg-white" loading="lazy">
 
 			<p class="text-sm text-gray-600 leading-relaxed">
-% # XXX				<% $C->txt('content', $lang, 'custom/algonetic/html/info_help') %>
 				<% $C->txt('content', $lang, 'custom/algonetic/html/info_agb') %>
 % #				<% $C->txt('content', $lang, "custom/$C->{CONFIG}->{theme}/html/info_agb") %>
 			</p>
