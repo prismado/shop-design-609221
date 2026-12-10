@@ -69,7 +69,8 @@
 		my ($first, $last) = split / /, $jwt->{name};
 		my $email          = $jwt->{login};
 		my $SID            = $C->getSID();
-		my $real_ip        = $ENV{HTTP_X_REAL_IP};
+		# XXX my $real_ip        = $ENV{HTTP_X_REAL_IP};
+		my $real_ip        = $ENV{HTTP_X_REAL_IP} || $ENV{HTTP_X_REMOTE_ADDR} || $ENV{REMOTE_ADDR};
 		my $res_batch = $C->call_batch(call=>"\\\$A->register_and_send_login( email=>'$email', sid=>$SID,
 				x_dept_d=>'KTAG tbd', x_reg_ip=>'$real_ip', suppress_welcome_mail=>1,
 				firstname=>'$first', surname=>'$last', cust_pwd=>'$cust_pwd', caller=>'sso/_callback' );");
