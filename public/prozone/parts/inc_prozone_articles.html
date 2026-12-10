@@ -26,7 +26,7 @@
 % while(my $r = $sth->fetch()) {
 %	my $id       = $r->[0];
 %	my $prd      = $A->get_product_v2(id => $id, opts => 1);
-%	my $cat_name = $C->query("select label from categories where id=$prd->{cat_id} and lang='de'")->[0];
+%	# XXX my $cat_name = $C->query("select label from categories where id=$prd->{cat_id} and lang='de'")->[0];
 %	my $img_url  = $prd->{image}->{url_thmb};
 %	   $img_url  = '/assets/images/no_image.webp' unless $prd->{image}->{ext};
 
@@ -42,7 +42,7 @@
 				hover:text-red-600 transition line-clamp-1"><% $prd->{title} %></a>
 			<p class="text-sm text-gray-500 line-clamp-1 mt-0.5"><% $prd->{desc_keyw} %></p>
 			<a href="/category/?id=<% $prd->{cat_id} %>" class="block text-xs text-gray-400
-				hover:text-red-600 transition mt-0.5"><% $cat_name %></a>
+				hover:text-red-600 transition mt-0.5"><% $prd->{cat_names} %></a>
 		</div>
 
 		<div class="flex items-center gap-6 flex-shrink-0">
