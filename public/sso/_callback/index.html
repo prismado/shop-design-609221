@@ -73,6 +73,14 @@
 		my $res_batch = $C->call_batch(call=>"\\\$A->register_and_send_login( email=>'$email', sid=>$SID,
 				x_dept_d=>'KTAG tbd', x_reg_ip=>'$real_ip', suppress_welcome_mail=>1,
 				firstname=>'$first', surname=>'$last', cust_pwd=>'$cust_pwd', caller=>'sso/_callback' );");
+		sleep 2;
+		my $uid = $C->query("select id from users where uname='$jwt->{login}' limit 1")->[0];
+		$C->set_user_detail($uid, 'reg_sso_tid',   $jwt->{tid});
+		$C->set_user_detail($uid, 'reg_sso_oid',   $jwt->{oid});
+		$C->set_user_detail($uid, 'reg_sso_login', $jwt->{login});
+		$C->establish_web_session(uname => $jwt->{login});
+		$C->saveSessData('_uid', $uid);
+		$C->saveSessData('signin_sso', 1);
 	}
 </%init>
 <!DOCTYPE html>
