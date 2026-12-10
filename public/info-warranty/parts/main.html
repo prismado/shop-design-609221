@@ -22,11 +22,13 @@
 
 		<div class="flex flex-col sm:flex-row gap-6">
 			<img src="/assets/images/banner/warranty-612101.avif"
-				class="w-full sm:w-64 flex-shrink-0 rounded-2xl object-cover border border-gray-200 bg-white"
+				class="w-full sm:w-1/2 rounded-2xl object-cover border border-gray-200 bg-white"
 				loading="lazy">
-		</div>
 
-		<% $C->txt('warranty_declaration', $lang) %>
+			<div class="sm:w-1/2">
+				<% $C->txt('warranty_declaration', $lang) %>
+			</div>
+		</div>
 
 % # XX		<h4>Haben Sie weitere Fragen?</h4>
 

@@ -11103,6 +11103,9 @@
     .sm\:min-h-10 {
       min-height: calc(var(--spacing) * 10);
     }
+    .sm\:w-1\/2 {
+      width: calc(1 / 2 * 100%);
+    }
     .sm\:w-2\/5 {
       width: calc(2 / 5 * 100%);
     }
