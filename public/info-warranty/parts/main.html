@@ -5,7 +5,7 @@
 
 	my $lang    = $args{lang};
 	my $perm    = $args{perm};
-	my $pdfconf = $args{pdfconf};
+	# XX my $pdfconf = $args{pdfconf};
 	my $C       = $args{C};
 </%init>
 
@@ -15,7 +15,7 @@
 			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">warranty</p>
 			<h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Garantie
 %				if ($perm->{is_admin}) {
-					<a href="/adx/manage-property.html?area=site">&#128393;</a>
+					<a href="/adx/manage-property.html?area=warranty_declaration">&#128393;</a>
 %				}
 			</h1>
 		</div>
