@@ -117,7 +117,8 @@
 	<p>
 		<tt>Prismado::API / getIP(host =&gt; 'algonetic.com')</tt><br>
 		algonetic.com: IP = <% $PA->getIP(host => 'algonetic.com')->{ip} %><br>
-		$ENV{HTTP_X_REAL_IP} &rarr; "<% $ENV{HTTP_X_REAL_IP} %>"
+		$ENV{HTTP_X_REAL_IP} &rarr; "<% $ENV{HTTP_X_REAL_IP} %>"<br>
+		$ENV{REMOTE_ADDR} &rarr; "<% $ENV{REMOTE_ADDR} %>"
 	</p>
 
 
