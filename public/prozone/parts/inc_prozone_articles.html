@@ -5,6 +5,7 @@
 
 	my $C         = $args{C};
 	my $A         = $args{A};
+	my $lang      = $args{lang}; # -- 10Dec2026
 	my $token_id  = $args{token_id};
 
 	my $sth = $C->{dbh}->prepare(qq~
@@ -17,7 +18,8 @@
 </%init>
 
 <h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">
-	<% $sth->rows() %> zusätzliche Artikel wurden freigeschaltet
+% #	zusätzliche Artikel wurden freigeschaltet
+	<% $sth->rows() %> <% $C->lbl('additional_items_released', $lang) %>
 </h2>
 
 <div class="divide-y divide-gray-100 border border-gray-200 rounded-2xl overflow-hidden bg-white">
