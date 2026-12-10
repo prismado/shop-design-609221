@@ -1,0 +1,105 @@
+<%init>
+	use ScreenPoint::Core;
+	use ScreenPoint::Auctionline;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+	my $A = ScreenPoint::Auctionline->new( $C );
+
+	unless ($C->is_admin()) {
+		$C->redir('/signin.html');
+	}
+
+	my $cgi = $C->{CGI};
+	my $UID = $C->getUID();
+
+	my $bUpdate = $cgi->param('bUpdate');
+	my $debug   = $cgi->param('debug');
+
+	my $selected_pay_meths = my $selected_status_ids = '';
+	my %sel_pay_meths = ();
+	my %sel_status = ();
+
+	if ($bUpdate) {
+		my @pay_meths = my @status_ids = ();
+		foreach ($cgi->all_parameters) {
+			if (/^pay_meth_(\d+)$/) {
+				push(@pay_meths, $1);
+				$sel_pay_meths{$1} = 1;
+			}
+			elsif (/^status_(\d+)$/) {
+				push(@status_ids, $1);
+				$sel_status{$1} = 1;
+			}
+		}
+		$selected_pay_meths  = join ',', @pay_meths;
+		$selected_status_ids = join ',', @status_ids;
+	}
+
+	my ($dd, $mm, $yyyy) = split /\./, $C->now(4);
+	$mm = sprintf('%02d', $mm -1 );
+	$mm = '01' if $mm < 1;
+
+	my $result    = $A->get_date_info(what=>'end_of_month', date=>"$yyyy\-$mm\-$dd");
+	my $date_from = $cgi->param('date_from') || "01.$mm\.$yyyy";
+	my $date_to   = $cgi->param('date_to')   || $result->{last_day_swiss};
+
+	my $license = $C->get_license();
+</%init>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales Report / Query &middot; <%$C->{CONFIG}->{site_title}%></title>
+<&_includes/header_meta_theme_wide.html&>
+
+
+<script src="lib/datepicker/js/bootstrap-datepicker.js" type="text/javascript"></script>
+<script language="JavaScript">
+	$(function() {
+            $('.datepicker').datepicker({weekStart: 1});
+	});
+</script>
+<link href="lib/datepicker/css/datepicker.css" rel="stylesheet">
+
+
+<script src="lib/jquery.peity.min.js"></script>
+
+% # XXX <script type="text/javascript" src="DataTables/media/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+<script language="JavaScript">
+  $(document).ready(function() {
+	$('#exampleTab').DataTable({
+		"bSort": true,
+		"bFilter": false,
+		"bPaginate": false
+	});
+  });
+</script>
+</head>
+<&_includes/meta_top.html&>
+<!--[if (gt IE 9)|!(IE)]><!-->
+<body class="">
+<!--<![endif]-->
+<&_includes/adm_navbar.html, C => $C, UID => $UID&>
+<&_includes/dashboard_mainmenu_hor.html, C => $C&>
+<div id="sidebar-nav"><& _includes/dashboard_sidebar_nav.html, func=>'reports', license=>$license, C=>$C &></div>
+
+<div class="content">
+	<div class="container-fluid">
+	    <div class="row-fluid">
+	<& _includes/adm_sales_report.html, date_from=>$date_from, date_to=>$date_to,
+		selected_pay_meths => $selected_pay_meths, sel_pay_meths=>\%sel_pay_meths, sel_status=>\%sel_status,
+		selected_status_ids => $selected_status_ids,
+		bUpdate=>$bUpdate, debug=>$debug, C=>$C, A=>$A &>
+
+	<& _includes/footer2.html, C=>$C &>
+	    </div>
+	</div>
+</div>
+
+<&_includes/meta_bootstrap_bottom.html&>
+</body>
+</html>
+<%doc>
+	__METACLONING__
+</%doc>
