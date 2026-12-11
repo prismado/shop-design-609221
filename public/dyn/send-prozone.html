@@ -23,6 +23,8 @@
 	my $rc           = 0;
 	my $reenable     = 0; # -- 1 = Frontend darf den Button nach dieser Antwort wieder aktivieren
 
+	$C->{CONFIG}->{tech_email} ||= 'support@prismado.com';
+
 	$C->saveSessData('prozone_email', $email) if length($email) > 4;
 
 	if ($token) {
@@ -40,23 +42,27 @@
 		if ($company_id) {
 			my ($token, $token_id) = @{$C->query(
 			"select token, id from campaign_data where company_id=$company_id order by id desc limit 1")};
+
+			my $prozone_company_name = $C->query("select name from companies where id=$company_id")->[0];
+
 			# -- Das Freischalt-Token wurde Ihnen per E-Mail zugestellt
 			push(@msgs, $C->lbl('token_delivered', $lang));
-			my $mailtext = qq~Sehr geehrte Damen und Herren<br><br>
 
-					Der Token-Code f&uuml;r Ihre PRO-Zone lautet: <b>$token</b><br><br>
+			my $mailtext = $C->slurp_file_unicode("/opt/lib/templates/mail_prozone_token_$lang\.html");
+			my $site_company = $C->txt('site_company');
+			${$mailtext} =~ s/\{\{TOKEN\}\}/$token/;
+			${$mailtext} =~ s/\{\{HTTP_HOST\}\}/$C->{CONFIG}->{HTTP_HOST}/g;
+			${$mailtext} =~ s/\{\{SITE_COMPANY_NAME\}\}/$site_company/g;
+			${$mailtext} =~ s/\{\{PROZONE_COMPANY_NAME\}\}/$prozone_company_name/g;
+			${$mailtext} =~ s/\{\{TECH_EMAIL\}\}/$C->{CONFIG}->{tech_email}/g;
 
-					PRO-Zone URL:<br>
-				<a href="https://$C->{CONFIG}->{HTTP_HOST}/prozone">https://$C->{CONFIG}->{HTTP_HOST}/prozone</a>
-					<br><br>
-
-					Freundliche Gr&uuml;sse<br>~ . $C->txt('site_company');
 			$C->mail_x(
 				to          => $email,
 				subject     => '🔑 Zugang PRO-Zone',
 				encode_subj => 1,
+				# sender    => $C->{CONFIG}->{tech_email_sender},
 				localtime   => [ localtime(time - 3600 * 0) ], # -- optional
-				data        => \$mailtext
+				data        => $mailtext
 			);
 			$reenable = 1;
 		}
