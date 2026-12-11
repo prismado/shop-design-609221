@@ -8,13 +8,13 @@
 	my $A = ScreenPoint::Auctionline->new($C);
 
 	my $perm = $C->get_user_perm();
-	my $lang = 'de';
 	my @msgs = ();
 
 	my $cgi = $C->{CGI};
 
 	my $token = $cgi->param('token');
 	my $email = $cgi->param('email');
+	my $lang  = $cgi->param('lang') // 'de'; # -- 11Dec2026
 	my $bGo   = $cgi->param('bGo');
 
 	my $maildom      = (split /\@/, $email)[1];
@@ -40,7 +40,8 @@
 		if ($company_id) {
 			my ($token, $token_id) = @{$C->query(
 			"select token, id from campaign_data where company_id=$company_id order by id desc limit 1")};
-			push(@msgs, "Das Freischalt-Token wurde Ihnen per E-Mail zugestellt.");
+			# -- Das Freischalt-Token wurde Ihnen per E-Mail zugestellt
+			push(@msgs, $C->lbl('token_delivered', $lang));
 			my $mailtext = qq~Sehr geehrte Damen und Herren<br><br>
 
 					Der Token-Code f&uuml;r Ihre PRO-Zone lautet: <b>$token</b><br><br>
