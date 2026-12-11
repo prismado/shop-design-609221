@@ -28,7 +28,7 @@ sub slurp_file_unicode {
 
 	my $errstr = my $data = '';
 
-	open(IN, $file) or ($errstr = $!);
+	open(IN, '<:encoding(UTF-8)', $file) or ($errstr = $!);
 
 	if ($errstr) {
 		print STDERR "ERROR [slurp_file] $file $errstr\n";
