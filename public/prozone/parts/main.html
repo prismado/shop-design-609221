@@ -196,6 +196,7 @@
 			label.textContent = 'Wird gesendet…';
 
 			var body = new URLSearchParams(new FormData(form));
+			body.set('lang', '<% $lang %>');
 
 			fetch('/dyn/send-prozone.html', { method: 'POST', body: body })
 				.then(function (res) { return res.json(); })
