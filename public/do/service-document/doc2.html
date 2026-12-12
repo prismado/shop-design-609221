@@ -1,0 +1,20 @@
+<%init>
+	use ScreenPoint::Core;
+
+	my $C = ScreenPoint::Core->new($r, $m);
+
+	my $cgi = $C->{CGI};
+
+	my $perm = $C->get_user_perm();
+
+	$C->redir('/not_auth.html') unless $perm->{is_admin};
+
+	my $ref = $cgi->param('ref');
+
+	# $C->redir("/produkte/docs/$ref");
+
+	# -- /do/service-document/doc-uid_169_chatprotokoll_swiss_solution_group_612040.pdf
+</%init>
+<% $C->now(12) %> - <% $perm->{uid} %> - <a href="/produkte/docs/<% $ref %>">/produkte/docs/<% $ref %></a><br><br>
+
+<a href="/do/service-document/doc-<% $ref %>">/do/service-document/doc-<% $ref %></a>

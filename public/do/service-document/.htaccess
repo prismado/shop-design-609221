@@ -1,0 +1,5 @@
+RewriteEngine On
+
+RewriteRule ^doc-(.+) doc.html?ref=$1 [END]
+
+# RewriteRule ^(.+)$ $1.html [END]
