@@ -49,9 +49,9 @@
 
 </div>
 
-<& partials/inc_flowise_chat.html, C=>$C, cookie_consent=>$cookie_consent &>
+% # XXX <& partials/inc_flowise_chat.html, C=>$C, cookie_consent=>$cookie_consent &>
 
-<& partials/footer.html, lang => $lang, C => $C &>
+<& partials/footer.html, lang => $lang, perm => $perm, C => $C &>
 <& partials/footer_js.html, C => $C &>
 
 </body>
