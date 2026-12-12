@@ -1,0 +1,78 @@
+<%init>
+	use ScreenPoint::Core;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+
+	my $cgi = $C->{CGI};
+
+	my $uinfo;
+	my $UID = 0;
+	if ($C->is_logged_in()) {
+		$UID = $C->getUID();
+		$uinfo = $C->get_user_info($UID);
+	}
+</%init>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Not authorized &middot; <% $C->{CONFIG}->{site_title} %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+	<base href="//<% $C->{CONFIG}->{HTTP_HOST} %>/">
+	<link rel="stylesheet" href="https://shop.algonetic.ch/assets/css/core.min.css">
+  </head>
+
+<body class="layout-admin aside-sticky header-sticky" data-s2t-class="btn-primary btn-sm bg-gradient-default rounded-circle b-0">
+<div id="wrapper" class="d-flex align-items-stretch flex-column">
+   <div id="wrapper_content" class="d-flex flex-fill">
+	<div id="middle" class="flex-fill">
+
+%	# -- images/logo_admin2.png (Ex PUBLIGATE Shop)
+% # XXX	<a href="."><img src="https://docs.ch2.be/upload/logo_algonetic_black_on_white.svg" class="mt-3" width=259 title='Logo'></a><br />
+	<a href="."><img src="/images/logo-algonetic-2026-800x800.webp" class="mt-3" width=120 title='Logo'></a><br />
+	<span style='color:#414141; font-size:11px'>web-based e-shop management</span>
+
+%	if ($C->is_logged_in()) {
+		<p class="mt-3">
+			<% $C->bootstrap_alert("You are logged in as $uinfo->{firstname} $uinfo->{lastname}", 'success') %>
+		</p>
+
+		<a href="_logout.html"><span>Logout <% $C->whoami() %></span></a>
+		&middot; <a href="dashboard.html">Dashboard</a><br><br>
+%	}
+
+% # XXX      <form class="form-signin" method=post action=account.html>
+      <form class="form-signin" method=post action="/_sign_in.html">
+        <h2 class="form-signin-heading">Please log in</h2>
+% if ($cgi->param('msg')) {
+	<h5><%$cgi->param('msg')%></h5>
+% }
+        <input type="text"     class="form-control" placeholder="Username" style="mix-width:30vw; max-width:25vw !important" name=user>
+        <input type="password" class="form-control mt-2" placeholder="Password" style="mix-width:30vw; max-width:25vw !important" name=pass>
+
+        <label class="checkbox">
+	  <div style="font-size:1.05rem; font-weight:bold; margin-top:10px; margin-bottom:20px">
+          <input type="checkbox" value="remember-me" name="stay_logged_in"> <% $C->prop('keeplogin') %>
+	  </div>
+        </label><br />
+
+        <button class="btn btn-large btn-primary" type="submit">Sign in</button>
+      </form>
+
+%	unless ($C->is_logged_in()) {
+		<p class="mt-5">
+			<a href="/app/login">Login via Microsoft</a>
+		</p>
+%	}
+
+% # <&_includes/footer2.html, CORE => $C&>
+
+	</div>
+  </div>
+</div>
+</body>
+</html>
+<%doc>
+	__METACLONING__
+</%doc>
