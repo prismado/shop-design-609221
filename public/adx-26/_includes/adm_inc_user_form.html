@@ -197,6 +197,7 @@
 		<table class="table borderless">
 %		while(my $rr = $st_all_ud->fetch()) {
 %			my ($xkey, $xval) = @{$rr};
+%			(my $xval_enc = $xval) =~ s/"/&quot;/g; # -- 12Dec2026
 %			(my $xkey_disp = $xkey) =~ tr/_/ /;
 			<tr><td class="borderless"><% ucfirst $xkey_disp %></td>
 			<td class="borderless">
@@ -209,7 +210,7 @@
 %					}
 				</nobr></b></span>
 				<input id="detail_<% $xkey %>" style="display:none; width:88px"
-					type=text name="udet_<% $xkey %>" value="<% $xval %>">
+					type=text name="udet_<% $xkey %>" value="<% $xval_enc %>">
 			</td>
 			<td class="borderless"><i style="cursor:pointer" class="icon-edit"
 		onclick="this.style.display='none'; document.getElementById('detail_read_<% $xkey %>').style.display='none'; document.getElementById('detail_<%$xkey%>').style.display=''"></i>
