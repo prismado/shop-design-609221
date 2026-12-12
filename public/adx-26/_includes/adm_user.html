@@ -266,7 +266,7 @@
 %	my $show_all = $C->{CGI}->param('show_all_orders');
 	<h4><% $order_count %> Order(s)
 %		unless ($show_all) {
-			&ndash; <a href="adm_user.html?id=<% $id %>&show_all_orders=1">Show all</a>
+			&ndash; <a href="user.html?id=<% $id %>&show_all_orders=1">Show all</a>
 %		}
 	</h4>
 %	my $wcl = $show_all ? '' : 'AND status=4 AND TIMESTAMPDIFF(DAY, instime, NOW()) ' . $C->_lt_() . 99;
