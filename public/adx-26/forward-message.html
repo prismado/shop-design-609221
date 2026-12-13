@@ -29,6 +29,10 @@
 	if ($bSend) {
 		my $mbody = $C->web_enc($msg_text);
 		# XX my $mbody = $msg_text;
+		my $tech_email   = $C->{CONFIG}->{tech_email} || 'support@prismado.com';
+		my $site_company = $C->txt('site_company');
+		$mbody =~ s/\{\{TECH_EMAIL\}\}/$tech_email/g;
+		$mbody =~ s/\{\{SITE_COMPANY_NAME\}\}/$site_company/g;
 		my $res = $C->mail_x(
 			sender      => $sender,
 			bounce_mail => $bounce_mail,
