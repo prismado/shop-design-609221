@@ -61,7 +61,7 @@
 <ol>
 % while(my $fn = readdir(D)) {
 %	next if $fn =~ /^\.+/;
-	<li><a href="mail-tpl?open=<% $fn %>"><% $fn %></a></li>
+	<li><a href="mail-tpl?open=<% $fn %>&type=opt"><% $fn %></a></li>
 % }
 </ol>
 % closedir(D);
