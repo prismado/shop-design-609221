@@ -55,7 +55,7 @@
 %	}
 	<a href="adm_custom.html">Customize</a>
 </div>
-<h2>E-Mail Templates &middot; (<%$dir%>)</h2>
+<h2>E-Mail Templates &middot; (/opt/lib/templates)</h2>
 
 % opendir(D, '/opt/lib/templates') or $m->out("ERR $!<br>");
 % while(my $fn = readdir(D)) {
@@ -64,6 +64,8 @@
 % }
 % closedir(D);
 <br />
+
+<h2>E-Mail Templates &middot; (<%$dir%>)</h2>
 
 <table class='mytable table-striped table-hover'>
 
