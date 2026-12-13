@@ -152,6 +152,9 @@ foreach my $order_ref (@{ $data->{orders} }) {
 		print $C->now(12), " X-Order-ID $order{order_id} noch nicht bereit: Status $order{order_state}\n";
 		$C->log(msg => "W610111: EDI Order-ID $order{order_id} need to be accepted ($order{order_state})",
 			service => 'mediamarkt_get_orders', importance => $order{order_state} eq 'WAITING_ACCEPTANCE' ? 1 : 0);
+
+		next unless $order{order_state} eq 'WAITING_ACCEPTANCE'; # -- 13Dec2026
+
 		foreach my $line (@{ $order{order_lines} // [] }) {
 			printf "TO ACCEPT: order_line_id: %s\n", $line->{order_line_id} // 0;
 			my $res_accept = $A->mirakl_accept_order_line(
