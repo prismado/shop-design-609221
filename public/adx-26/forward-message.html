@@ -39,6 +39,7 @@
 			to          => $to,
 			to_realname => 'Merchant',
 			subject     => $subject,
+			encode_subj => 1, # -- 13Dec2026
 			Xtext_path  => "$C->{CONFIG}->{DOCUMENT_ROOT}/_systex/mail_tpl/minimal.html",
 			caller      => 'forward-message', # -- optional
 			localtime   => [ localtime(time - 60 * 13) ], # -- optional / 22Jul2024
