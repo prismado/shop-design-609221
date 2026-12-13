@@ -60,9 +60,10 @@
 % opendir(D, '/opt/lib/templates') or $m->out("ERR $!<br>");
 % while(my $fn = readdir(D)) {
 %	next if $fn =~ /^\.+/;
-	XX <% $fn %><br>
+	X -- <% $fn %><br>
 % }
 % closedir(D);
+<br />
 
 <table class='mytable table-striped table-hover'>
 
