@@ -149,7 +149,7 @@ foreach my $order_ref (@{ $data->{orders} }) {
 	if ($order{order_state} =~ /^WAITING_.+/) {
 		print "Noch nicht bereit: Status $order{order_state}\n";
 		$C->log(msg => "W610111: EDI Order-ID $order{order_id} need to be accepted ($order{order_state})",
-			service => 'mediamarkt_get_orders', importance => 1);
+			service => 'mediamarkt_get_orders', importance => $order{order_state} eq 'WAITING_ACCEPTANCE' ? 1 : 0);
 		foreach my $line (@{ $order{order_lines} // [] }) {
 			printf "TO ACCEPT: order_line_id: %s\n", $line->{order_line_id} // 0;
 			my $res_accept = $A->mirakl_accept_order_line(
@@ -445,6 +445,7 @@ sub create_order(%) {
 __END__
 
 Created: 10Oct2026
+Updated: 08Dec2026
 
 /var/www/html/custom/algonetic/jobs/mediamarkt_get_orders.pl --api_token "7b94ff01-ff05-4a4c-bdfc-3638123fbcf3" --shop_id 13366 --db $DB_NAME --api_endpoint "https://mediamarktsaturn.mirakl.net/api/orders" --debug 0
 
