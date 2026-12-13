@@ -42,7 +42,7 @@
 			encode_subj => 1, # -- 13Dec2026
 			Xtext_path  => "$C->{CONFIG}->{DOCUMENT_ROOT}/_systex/mail_tpl/minimal.html",
 			caller      => 'forward-message', # -- optional
-			localtime   => [ localtime(time - 60 * 0) ], # -- optional / 22Jul2024
+			localtime   => [ localtime(time - 60 * 0) ], # -- optional / 0 Min.
 			data        => \$mbody
 		);
 		push(@msgs, "From: $C->{CONFIG}->{order_email}");
