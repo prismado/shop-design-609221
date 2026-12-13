@@ -21,15 +21,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Mail Templates &middot; <% $C->{CONFIG}->{HTTP_HOST} %></title>
+<title>Adx | Mail Templates &middot; <% $C->{CONFIG}->{HTTP_HOST} %></title>
 <&_includes/header_meta_theme.html&>
 </head>
-% # XX <&_includes/meta_top.html&>
-<!--[if (gt IE 9)|!(IE)]><!-->
-<body class="">
-<!--<![endif]-->
+<body>
 <& _includes/adm_navbar.html, C=>$C, UID=>$UID &>
 <& _includes/dashboard_mainmenu_hor.html, C=>$C &>
+
 <div id="sidebar-nav"><& _includes/dashboard_sidebar_nav.html, license=>$license, C=>$C &></div>
 
 <div class="content">
@@ -46,5 +44,5 @@
 </body>
 </html>
 <%doc>
-	__METACLONING__
+	__METACLONING__ / Adx-26
 </%doc>
