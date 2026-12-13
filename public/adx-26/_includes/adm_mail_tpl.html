@@ -1,7 +1,10 @@
 <%init>
+	use utf8;
 	my %args = $m->caller_args(0);
-	my $C = $args{C};
-	my $A = $args{A};
+
+	my $open = $args{open};
+	my $C    = $args{C};
+	my $A    = $args{A};
 
 	my @refs = my @msgs = ();
 	my $cgi = $C->{CGI};
@@ -48,6 +51,10 @@
 			push(@msgs, "Copy To: $copyto") if $args{debug};
 		}
         }
+
+	if ($open) {
+		$m->out("XX constr: $open<hr />");
+	}
 </%init>
 <div style="margin-top:10px" class="pull-right">
 %	if ($args{debug}) {
