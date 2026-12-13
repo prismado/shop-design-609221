@@ -1,6 +1,7 @@
 <%init>
 	use ScreenPoint::Core;
 	use ScreenPoint::Auctionline;
+	use utf8; # -- 13Dec2026
 
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
@@ -26,7 +27,8 @@
 	my @msgs = ();
 
 	if ($bSend) {
-		my $mbody = $msg_text;
+		my $mbody = $C->web_enc($msg_text);
+		# XX my $mbody = $msg_text;
 		my $res = $C->mail_x(
 			sender      => $sender,
 			bounce_mail => $bounce_mail,
@@ -72,7 +74,7 @@
 	push(@breadcrumb, \@bc2);
 
 	# $r->content_type('text/html; charset=utf-8');
-	$r->content_type("text/html; charset=$charset");
+	# $r->content_type("text/html; charset=$charset");
 </%init>
 <!doctype html>
 <html lang="de" xmlns="http://www.w3.org/1999/xhtml">
