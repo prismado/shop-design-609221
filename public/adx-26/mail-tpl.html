@@ -13,7 +13,8 @@
 	my $UID = $C->getUID();
 
 	my $bUploadLogo = $cgi->param('bUploadLogo');
-	my $debug = $cgi->param('debug');
+	my $open        = $cgi->param('open') // '';
+	# XXX my $debug = $cgi->param('debug');
 
 	my $license = $C->get_license();
 </%init>
@@ -34,7 +35,14 @@
 	<div class="container-fluid">
 	    <div class="row-fluid">
 
-	<&_includes/adm_mail_tpl.html, bUploadLogo=>$bUploadLogo, debug=>$debug, C=>$C, A=>$A&>
+	<& _includes/adm_mail_tpl.html,
+		bUploadLogo => $bUploadLogo,
+		open        => $open,
+		debug       => 0,
+		C           => $C,
+		A           => $A
+	&>
+
 	<&_includes/footer2.html, C => $C&>
 	    </div>
 	</div>
