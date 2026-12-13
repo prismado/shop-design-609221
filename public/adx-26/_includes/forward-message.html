@@ -1,4 +1,5 @@
 <%init>
+	use utf8; # -- 13Dec2026
 	my %args = $m->caller_args(0);
 
 	my $C        = $args{C};
@@ -51,7 +52,7 @@
 
 		<& ../_includes/inc_text_input.html, label=>'Betreff',        value_enc=>$args{subject}, write=>1, id=>1, name=>'subject' &>
 
-		<textarea name="msg_text" rows="9" class="form-control" placeholder="Nachricht (HTML)"><% $msg_text %></textarea>
+		<textarea name="msg_text" rows="12" class="form-control" placeholder="Nachricht (HTML)"><% $msg_text %></textarea>
 
 		<div class="form-label-group mt-3">
 			<select id="sel_501131" name="via" class="form-control bs-select">
