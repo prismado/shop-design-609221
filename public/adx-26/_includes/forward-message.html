@@ -50,7 +50,9 @@
 			<& ../_includes/inc_text_input.html, label=>'Empf&auml;nger', value_enc=>$args{to},      write=>1, id=>47, name=>'to' &>
 		</div>
 
-		<p>Fehler-Ereignis E612131: Bestellprozesse - #<% $C->now(13) %></p>
+		<p>Fehler-Ereignis E612131: Bestellprozesse - #<% $C->now(13) %> &mdash;
+			Operator: <code>mms.marketplace.support@mms-marketplace.com</code>
+		</p>
 		<& ../_includes/inc_text_input.html, label=>'Betreff',
 			value_enc=>$args{subject}, write=>1, id=>1, name=>'subject' &>
 
