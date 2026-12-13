@@ -276,7 +276,6 @@ foreach my $order_ref (@{ $data->{orders} }) {
 
 	foreach my $err (@ERRORS) {
 		$A->set_order_status($res_order->{order_id}, 950, "<span style='color:red'>$err</span>", 'mediamarkt_get_orders');
-		# XXX $A->set_order_status($res_order->{order_id}, 800, "<span style='color:red'>$err</span>", 'mediamarkt_get_orders');
 	}
 
 	foreach (sort keys %$res_order) {
