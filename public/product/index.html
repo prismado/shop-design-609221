@@ -12,10 +12,14 @@
 
 	my $cgi = $C->{CGI};
 	my $id    = $cgi->param('id') + 0;
-	my $pta   = $cgi->param('pta');
-	my $ptb   = $cgi->param('ptb');
-	my $ptc   = $cgi->param('ptc');
+	my $pta   = $cgi->param('pta') // ''; # -- 13Dec2026
+	my $ptb   = $cgi->param('ptb') // '';
+	my $ptc   = $cgi->param('ptc') // '';
 	# XXX my $debug = $cgi->param('debug');
+
+	if ($pta or $ptb or $ptc) {
+		$C->log(msg => "XX constr: Prod-ID $id: pta=$pta / ptb=$ptb / ptc=$ptc", importance => 1);
+	}
 
 	my $this = $C->this(); # -- product/index
 	my @path_elems = split /\//, $this;
