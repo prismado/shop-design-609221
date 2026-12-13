@@ -52,8 +52,10 @@
 		}
         }
 
+	my $tpl_content = '';
 	if ($open) {
-		$m->out("XX constr: $open<hr />");
+		$tpl_content = $C->slurp_file_unicode("/opt/lib/templates/$open");
+		# XX $m->out("XX constr: $open<hr />");
 	}
 </%init>
 <div style="margin-top:10px" class="pull-right">
@@ -73,6 +75,11 @@
 </ol>
 % closedir(D);
 <br />
+
+% if ($open) {
+	<pre><% ${$tpl_content} %></pre>
+	<hr />
+% }
 
 <h2>E-Mail Templates &middot; (<%$dir%>)</h2>
 
