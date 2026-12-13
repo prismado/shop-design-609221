@@ -17,6 +17,8 @@ use POSIX qw(strftime);
 use JSON::PP qw(decode_json);
 use File::Copy;
 
+my $VERSION = 1.612131;
+
 my @getopt_args = (
 	'h',		# help
 	'JOBID=s',	# Assigned Job-ID
