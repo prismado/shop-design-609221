@@ -18,7 +18,9 @@
 	# XXX my $debug = $cgi->param('debug');
 
 	if ($pta or $ptb or $ptc) {
-		$C->log(msg => "XX constr: Prod-ID $id: pta=$pta / ptb=$ptb / ptc=$ptc", importance => 1);
+		if    ($pta) { $C->start_tag_tracking( tag=>"$pta\-1" ); }
+		elsif ($ptb) { $C->start_tag_tracking( tag=>"$ptb\-2" ); }
+		elsif ($ptc) { $C->start_tag_tracking( tag=>"$ptc\-3" ); }
 	}
 
 	my $this = $C->this(); # -- product/index
