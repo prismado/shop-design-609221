@@ -50,7 +50,9 @@
 			<& ../_includes/inc_text_input.html, label=>'Empf&auml;nger', value_enc=>$args{to},      write=>1, id=>47, name=>'to' &>
 		</div>
 
-		<& ../_includes/inc_text_input.html, label=>'Betreff',        value_enc=>$args{subject}, write=>1, id=>1, name=>'subject' &>
+		<p>tbd: <% $C->now(13) %></p>
+		<& ../_includes/inc_text_input.html, label=>'Betreff',
+			value_enc=>$args{subject}, write=>1, id=>1, name=>'subject' &>
 
 		<textarea name="msg_text" rows="12" class="form-control" placeholder="Nachricht (HTML)"><% $msg_text %></textarea>
 
