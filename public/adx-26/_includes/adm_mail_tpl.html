@@ -58,10 +58,12 @@
 <h2>E-Mail Templates &middot; (/opt/lib/templates)</h2>
 
 % opendir(D, '/opt/lib/templates') or $m->out("ERR $!<br>");
+<ol>
 % while(my $fn = readdir(D)) {
 %	next if $fn =~ /^\.+/;
-	&bull; <a href="mail-tpl?open=<% $fn %>"><% $fn %></a><br>
+	<li><a href="mail-tpl?open=<% $fn %>"><% $fn %></a></li>
 % }
+</ol>
 % closedir(D);
 <br />
 
