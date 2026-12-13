@@ -12,7 +12,10 @@
 
 	my $cgi = $C->{CGI};
 	my $id    = $cgi->param('id') + 0;
-	my $debug = $cgi->param('debug');
+	my $pta   = $cgi->param('pta');
+	my $ptb   = $cgi->param('ptb');
+	my $ptc   = $cgi->param('ptc');
+	# XXX my $debug = $cgi->param('debug');
 
 	my $this = $C->this(); # -- product/index
 	my @path_elems = split /\//, $this;
