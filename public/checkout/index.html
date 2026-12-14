@@ -13,6 +13,7 @@
 
 	my $delid  = $cgi->param('delid') + 0;
 	my $redo   = $cgi->param('redo') + 0; # -- Prod-ID
+	my $id     =($cgi->param('id') // 0) + 0; # -- Order-ID
 	my $debug  = $cgi->param('debug');
 
 	my $remarks       = $C->getSessData('checkout_bemerkungen');
@@ -37,6 +38,12 @@
 			. qq~ stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round"~
 			. qq~ d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" /></svg>Rückgängig machen</a>~
 		);
+	}
+
+	if ($id) {
+		$A->{check} = $C->{CGI}->param('check');
+		my ($rc, $msg) = $A->refill_basket($id); # -- Order ID
+		push(@msgs, $msg) if $rc;
 	}
 
 	if ($redo) {
