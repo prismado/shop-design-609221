@@ -167,7 +167,13 @@
 						<p class="font-semibold <% $s->{done} || $s->{active} ? 'text-gray-900' : 'text-gray-400' %>">
 							<% $s->{title} %></p>
 						<p class="text-sm mt-0.5 <% $s->{done} || $s->{active} ? 'text-gray-500' : 'text-gray-400' %>">
-							<% $s->{detail} %></p>
+							<% $s->{detail} %>
+%							if ($s->{title} eq $delivery_prep_lbl) {
+								&rarr; <span id="cust_city_deliv"><% $order_stmt->{odat}->{deliv_city} %></span>
+%							}
+%							# elsif ($s->{title} eq $delivery_state_lbl) {
+%							# }
+						</p>
 					</div>
 				</div>
 %			}
