@@ -1,0 +1,68 @@
+<%init>
+	use ScreenPoint::Core;
+	use ScreenPoint::Auctionline;
+
+	my $C = ScreenPoint::Core->new( $r, $m );
+	my $A = ScreenPoint::Auctionline->new( $C );
+
+	unless ($C->is_admin()) {
+		$C->redir('/signin.html');
+	}
+
+	my $cgi = $C->{CGI};
+	my $UID = $C->getUID();
+	my $license = $C->get_license();
+
+	my $do_db_update = $cgi->param('do_db_update');
+
+	if ($do_db_update) {
+		$C->{dbh}->do(q~ALTER TABLE newsletter ADD lang CHAR(7) NULL AFTER status~)
+			or $m->out("ERR $DBI::errstr<br>");
+	}
+
+	my %column = ();
+	foreach (@{$C->get_table_infos(table=>'newsletter', schema=>$ENV{db_name})}) {
+		my ($col_name, $type, $len) = split /\t/;
+		$column{$col_name} = $type;
+	}
+</%init>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Newsletter &middot; <%$C->{CONFIG}->{site_title}%></title>
+<&_includes/header_meta_theme_wide.html&>
+</head>
+% # XXX <&_includes/meta_top.html&>
+<!--[if (gt IE 9)|!(IE)]><!-->
+<body class="">
+<!--<![endif]-->
+<&_includes/adm_navbar.html, C => $C, UID => $UID&>
+<&_includes/dashboard_mainmenu_hor.html, C => $C&>
+<div id="sidebar-nav"><& _includes/dashboard_sidebar_nav.html, func=>'newsletter', license=>$license, C=>$C &></div>
+
+<div class="content">
+	<div class="container-fluid">
+	    <div class="row-fluid">
+%	unless ($column{lang}) {
+		<% $C->bootstrap_alert(q~ALTER TABLE newsletter ADD lang CHAR(7) NULL AFTER status;<br>
+			<a href="adm_newsletter.html?do_db_update=1">Update?</a>~, 'danger', 'margin-top:10px') %>
+%	}
+%    if ($license->{status} == 1) {
+	<&_includes/adm_newsletter.html, C => $C, A => $A&>
+%    }
+%    else {
+	<br />
+	<% $C->bootstrap_alert($license->{msg}, 'danger') %><br>
+	<% $C->get_property('content_lic_bcst', '_global') %>
+%    }
+	<&_includes/footer2.html, C => $C&>
+	    </div>
+	</div>
+</div>
+<&_includes/meta_bootstrap_bottom2.html&>
+</body>
+</html>
+<%doc>
+	__METACLONING__
+</%doc>
