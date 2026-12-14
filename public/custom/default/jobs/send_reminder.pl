@@ -63,7 +63,7 @@ while(my $r = $sth->fetch()) {
 	my $mail_sent = $C->query("select xval from orders_details where xkey='_mail_sent' and order_id=$id")->[0];
 	my ($Dd,$Dh,$Dm,$Ds,$total_min) = $C->time_delta($instime, $C->now(1));
 
-	print $C->now(2), "  Checking Order-ID $id of ", $C->trans_date_short($instime), "\n";
+	print $C->now(12), " - Checking Order-ID $id of ", $C->trans_date_short($instime), "\n";
 
 	if ($mail_sent) {
 		if ($total_min > $Options{wait_min_storno}) {
