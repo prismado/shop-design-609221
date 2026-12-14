@@ -1,140 +1,101 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Ihre Bestellung bei Auctionline.ch ist noch offen</title>
+	<meta charset="UTF-8">
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<meta content="IE=edge" http-equiv="X-UA-Compatible" />
+	<title>Ihre Bestellung bei Auctionline.ch ist noch offen</title>
 </head>
 
 <body style="margin:0; padding:0; background-color:#f4f6f8; font-family:Roboto, Arial, Verdana, Helvetica, sans-serif; color:#252b36; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f6f8; padding:35px 15px;">
-    <tr>
-        <td align="center">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#f4f6f8; padding:35px 15px;" width="100%">
+	<tbody>
+		<tr>
+			<td align="center"><!-- E-Mail Container -->
+			<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="max-width:580px; background-color:#ffffff; border-radius:10px; overflow:hidden;" width="100%"><!-- Dezenter Markenakzent -->
+				<tbody>
+					<tr>
+						<td bgcolor="#d40000" height="4" style="height:4px; line-height:4px; font-size:0;">&nbsp;</td>
+					</tr>
+					<!-- Header -->
+					<tr>
+						<td style="background-color:#ffffff; padding:30px 35px 27px; text-align:center; border-bottom:1px solid #edf0f3;">
+						<div style="font-size:15px; font-weight:bold; letter-spacing:3px; color:#334155; text-transform:uppercase;">AUCTIONLINE.CH</div>
 
-            <!-- E-Mail Container -->
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px; background-color:#ffffff; border-radius:12px; overflow:hidden;">
+						<div style="font-size:25px; font-weight:bold; color:#252b36; margin-top:20px; line-height:1.35;">Ihr Einkauf wartet auf Sie</div>
 
-                <!-- Akzentlinie -->
-                <tr>
-                    <td height="5" bgcolor="#d40000" style="height:5px; line-height:5px; font-size:0;">&nbsp;</td>
-                </tr>
+						<div style="font-size:14px; color:#64748b; margin-top:9px; line-height:1.6;">Setzen Sie Ihren Einkauf ganz einfach fort.</div>
+						</td>
+					</tr>
+					<!-- Inhalt -->
+					<tr>
+						<td style="padding:32px 35px 30px; font-size:15px; line-height:1.7;"><!-- Anrede -->
+						<p style="margin:0 0 22px;">{{prop newsletter_salutation}} {{lastname}}</p>
 
-                <!-- Header -->
-                <tr>
-                    <td style="background-color:#121212; padding:28px 35px 30px; text-align:center;">
+						<p style="margin:0 0 22px;">Herzlichen Dank f&uuml;r Ihren Besuch in unserem Online-Shop <a href="https://www.auctionline.ch" style="color:#2563eb; text-decoration:none; font-weight:bold;">Auctionline.ch</a>.</p>
 
-                        <div style="font-size:12px; font-weight:bold; letter-spacing:2.5px; color:#93c5fd; text-transform:uppercase;">
-                            Auctionline.ch
-                        </div>
+						<p style="margin:0 0 22px;">Ihre Bestellung vom <strong>{{order_time}}</strong> ist noch offen und wurde bisher nicht abgeschlossen.</p>
+						<!-- Freundlicher Hinweis -->
 
-                        <div style="font-size:25px; font-weight:bold; color:#ffffff; margin-top:12px; line-height:1.3;">
-                            Ihre Bestellung ist noch offen
-                        </div>
+						<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:22px 0;" width="100%">
+							<tbody>
+								<tr>
+									<td style="background-color:#f8fafc; border:1px solid #e9edf2; border-radius:7px; padding:15px 17px; color:#475569; font-size:14px; line-height:1.65;">Ihr Einkauf ist bereits vorbereitet. Wenn Sie m&ouml;chten, k&ouml;nnen Sie Ihre Bestellung jederzeit fortsetzen und abschliessen.</td>
+								</tr>
+							</tbody>
+						</table>
+						<!-- Produktübersicht -->
 
-                        <div style="font-size:13px; color:#cbd5e1; margin-top:9px;">
-                            Schliessen Sie Ihre Bestellung ganz einfach ab.
-                        </div>
+						<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:25px 0;" width="100%">
+							<tbody>
+								<tr>
+									<td style="background-color:#fafbfc; border:1px solid #e9edf2; border-radius:8px; padding:20px;">
+									<div style="font-size:12px; color:#64748b; text-transform:uppercase; letter-spacing:1.3px; margin-bottom:14px; font-weight:bold;">Ihre Auswahl</div>
 
-                    </td>
-                </tr>
+									<div style="font-size:14px; line-height:1.8; color:#334155;">{{products}}</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
 
-                <!-- Inhalt -->
-                <tr>
-                    <td style="padding:35px 35px 25px; font-size:15px; line-height:1.7;">
+						<p style="margin:25px 0 15px;">M&ouml;chten Sie Ihren Einkauf abschliessen? &Uuml;ber den folgenden Button gelangen Sie direkt zu Ihrer offenen Bestellung. Dort k&ouml;nnen Sie die gew&uuml;nschte Zahlungsart ausw&auml;hlen und den Kauf abschliessen.</p>
+						<!-- Call-to-Action -->
 
-                        <!-- Anrede -->
-                        <p style="margin:0 0 22px;">
-                            {{prop newsletter_salutation}} {{lastname}}
-                        </p>
+						<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:23px auto 25px;">
+							<tbody>
+								<tr>
+									<td align="center" bgcolor="#c62828" style="border-radius:6px;"><a href="{{link}}" style="display:inline-block; padding:14px 29px; color:#ffffff; text-decoration:none; font-size:15px; font-weight:bold;">Einkauf fortsetzen &rarr; </a></td>
+								</tr>
+							</tbody>
+						</table>
+						<!-- Alternativlink -->
 
-                        <p style="margin:0 0 22px;">
-                            Herzlichen Dank für Ihren Besuch in unserem Online-Shop
-                            <a href="https://www.auctionline.ch" style="color:#2563eb; text-decoration:none; font-weight:bold;">Auctionline.ch</a>.
-                        </p>
+						<p style="margin:0 0 27px; color:#8792a0; font-size:12px; line-height:1.7;">Falls der Button nicht funktioniert, k&ouml;nnen Sie Ihre Bestellung auch &uuml;ber diesen Link aufrufen:<br />
+						<a href="{{link}}" style="color:#64748b; text-decoration:underline; word-break:break-all;">{{link}} </a></p>
+						<!-- Abschluss -->
 
-                        <!-- Statushinweis -->
-                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0;">
-                            <tr>
-                                <td width="4" bgcolor="#d97706" style="width:4px; background-color:#d97706;"></td>
-                                <td style="background-color:#fffbeb; padding:14px 16px; color:#92400e; font-size:14px; line-height:1.6;">
-                                    <strong>Ihre Bestellung wurde noch nicht abgeschlossen.</strong><br>
-                                    Sie können Ihren Einkauf jederzeit fortsetzen und die Bestellung abschliessen.
-                                </td>
-                            </tr>
-                        </table>
+						<p style="margin:0;">Besten Dank f&uuml;r Ihr Interesse an unserem Angebot.</p>
 
-                        <p style="margin:0 0 22px;">
-                            Ihre Bestellung vom <strong>{{order_time}}</strong> konnte noch nicht abgeschlossen werden.
-                        </p>
+						<p style="margin:20px 0 0;">Freundliche Gr&uuml;sse<br />
+						<strong style="color:#334155;">Swiss Test Group</strong></p>
+						</td>
+					</tr>
+					<!-- Footer -->
+					<tr>
+						<td style="background-color:#f8fafc; border-top:1px solid #e9edf2; padding:22px 35px; text-align:center;">
+						<div style="font-size:13px; font-weight:bold; color:#64748b;">Auctionline.ch</div>
 
-                        <!-- Bestellübersicht -->
-                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:25px 0;">
-                            <tr>
-                                <td style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:20px;">
+						<div style="font-size:12px; color:#94a3b8; line-height:1.7; margin-top:5px;">Sch&ouml;n, dass Sie bei uns vorbeigeschaut haben.</div>
 
-                                    <div style="font-size:12px; color:#64748b; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:15px; font-weight:bold;">
-                                        Ihre ausgewählten Artikel
-                                    </div>
-
-                                    <div style="font-size:14px; line-height:1.7; color:#334155;">
-                                        {{products}}
-                                    </div>
-
-                                </td>
-                            </tr>
-                        </table>
-
-                        <p style="margin:25px 0 15px;">
-                            Mit dem nachfolgenden Button können Sie Ihre Bestellung erneut aufnehmen und bequem per Online-Zahlung oder Rechnung abschliessen:
-                        </p>
-
-                        <!-- Call-to-Action -->
-                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:20px auto 25px;">
-                            <tr>
-                                <td align="center" bgcolor="#d40000" style="border-radius:6px;">
-                                    <a href="{{link}}"
-                                       style="display:inline-block; padding:15px 30px; color:#ffffff; text-decoration:none; font-size:15px; font-weight:bold;">
-                                        Bestellung fortsetzen →
-                                    </a>
-                                </td>
-                            </tr>
-                        </table>
-
-                        <p style="margin:0 0 25px; color:#64748b; font-size:13px; line-height:1.6;">
-                            Falls der Button nicht funktioniert, können Sie Ihre Bestellung über den folgenden Link direkt in Ihrem Browser fortsetzen:<br>
-                            <a href="{{link}}" style="color:#2563eb; text-decoration:underline; word-break:break-all;">
-                                {{link}}
-                            </a>
-                        </p>
-
-                        <!-- Abschluss -->
-                        <p style="margin:0;">
-                            Besten Dank für Ihr Vertrauen.<br><br>
-
-                            Freundliche Grüsse<br>
-                            <strong>Swiss Test Group</strong>
-                        </p>
-
-                    </td>
-                </tr>
-
-                <!-- Footer -->
-                <tr>
-                    <td style="background-color:#f8fafc; border-top:1px solid #e2e8f0; padding:20px 35px; text-align:center;">
-                        <div style="font-size:12px; color:#94a3b8; line-height:1.7;">
-                            <strong style="color:#64748b;">Auctionline.ch</strong><br>
-                            Vielen Dank für Ihren Besuch in unserem Online-Shop.
-                        </div>
-                    </td>
-                </tr>
-
-            </table>
-            <!-- Ende E-Mail Container -->
-
-        </td>
-    </tr>
+						<div style="font-size:11px; color:#b0b8c2; margin-top:12px;">&copy; Swiss Test Group</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<!-- Ende E-Mail Container --></td>
+		</tr>
+	</tbody>
 </table>
 
 </body>
