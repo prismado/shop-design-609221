@@ -124,7 +124,7 @@ while(my $r = $sth->fetch()) {
 }
 
 sub Usage($) {
-	print "Check usage\n";
+	print "Please check usage\n";
 	exit(0);
 }
 
