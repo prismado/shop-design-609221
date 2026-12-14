@@ -1,3 +1,7 @@
 RewriteEngine On
 
+# -- /products/staatskanzlei/8
+# -- /products/staatskanzlei/8~pta-609240
+
+RewriteRule ^[^/]+/([0-9]+)~(.+?)-(.+?)$ ?id=$1&$2=$3 [L,QSA]
 RewriteRule ^[^/]+/([0-9]+)/?$ ?id=$1 [L,QSA]
