@@ -83,7 +83,8 @@
 		}
 
 		my @arr = ();
-		push(@arr, "<a href=adm_edit_newsletter.html?id=$id>$id</a>");
+		# XXX push(@arr, "<a href=adm_edit_newsletter.html?id=$id>$id</a>");
+		push(@arr, "<a href=edit-newsletter?id=$id>$id</a>");
 		push(@arr, $subject);
 		push(@arr, '<nobr>' . $C->trans_date_very_short($last_mod) . '</nobr>');
 		push(@arr, $last_user);
