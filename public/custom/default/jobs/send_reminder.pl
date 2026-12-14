@@ -108,7 +108,8 @@ while(my $r = $sth->fetch()) {
 			my $res = $A->send_reminder_open_order(
 				order_id   => $id,
 				order_time => $time, 
-				link       => "https://$C->{CONFIG}->{HTTP_HOST}/checkout.html?id=$id&check=$md5_secret",
+				link       => "https://$C->{CONFIG}->{HTTP_HOST}/checkout?id=$id&check=$md5_secret",
+				# XXX link => "https://$C->{CONFIG}->{HTTP_HOST}/checkout.html?id=$id&check=$md5_secret",
 				debug      => $Options{debug}
 			);
 
