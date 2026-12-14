@@ -169,7 +169,8 @@
 						<p class="text-sm mt-0.5 <% $s->{done} || $s->{active} ? 'text-gray-500' : 'text-gray-400' %>">
 							<% $s->{detail} %>
 %							if ($s->{title} eq $delivery_prep_lbl) {
-								&rarr; <span id="cust_city_deliv"><% $order_stmt->{odat}->{deliv_city} %></span>
+								&rarr; <span id="cust_zip_deliv"><% $order_stmt->{odat}->{deliv_zip} %></span>
+								<span id="cust_city_deliv"><% $order_stmt->{odat}->{deliv_city} %></span>
 								&ndash; <span id="cust_country_deliv">CH</span>
 %							}
 %							# elsif ($s->{title} eq $delivery_state_lbl) {
