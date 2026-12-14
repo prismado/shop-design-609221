@@ -201,7 +201,7 @@
 %					}
 					<span id="cust_firstname_deliv"><% $order_stmt->{odat}->{deliv_firstname} %></span>
 					<span id="cust_lastname_deliv"><% $order_stmt->{odat}->{deliv_lastname} %></span><br />
-					Kundennummer <% $perm->{uid} %>
+					Kundennummer <% $perm->{uid} %> &middot; <span id="cust_email_deliv"><% $order_stmt->{odat}->{email} %></span>
 				</h3>
 %				if (@$msgs) {
 					<& /partials/inc_alert.html, type => 'success', msg => (join "<br>\n", @$msgs) &>
