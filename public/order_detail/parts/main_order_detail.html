@@ -188,6 +188,7 @@
 %					}
 				</h2>
 				<h3 class="text-sm mt-4 font-bold uppercase tracking-wider text-gray-400 mb-3">
+					<% $order_stmt->{odat}->{deliv_company} %>
 					<span id="cust_firstname_deliv"><% $order_stmt->{odat}->{deliv_firstname} %></span>
 					<span id="cust_lastname_deliv"><% $order_stmt->{odat}->{deliv_lastname} %></span><br />
 					Kundennummer <% $perm->{uid} %>
