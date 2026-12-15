@@ -84,7 +84,7 @@ print OUT qq~
 </url>
 
 <url>
-	<loc>https://$C->{CONFIG}->{HTTP_HOST}/info-services.html</loc>
+	<loc>https://$C->{CONFIG}->{HTTP_HOST}/services</loc>
 	<lastmod>$NOW</lastmod>
 	<priority>0.33</priority>
 </url>
