@@ -78,7 +78,7 @@ foreach (keys %{ $label }) {
 
 print OUT qq~
 <url>
-	<loc>https://$C->{CONFIG}->{HTTP_HOST}/info_help.html</loc>
+	<loc>https://$C->{CONFIG}->{HTTP_HOST}/about</loc>
 	<lastmod>$NOW</lastmod>
 	<priority>0.33</priority>
 </url>
