@@ -98,7 +98,7 @@ foreach my $order_ref (@{ $data->{orders} }) {
 
     print "\n";
     print "=" x 80, "\n";
-    print "BESTELLUNG - V0.8002\n";
+    print "BESTELLUNG $order{order_id} - V0.8003\n";
     print "=" x 80, "\n";
 
 	my $now13 = $C->now(13); # -- 08Dec2026
