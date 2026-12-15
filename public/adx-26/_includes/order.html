@@ -527,7 +527,7 @@ Pay Method <b><%$pay_meth%> &middot; <% ucfirst $pay_meth_hr{$pay_meth} %></b> &
 %	}
 	<input type=button onclick="show_pdf(<% $id %>)" class="btn btn-inverse" value="XX QR Invoice">
 	<a href='#' onclick="order_fix(<%$id%>)">Correction</a> (Dev) &mdash;
-	[ <a href="adm_log.html?importance=5&sid=<% $odat->{sid} %>&order_id=<% $id %>&debug=1">Order Log</a> ] &mdash;
+	[ <a href="../adm_log.html?importance=5&sid=<% $odat->{sid} %>&order_id=<% $id %>&debug=1">Order Log</a> ] &mdash;
 %  }
 	<a href="adm_order.html?id=<% $id %>&show_details=1">Details</a>
 </div>
