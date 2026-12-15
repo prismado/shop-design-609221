@@ -60,6 +60,7 @@
 		}
 	}
 
+	$A->remove_empty_positions_from_basket(SID => $perm->{sid});
 	my $bsk_itms = $A->get_basket_items_v2();
 
 	my $tnote = $C->get_toast_notes();
