@@ -26,6 +26,7 @@
 	my $debug = $cgi->param('debug');
 	my $token = $cgi->param('token') // '';
 	my $leave = $cgi->param('leave');
+	my $access= $cgi->param('access') // 0; # -- 16Dec2026
 
 	my $msg_type     = 'warning';
 	my $company_id   = 0;
@@ -96,6 +97,7 @@
 			token_id => $token_id,
 			this     => $this,
 			lang     => $lang,
+			access   => $access,
 			A        => $A,
 			C        => $C
 		&>
