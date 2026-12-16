@@ -6,6 +6,7 @@
 	my $perm     = $args{perm};
 	my $lang     = $args{lang};
 	my $email    = $args{email};
+	my $access   = $args{access}; # -- 16Dec2026
 	my $pdfconf  = $args{pdfconf};
 	my $C        = $args{C};
 	my $A        = $args{A};
@@ -123,7 +124,7 @@
 		</div>
 
 		<div id="prozone-zone-inactive" class="<% $token_id ? 'hidden' : '' %>">
-			<& inc_prozone_user_input.html, lang => $lang, email => $email, token => $token, C => $C &>
+			<& inc_prozone_user_input.html, lang => $lang, email => $email, token => $token, access => $access, C => $C &>
 		</div>
 
 %	if ($ENV{NODE_ENV} ne 'production' && !$token_id) {
