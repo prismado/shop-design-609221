@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# -- /prozone/access --> /prozone/?access=1
+
+RewriteRule ^access.*		index.html?access=1 [L,QSA]
