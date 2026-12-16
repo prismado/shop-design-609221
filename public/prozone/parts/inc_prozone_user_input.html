@@ -7,10 +7,12 @@
 	my $lang    = $args{lang};
 	my $email   = $args{email};
 	my $token   = $args{token} // '';
+	my $access  = $args{access}; # -- 16Dec2026
 </%init>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
+% unless ($access) {
 		<div class="rounded-2xl border border-gray-200 bg-white p-5">
 % #				Zugang anfordern
 				<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">
@@ -41,6 +43,7 @@
 				</button>
 				</form>
 		</div>
+% }
 
 		<div class="rounded-2xl border border-gray-200 bg-white p-5">
 % #				Haben Sie bereits ein Token?
