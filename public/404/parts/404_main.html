@@ -11,7 +11,7 @@
 
 	my $suggest_msg;
 
-	if ($searched eq '/prozone.html') {
+	if ($searched eq '/prozone.html' or $searched eq '/token.html') {
 		$suggest_msg = qq{<b>Die PRO-Zone ist umgezogen.</b><br><br>}
 			. qq{Bitte verwenden Sie die neue Adresse: }
 	. qq{<a href="/prozone" class="text-gray-900 underline hover:text-red-700"><b>https://$C->{CONFIG}->{HTTP_HOST}/prozone</b></a><br><br>}
