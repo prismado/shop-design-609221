@@ -69,6 +69,11 @@
 					<% $C->lbl('submit_token', $lang) %>
 				</button>
 				</form>
+%			if ($access) {
+				<p class="mt-6 text-xs">
+					<a href="/prozone">Sie haben noch kein Token?</a>
+				</p>
+%			}
 		</div>
 
 </div>
