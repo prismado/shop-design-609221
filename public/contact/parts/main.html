@@ -96,7 +96,12 @@
 
 %	if ($perm->{is_devel}) {
 %		foreach (sort keys %{$opening_hours->{openingHours}}) {
-			XX <% $_ %> = <% $opening_hours->{openingHours}->{$_} %><br>
+%			my $open_hrs = $opening_hours->{openingHours}->{$_};
+			XX -- <% $_ %>:<br>
+%			foreach (@{$open_hrs}) {
+				XX <% $_ %><br>
+%			}
+			------------<br>
 %		}
 %	}
 
