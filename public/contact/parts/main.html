@@ -16,10 +16,10 @@
 		my @hours = ();
 		foreach (@{$biz_hours{$_}}) {
 			if ($mod++ % 2) {
-				push(@hours, "bis $_");
+				push(@hours, "&ndash; $_");
 			}
 			else {
-				push(@hours, "von $_");
+				push(@hours, "$_");
 			}
 		}
 		$biz_hours_times{$_} = \@hours;
