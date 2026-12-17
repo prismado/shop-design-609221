@@ -27,8 +27,13 @@
 
 	<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
 
+%		if ($suggest_msg) {
+			<div class="mb-4 lg:col-span-2">
+				<& ../partials/inc_alert.html, msg => $suggest_msg, type => 'warning' &>
+			</div>
+%		}
+
 		<div>
-% #			<img src="https://placehold.co/400x200/d8d8d8/a8a8a8?text=Kein%0ABild"
 			<img src="/assets/images/banner/error-404_612082.avif"
 				class="w-full rounded-2xl object-cover border border-gray-200 bg-white"
 				loading="lazy">
@@ -43,11 +48,6 @@
 	</div>
 
 	<div class="mt-10 mb-10">
-%		if ($suggest_msg) {
-		<div class="mb-12">
-			<& ../partials/inc_alert.html, msg => $suggest_msg, type => 'warning' &>
-		</div>
-%		}
 		<hr />
 		<h2 class="text-sm font-bold ZZuppercase tracking-wider ZZtext-gray-400 mt-1 mb-3">
 			Vorschläge aus unserem Sortiment
