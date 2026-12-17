@@ -24,6 +24,16 @@
 		}
 		$biz_hours_times{$_} = \@hours;
 	}
+
+	my %weekday_hr = (
+		Sa => 'Samstag',
+		Su => 'Sonntag',
+		Mo => 'Montag',
+		Tu => 'Dienstag',
+		We => 'Mittwoch',
+		Th => 'Donnerstag',
+		Fr => 'Freitag'
+	);
 </%init>
 
 	<div class="flex flex-col gap-6">
@@ -114,7 +124,7 @@
 %	if ($perm->{is_devel}) {
 		<div>
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
-				<b><% $wd %>:</b><br>
+				<b><% $weekday_hr{$wd} || "* $wd *" %>:</b><br>
 %				my $mod = 0;
 %				foreach (@{$biz_hours_times{$wd}}) {
 					<% $_ %>
