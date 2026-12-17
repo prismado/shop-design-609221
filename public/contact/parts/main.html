@@ -8,9 +8,21 @@
 	my $opening_hours = $args{opening_hours}; # -- 17Dec2026
 	my $C       = $args{C};
 
-	my %biz_hours = ();
+	my %biz_hours = my %biz_hours_times = ();
+
 	foreach (keys %{$opening_hours->{openingHours}}) {
 		$biz_hours{$_} = $opening_hours->{openingHours}->{$_};
+		my $mod = 0;
+		my @hours = ();
+		foreach (@{$biz_hours{$_}}) {
+			if ($mod++ % 2) {
+				push(@hours, "bis $_");
+			}
+			else {
+				push(@hours, "von $_");
+			}
+		}
+		$biz_hours_times{$_} = \@hours;
 	}
 </%init>
 
@@ -103,6 +115,10 @@
 		<div>
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
 				<b><% $wd %>:</b><br>
+%				foreach (@{$biz_hours_times{$wd}}) {
+					XX <% $_ %><br>
+%				}
+				----------------<br>
 %				my $mod = 0;
 %				foreach (@{$biz_hours{$wd}}) {
 					XX <% $mod++ % 2 %> &rarr; <% $_ %><br>
