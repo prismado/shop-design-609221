@@ -21,7 +21,7 @@
 <div id="<% $uid %>" role="alert"
 	class="flex items-start gap-3 rounded-xl border px-4 py-3 shadow-sm <% $s->{box} %>">
 
-	<span class="flex-shrink-0 mt-0.5 <% $s->{icon} %>">
+	<span class="flex-shrink-0 mt-1.5 <% $s->{icon} %>">
 %	if ($type eq 'success') {
 		<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
 			stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
@@ -55,7 +55,7 @@
 
 	<div class="flex-1 text-sm leading-snug">
 %		if ($title) {
-			<p class="font-semibold mb-5"><% $title %></p>
+			<p class="font-semibold mb-5 text-lg"><% $title %></p>
 %		}
 		<p><% $msg %></p>
 	</div>
