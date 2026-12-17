@@ -16,7 +16,7 @@
 		my @hours = ();
 		foreach (@{$biz_hours{$_}}) {
 			if ($mod++ % 2) {
-				push(@hours, "&ndash; $_");
+				push(@hours, " &ndash; $_");
 			}
 			else {
 				push(@hours, "FROM $_");
