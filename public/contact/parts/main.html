@@ -117,8 +117,9 @@
 				<b><% $wd %>:</b><br>
 %				my $mod = 0;
 %				foreach (@{$biz_hours_times{$wd}}) {
-					XX <% $mod++ % 2 %> &rarr;
-					<% $_ %><br>
+% # XXX					XX <% $mod++ % 2 %> &rarr;
+					<% $_ %>
+					<% $mod++ % 2 ? '<br>' : '' %>
 %				}
 				----------------<br>
 %			}
