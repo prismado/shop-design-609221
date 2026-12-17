@@ -10,6 +10,7 @@
 	my $lang           = $C->getSessData('_current_lang') || 'de';
 	my $cookie_consent = $C->get_cookie_consent();
 	my $pdfconf        = $C->load_config(table => 'pdf_config');
+	my $opening_hours  = $C->txt('site_opening_hours', 'sys', '_core');
 
 	my $cgi = $C->{CGI};
 
@@ -45,12 +46,10 @@
 	<& partials/left_nav.html, lang => $lang, A => $A, C => $C &>
 
 	<section>
-		<& parts/main.html, perm => $perm, pdfconf => $pdfconf, C => $C &>
+		<& parts/main.html, perm => $perm, pdfconf => $pdfconf, opening_hours => $opening_hours, C => $C &>
 	</section>
 
 </div>
-
-% # XXX <& partials/inc_flowise_chat.html, C=>$C, cookie_consent=>$cookie_consent &>
 
 <& partials/footer.html, lang => $lang, perm => $perm, C => $C &>
 <& partials/footer_js.html, C => $C &>
