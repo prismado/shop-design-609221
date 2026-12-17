@@ -29,7 +29,8 @@
 
 %		if ($suggest_msg) {
 			<div class="mb-4 lg:col-span-2">
-				<& ../partials/inc_alert.html, msg => $suggest_msg, type => 'warning' &>
+				<& inc_special_404_alert.html, msg => $suggest_msg, type => 'warning' &>
+% # XXX				<& ../partials/inc_alert.html, msg => $suggest_msg, type => 'warning' &>
 			</div>
 %		}
 
