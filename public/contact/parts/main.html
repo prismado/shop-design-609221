@@ -121,9 +121,10 @@
 				</div>
 			</div>
 
-%	if ($perm->{is_devel}) {
 		<div class="mt-10">
-			<p><a href="/adx-26/manage-property.html">Edit</a></p>
+%			if ($perm->{is_devel}) {
+				<p><a href="/adx-26/manage-property.html">Edit</a></p>
+%			}
 			<h3 class="mb-3 font-semibold text-lg">Telefon <% $C->txt('site_phone') %></h3>
 			<div class="grid grid-cols-[max-content_1fr] gap-x-2 gap-y-1">
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
@@ -136,7 +137,6 @@
 %			}
 			</div>
 		</div>
-%	}
 
 %			foreach (sort keys %$pdfconf) {
 % # XXX				XX <% $_ %> = <% $pdfconf->{$_} %><br>
