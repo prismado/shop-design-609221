@@ -126,6 +126,10 @@
 			<h3 class="mb-3">Öffnungszeiten</h3>
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
 				<b><% $weekday_hr{$wd} || "* $wd *" %>:</b><br>
+				<% (join ' / ', @{$biz_hours_times{$wd}}) || 'Geschlossen' %>
+% # XX	<hr />
+<%doc>
+XXX:
 %				my $mod = 0;
 %				foreach (@{$biz_hours_times{$wd}}) {
 					<% $_ %>
@@ -134,6 +138,8 @@
 %				unless (@{$biz_hours_times{$wd}}) {
 					Geschlossen<br>
 %				}
+/XXX
+</%doc>
 				<br>
 %			}
 		</div>
