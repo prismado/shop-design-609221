@@ -2,6 +2,7 @@
 	use utf8;
 	use ScreenPoint::Core;
 	use ScreenPoint::Auctionline;
+	use JSON::PP qw(decode_json);
 
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
@@ -10,7 +11,7 @@
 	my $lang           = $C->getSessData('_current_lang') || 'de';
 	my $cookie_consent = $C->get_cookie_consent();
 	my $pdfconf        = $C->load_config(table => 'pdf_config');
-	my $opening_hours  = $C->txt('site_opening_hours', 'sys', '_core');
+	my $opening_hours  = eval { decode_json($C->txt('site_opening_hours', 'sys', '_core')) } || {};
 
 	my $cgi = $C->{CGI};
 
