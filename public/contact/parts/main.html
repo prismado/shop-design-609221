@@ -101,17 +101,13 @@
 
 %	if ($perm->{is_devel}) {
 		<div>
-%		foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
-			<b><% $wd %>:</b><br>
-%			foreach (@{$biz_hours{$wd}}) {
-				XX ......... <% $_ %><br>
+%			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
+				<b><% $wd %>:</b><br>
+%				foreach (@{$biz_hours{$wd}}) {
+					<% $_ %><br>
+%				}
+				-----------------------------------------<br>
 %			}
-			-----------------------------------------<br>
-%		}
-<%doc>
-XXX:
-/XXX
-</%doc>
 		</div>
 %	}
 
