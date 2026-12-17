@@ -120,7 +120,10 @@
 					<% $_ %>
 					<% $mod++ % 2 ? ' Uhr<br>' : '' %>
 %				}
-				----------------<br>
+%				unless (@{$biz_hours_times{$wd}}) {
+					Geschlossen<br>
+%				}
+				<br>
 %			}
 		</div>
 %	}
