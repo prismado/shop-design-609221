@@ -14,11 +14,12 @@
 
 	if ($searched eq '/prozone.html' or $searched eq '/token.html') {
 		$suggest_title = 'Der Link zur PRO-Zone wurde aktualisiert';
-		$suggest_msg = qq~Bitte verwenden Sie die neue Adresse:
-			<a href="/prozone"
-			class="text-gray-900 underline hover:text-red-700"><b>https://$C->{CONFIG}->{HTTP_HOST}/prozone</b></a><br><br>
+		$suggest_msg = qq~Keine Sorge: Die PRO-Zone ist weiterhin ganz normal verfügbar.<br><br>
 
-			Bitte verwenden Sie die neue Adresse und passen Sie Ihren Bookmark an.
+			Sie haben lediglich einen veralteten Link aufgerufen. Bitte verwenden Sie ab sofort den aktuellen Link:<br><br>
+
+			<a href="/prozone"
+			class="text-gray-900 underline hover:text-red-700"><b>https://$C->{CONFIG}->{HTTP_HOST}/prozone</b></a>
 
 			<div class="flex justify-end mt-6">
 				<a href="/prozone"
