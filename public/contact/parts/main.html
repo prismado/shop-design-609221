@@ -122,7 +122,8 @@
 			</div>
 
 %	if ($perm->{is_devel}) {
-		<div>
+		<div class="mt-5">
+			<h3 class="mb-3">Öffnungszeiten</h3>
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
 				<b><% $weekday_hr{$wd} || "* $wd *" %>:</b><br>
 %				my $mod = 0;
