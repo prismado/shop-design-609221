@@ -126,7 +126,8 @@
 				<p><a href="/adx-26/manage-property.html">Edit</a></p>
 %			}
 			<h3 class="mb-3 font-semibold text-lg">Telefon <% $C->txt('site_phone') %></h3>
-			<div class="grid grid-cols-[max-content_1fr] gap-x-2 gap-y-1">
+			<p>Gerne sind wir während der folgenden Zeiten telefonisch für Sie erreichbar.</p>
+			<div class="grid grid-cols-[max-content_1fr] gap-x-2 gap-y-1 mt-3">
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
 %				my $opening_hours_line = (join '', @{$biz_hours_times{$wd}}) || '';
 %				   $opening_hours_line = "$opening_hours_line Uhr" if $opening_hours_line;
