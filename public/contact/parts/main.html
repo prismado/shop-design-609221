@@ -19,7 +19,7 @@
 				push(@hours, "&ndash; $_");
 			}
 			else {
-				push(@hours, "$_");
+				push(@hours, "FROM $_");
 			}
 		}
 		$biz_hours_times{$_} = \@hours;
@@ -125,8 +125,9 @@
 		<div class="mt-5">
 			<h3 class="mb-3">Öffnungszeiten</h3>
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
+%				my $opening_hours_line = (join '', @{$biz_hours_times{$wd}}) || 'Geschlossen';
 				<b><% $weekday_hr{$wd} || "* $wd *" %>:</b><br>
-				<% (join ' / ', @{$biz_hours_times{$wd}}) || 'Geschlossen' %>
+				<% $opening_hours_line %>
 				<br>
 %			}
 		</div>
