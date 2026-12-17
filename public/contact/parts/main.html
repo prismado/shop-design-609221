@@ -100,26 +100,16 @@
 			</div>
 
 %	if ($perm->{is_devel}) {
+		<div>
 %		foreach my $arr (keys %biz_hours) {
-			XX <% $_ %>:<br>
-			XX <% $arr %><br>
+% # XXX			XX <% $_ %>:<br>
+			XX -- <b>"<% $arr %>"</b><br><hr />
 %			foreach (@{$biz_hours{$arr}}) {
-				XX .... <% $_ %><br>
+				XX ......... <% $_ %><br>
 %			}
 			----------<br>
 %		}
-<%doc>
-XXX:
-%		foreach (sort keys %{$opening_hours->{openingHours}}) {
-%			my $open_hrs = $opening_hours->{openingHours}->{$_};
-			XX -- <% $_ %>:<br>
-%			foreach (@{$open_hrs}) {
-				XX <% $_ %><br>
-%			}
-			------------<br>
-%		}
-/XXX
-</%doc>
+		</div>
 %	}
 
 %			foreach (sort keys %$pdfconf) {
