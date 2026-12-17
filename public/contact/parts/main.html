@@ -130,7 +130,7 @@
 %				   $opening_hours_line =~ s/^FROM //;
 %				   $opening_hours_line =~ s/FROM / \/ /;
 				<b><% $weekday_hr{$wd} || "* $wd *" %>:</b><br>
-				<% $opening_hours_line %>
+				<% $opening_hours_line || 'Geschlossen' %>
 				<br>
 %			}
 		</div>
