@@ -5,6 +5,7 @@
 
 	my $perm    = $args{perm};
 	my $pdfconf = $args{pdfconf};
+	my $opening_hours = $args{opening_hours}; # -- 17Dec2026
 	my $C       = $args{C};
 </%init>
 
@@ -25,7 +26,6 @@
 				loading="lazy">
 
 			<div>
-% # XX				<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">Beschreibung</h2>
 				<p class="text-sm text-gray-600 leading-relaxed">Kontakt zu <% $C->txt('site_company') %></p>
 			</div>
 		</div>
