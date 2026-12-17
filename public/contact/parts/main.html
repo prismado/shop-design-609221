@@ -7,6 +7,11 @@
 	my $pdfconf = $args{pdfconf};
 	my $opening_hours = $args{opening_hours}; # -- 17Dec2026
 	my $C       = $args{C};
+
+	my %biz_hours = ();
+	foreach (keys %{$opening_hours->{openingHours}}) {
+		$biz_hours{$_} = $opening_hours->{openingHours}->{$_};
+	}
 </%init>
 
 	<div class="flex flex-col gap-6">
@@ -95,6 +100,16 @@
 			</div>
 
 %	if ($perm->{is_devel}) {
+%		foreach my $arr (keys %biz_hours) {
+			XX <% $_ %>:<br>
+			XX <% $arr %><br>
+%			foreach (@{$biz_hours{$arr}}) {
+				XX .... <% $_ %><br>
+%			}
+			----------<br>
+%		}
+<%doc>
+XXX:
 %		foreach (sort keys %{$opening_hours->{openingHours}}) {
 %			my $open_hrs = $opening_hours->{openingHours}->{$_};
 			XX -- <% $_ %>:<br>
@@ -103,6 +118,8 @@
 %			}
 			------------<br>
 %		}
+/XXX
+</%doc>
 %	}
 
 %			foreach (sort keys %$pdfconf) {
