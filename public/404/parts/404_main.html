@@ -18,7 +18,16 @@
 			<a href="/prozone"
 			class="text-gray-900 underline hover:text-red-700"><b>https://$C->{CONFIG}->{HTTP_HOST}/prozone</b></a><br><br>
 
-			Bitte passen Sie Ihren Bookmark an.~;
+			Bitte verwenden Sie die neue Adresse und passen Sie Ihren Bookmark an.<br><br>
+
+			<div class="flex justify-end">
+				<a href="/prozone"
+					class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white
+						text-sm font-semibold px-6 py-2.5 rounded-full shadow transition-colors">
+					Zur PRO-Zone wechseln
+				</a>
+			</div>
+		~;
 	}
 	elsif ($searched =~ /\.html$/) {
 		(my $try_url = $searched) =~ s/\.html$//;
