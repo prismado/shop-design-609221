@@ -102,12 +102,11 @@
 %	if ($perm->{is_devel}) {
 		<div>
 %		foreach my $arr (keys %biz_hours) {
-% # XXX			XX <% $_ %>:<br>
 			XX -- <b>"<% $arr %>"</b><br><hr />
 %			foreach (@{$biz_hours{$arr}}) {
 				XX ......... <% $_ %><br>
 %			}
-			----------<br>
+			-------------------<br>
 %		}
 		</div>
 %	}
