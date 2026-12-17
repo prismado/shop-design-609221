@@ -116,14 +116,18 @@
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
 				<b><% $wd %>:</b><br>
 %				foreach (@{$biz_hours_times{$wd}}) {
-					XX <% $_ %><br>
+					<% $_ %><br>
 %				}
 				----------------<br>
+<%doc>
+XXX:
 %				my $mod = 0;
 %				foreach (@{$biz_hours{$wd}}) {
 					XX <% $mod++ % 2 %> &rarr; <% $_ %><br>
 %				}
 				-----------------------------------------<br>
+/XXX
+</%doc>
 %			}
 		</div>
 %	}
