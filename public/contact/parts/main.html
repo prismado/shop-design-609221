@@ -103,7 +103,13 @@
 		<div>
 %		foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
 			XX ------------ <% $wd %><br>
+%			foreach (@{$biz_hours{$wd}}) {
+				XX ......... <% $_ %><br>
+%			}
+			-----------------------------------------<br>
 %		}
+<%doc>
+XXX:
 %		foreach my $weekd (keys %biz_hours) {
 			XX -- <b>"<% $weekd %>"</b><br>
 %			foreach (@{$biz_hours{$weekd}}) {
@@ -111,6 +117,8 @@
 %			}
 			----------------------------------<br>
 %		}
+/XXX
+</%doc>
 		</div>
 %	}
 
