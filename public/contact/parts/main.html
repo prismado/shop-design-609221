@@ -126,7 +126,7 @@
 			<h3 class="mb-3">Öffnungszeiten</h3>
 %			foreach my $wd (qw(Mo Tu We Th Fr Sa Su)) {
 %				my $opening_hours_line = (join '', @{$biz_hours_times{$wd}}) || 'Geschlossen';
-%				   $opening_hours_line =~ s/^FROM /Von /;
+%				   $opening_hours_line =~ s/^FROM //;
 %				   $opening_hours_line =~ s/FROM / \/ /;
 				<b><% $weekday_hr{$wd} || "* $wd *" %>:</b><br>
 				<% $opening_hours_line %>
