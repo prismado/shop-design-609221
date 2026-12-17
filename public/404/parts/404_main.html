@@ -10,10 +10,11 @@
 	my $A    = $args{A};
 
 	my $suggest_msg;
+	my $suggest_title;
 
 	if ($searched eq '/prozone.html' or $searched eq '/token.html') {
-		$suggest_msg = qq{<b>Die PRO-Zone ist umgezogen.</b><br><br>}
-			. qq{Bitte verwenden Sie die neue Adresse: }
+		$suggest_title = 'Die PRO-Zone ist umgezogen';
+		$suggest_msg = qq{Bitte verwenden Sie die neue Adresse: }
 	. qq{<a href="/prozone" class="text-gray-900 underline hover:text-red-700"><b>https://$C->{CONFIG}->{HTTP_HOST}/prozone</b></a><br><br>}
 			. qq{Bitte passen Sie Ihren Bookmark an.};
 	}
@@ -29,7 +30,7 @@
 
 %		if ($suggest_msg) {
 			<div class="mb-4 lg:col-span-2">
-				<& inc_special_404_alert.html, msg => $suggest_msg, type => 'warning' &>
+				<& inc_special_404_alert.html, title => $suggest_title, msg => $suggest_msg, type => 'warning' &>
 % # XXX				<& ../partials/inc_alert.html, msg => $suggest_msg, type => 'warning' &>
 			</div>
 %		}
