@@ -139,15 +139,26 @@
 			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mt-4 mb-1">Telefonzeiten</p>
 			<div class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 mt-3">
 %				foreach my $wd (qw(Mo Tu We Th Fr)) {
-%					my $wd_label = $weekday_hr->{$wd} || "* $wd *";
-%					if ($weekday_hr->{$wd} eq $weekday) {
-%						$wd_label = "$wd_label *";
-%					}
-					<b><% $wd_label %></b>
-					<span><% $opening_hrs->{opening_rows}->{$wd} %></span>
+%					my $is_today = ($weekday_hr->{$wd} eq $weekday);
+					<div class="col-span-2 grid grid-cols-subgrid items-center">
+						<b class="flex items-center gap-2 justify-self-start rounded-lg
+							<% $is_today ? '-mx-3 px-3 py-1 bg-red-50' : '' %>">
+							<% $weekday_hr->{$wd} || "* $wd *" %>
+%						if ($is_today) {
+							<span class="rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-semibold
+								uppercase tracking-wide text-white">Heute</span>
+%						}
+						</b>
+						<span class="justify-self-start rounded-lg
+							<% $is_today ? '-mx-3 px-3 py-1 bg-red-50' : '' %>">
+							<% $opening_hrs->{opening_rows}->{$wd} %>
+						</span>
+					</div>
 %				}
-				<b>Samstag / Sonntag</b>
-				<span>Geschlossen</span>
+				<div class="col-span-2 grid grid-cols-subgrid items-center">
+					<b>Samstag / Sonntag</b>
+					<span>Geschlossen</span>
+				</div>
 			</div>
 		</div>
 
