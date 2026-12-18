@@ -140,11 +140,13 @@
 				</a>
 			</h3>
 			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mt-4 mb-1">Telefonzeiten</p>
-			<div class="inline-grid grid-cols-[max-content_max-content] gap-x-6 gap-y-1 mt-3 max-w-full">
+			<div class="grid grid-cols-1 sm:inline-grid sm:grid-cols-[max-content_max-content] gap-x-6 gap-y-1
+				mt-3 max-w-full">
 %				foreach my $wd (qw(Mo Tu We Th Fr)) {
 %					my $is_today = ($weekday_hr->{$wd} eq $weekday);
 %					if ($is_today) {
-						<div class="col-span-2 w-[calc(100%+2rem)] rounded-xl border border-red-200 -ml-4 px-4 py-3">
+						<div class="sm:col-span-2 w-full sm:w-[calc(100%+2rem)] rounded-xl border border-red-200
+							sm:-ml-4 px-4 py-3">
 							<div class="flex items-center justify-between">
 								<b><% $weekday_hr->{$wd} %></b>
 								<span class="rounded-full bg-red-600 px-2 py-1 text-[9px] font-semibold
@@ -156,13 +158,13 @@
 						</div>
 %					}
 %					else {
-						<div class="col-span-2 grid grid-cols-subgrid items-center">
+						<div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-subgrid items-start sm:items-center gap-y-0.5">
 							<b><% $weekday_hr->{$wd} || "* $wd *" %></b>
 							<span><% $opening_hrs->{opening_rows}->{$wd} %></span>
 						</div>
 %					}
 %				}
-				<div class="col-span-2 grid grid-cols-subgrid items-center">
+				<div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-subgrid items-start sm:items-center gap-y-0.5">
 					<b>Samstag / Sonntag</b>
 					<span>Geschlossen</span>
 				</div>
