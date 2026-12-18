@@ -145,14 +145,6 @@
 %				}
 <%doc>
 XXX:
-%			foreach my $wd (qw(Mo Tu We Th Fr)) {
-%				my $opening_hours_line = (join '', @{$biz_hours_times{$wd}}) || '';
-%				   $opening_hours_line = "$opening_hours_line Uhr" if $opening_hours_line;
-%				   $opening_hours_line =~ s/^FROM //;
-%				   $opening_hours_line =~ s/FROM / <span class="ml-2 mr-2">\/<\/span> /;
-				<b><% $weekday_hr{$wd} || "* $wd *" %></b>
-				<span><% $opening_hours_line || 'Geschlossen' %></span>
-%			}
 /XXX
 </%doc>
 				<b>Samstag / Sonntag</b>
