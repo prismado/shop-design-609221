@@ -8880,6 +8880,9 @@
   .w-\[200px\] {
     width: 200px;
   }
+  .w-\[calc\(100\%\+1rem\)\] {
+    width: calc(100% + 1rem);
+  }
   .w-\[calc\(100vw-2rem\)\] {
     width: calc(100vw - 2rem);
   }
