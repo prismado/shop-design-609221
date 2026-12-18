@@ -100,8 +100,9 @@
 		<div class="mt-10">
 %			if (@{ $opening_hrs->{seasonal}}) {
 				<div class="mb-6">
+% #					Saisonale Öffnungszeiten
 					<h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900 mt-4 mb-2">
-						Saisonale Öffnungszeiten
+						<% $C->lbl('seasonal_opening', $lang) %>
 					</h3>
 %					foreach (@{ $opening_hrs->{seasonal}}) {
 						&bull; <% $_ %><br>
