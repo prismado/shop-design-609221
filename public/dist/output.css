@@ -7758,6 +7758,9 @@
   .-mx-1 {
     margin-inline: calc(var(--spacing) * -1);
   }
+  .-mx-3 {
+    margin-inline: calc(var(--spacing) * -3);
+  }
   .mx-1 {
     margin-inline: var(--spacing);
   }
@@ -9193,6 +9196,9 @@
   }
   .grid-cols-\[repeat\(auto-fit\,minmax\(340px\,1fr\)\)\] {
     grid-template-columns: repeat(auto-fit,minmax(340px,1fr));
+  }
+  .grid-cols-subgrid {
+    grid-template-columns: subgrid;
   }
   .grid-rows-\[0fr\] {
     grid-template-rows: 0fr;
