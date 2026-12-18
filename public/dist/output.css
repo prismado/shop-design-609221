@@ -11160,6 +11160,9 @@
     .sm\:w-2\/5 {
       width: calc(2 / 5 * 100%);
     }
+    .sm\:w-3\/4 {
+      width: calc(3 / 4 * 100%);
+    }
     .sm\:w-28 {
       width: calc(var(--spacing) * 28);
     }
