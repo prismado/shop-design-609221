@@ -9991,6 +9991,9 @@
   .py-\[10px\] {
     padding-block: 10px;
   }
+  .py-px {
+    padding-block: 1px;
+  }
   .pt-0 {
     padding-top: 0px;
   }
@@ -10166,6 +10169,9 @@
   }
   .text-\[0\.68rem\] {
     font-size: 0.68rem;
+  }
+  .text-\[9px\] {
+    font-size: 9px;
   }
   .text-\[10px\] {
     font-size: 10px;
