@@ -86,7 +86,7 @@
 
 	my $special = $C->get_cmd_param(str=>$db_inx->{table_comment}, p_split=>'\|\|', k_split=>':=');
 	foreach (sort keys %$special) {
-		push(@appmsg2, "X -- <b>$_</b> = <code>\"$special->{$_}\"</code>");
+		push(@appmsg2, "&bull; <b>$_</b> = <code>\"$special->{$_}\"</code>");
 	}
 
 	my %dbdat = ();
