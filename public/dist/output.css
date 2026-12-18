@@ -7758,9 +7758,6 @@
   .-mx-1 {
     margin-inline: calc(var(--spacing) * -1);
   }
-  .-mx-3 {
-    margin-inline: calc(var(--spacing) * -3);
-  }
   .mx-1 {
     margin-inline: var(--spacing);
   }
@@ -8032,6 +8029,9 @@
   }
   .-ml-1 {
     margin-left: calc(var(--spacing) * -1);
+  }
+  .-ml-4 {
+    margin-left: calc(var(--spacing) * -4);
   }
   .ml-0 {
     margin-left: 0px;
@@ -9340,9 +9340,6 @@
   .self-start {
     align-self: flex-start;
   }
-  .justify-self-start {
-    justify-self: flex-start;
-  }
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -9990,9 +9987,6 @@
   }
   .py-\[10px\] {
     padding-block: 10px;
-  }
-  .py-px {
-    padding-block: 1px;
   }
   .pt-0 {
     padding-top: 0px;
