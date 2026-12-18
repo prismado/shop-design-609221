@@ -3,20 +3,16 @@
 
 	my %args = $m->caller_args(0);
 
-	my $perm    = $args{perm};
-	my $pdfconf = $args{pdfconf};
-	# XXX my $opening_hours = $args{opening_hours}; # -- 17Dec2026
-	my $opening_hrs   = $args{opening_hrs}; # -- 18Dec2026
-	my $C       = $args{C};
+	my $perm        = $args{perm};
+	my $pdfconf     = $args{pdfconf};
+	my $opening_hrs = $args{opening_hrs}; # -- 18Dec2026
+	my $C           = $args{C};
 
 	my %biz_hours = my %biz_hours_times = ();
 
 my $opening_hours;
 	foreach (keys %{$opening_hours->{openingHours}}) {
-		$biz_hours{$_} = $opening_hours->{openingHours}->{$_};
-		my $mod = 0;
-		my @hours = ();
-		# XXX foreach (@{$biz_hours{$_}}) { if ($mod++ % 2) { push(@hours, " &ndash; $_"); } }
+		# XXX $biz_hours{$_} = $opening_hours->{openingHours}->{$_};
 	}
 
 	my %weekday_hr = (
