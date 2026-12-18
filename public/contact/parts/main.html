@@ -107,11 +107,13 @@
 					</h3>
 %			}
 %			if ($perm->{is_admin}) {
-					<a class="ml-auto whitespace-nowrap text-sm font-medium text-red-600 underline
-						underline-offset-2 hover:text-red-700 transition"
-					href="/adm_db_edit.html?table=properties&wcl=id%3D<% $args{prop_id} %>&s_token=<% $s_token %>">
-						Öffnungszeiten anpassen
-					</a>
+					<span class="ml-auto whitespace-nowrap flex items-center gap-1.5 text-sm">
+						<span class="text-red-600" title="Admin-Funktion">&#128737;&#65039;</span>
+						<a class="font-medium text-red-600 underline underline-offset-2 hover:text-red-700 transition"
+							href="/adm_db_edit.html?table=properties&wcl=id%3D<% $args{prop_id} %>&s_token=<% $s_token %>">
+							Öffnungszeiten anpassen
+						</a>
+					</span>
 %			}
 			</div>
 %			if (@{ $opening_hrs->{seasonal}}) {
