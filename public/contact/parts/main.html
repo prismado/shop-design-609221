@@ -6,6 +6,7 @@
 	my $perm    = $args{perm};
 	my $pdfconf = $args{pdfconf};
 	my $opening_hours = $args{opening_hours}; # -- 17Dec2026
+	my $opening_hrs   = $args{opening_hrs}; # -- 18Dec2026
 	my $C       = $args{C};
 
 	my %biz_hours = my %biz_hours_times = ();
@@ -123,6 +124,9 @@
 
 		<div class="mt-10">
 %			if ($perm->{is_devel}) {
+%				foreach my $wd (qw(Mo Tu We Th Fr)) {
+					X -- <% $wd %> &rarr; <% $opening_hrs->{opening_rows}->{$wd} %><br>
+%				}
 				<p><a href="/adx-26/manage-property.html">Edit</a></p>
 %			}
 			<p class="text-sm text-gray-500">Gerne sind wir während der folgenden Zeiten telefonisch für Sie erreichbar.</p>
