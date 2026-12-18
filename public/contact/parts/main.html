@@ -8,6 +8,7 @@
 	my $pdfconf     = $args{pdfconf};
 	my $opening_hrs = $args{opening_hrs}; # -- 18Dec2026
 	my $s_token     = $args{s_token};
+	my $weekday     = $args{weekday};
 	my $C           = $args{C};
 
 	my $weekday_hr = $opening_hrs->{weekday_hr};
@@ -138,7 +139,11 @@
 			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mt-4 mb-1">Telefonzeiten</p>
 			<div class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 mt-3">
 %				foreach my $wd (qw(Mo Tu We Th Fr)) {
-					<b><% $weekday_hr->{$wd} || "* $wd *" %></b>
+%					my $wd_label = $weekday_hr->{$wd} || "* $wd *";
+%					if ($weekday_hr->{$wd} eq $weekday) {
+%						$wd_label = "$wd_label *";
+%					}
+					<b><% $wd_label %></b>
 					<span><% $opening_hrs->{opening_rows}->{$wd} %></span>
 %				}
 				<b>Samstag / Sonntag</b>
