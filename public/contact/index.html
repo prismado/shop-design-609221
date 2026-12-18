@@ -12,10 +12,9 @@
 	my $pdfconf        = $C->load_config(table => 'pdf_config');
 	my $opening_hrs    = $A->get_opening_hours();
 	my $s_token        = $C->md5_secret('properties');
+	my $weekday        = $C->map_weekday_de( $C->get_weekday(date => $C->now(7)) );
 
 	my $prop_id = $C->query("select id from properties where `key`='site_opening_hours_sys' and page='_core' limit 1")->[0];
-	# XXX my $cgi = $C->{CGI};
-	# XXX my $debug = $cgi->param('debug');
 </%init>
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
@@ -54,6 +53,7 @@
 			opening_hrs   => $opening_hrs,
 			s_token       => $s_token,
 			prop_id       => $prop_id,
+			weekday       => $weekday,
 			C             => $C
 		&>
 	</section>
