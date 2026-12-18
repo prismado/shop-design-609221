@@ -100,9 +100,14 @@
 		<div class="mt-10">
 %			if ($perm->{is_devel}) {
 %			    if (@{ $opening_hrs->{seasonal}}) {
-%				foreach (@{ $opening_hrs->{seasonal}}) {
-					&bull; <% $_ %><br>
-%				}
+				<div class="mb-6">
+					<h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900 mt-4 mb-2">
+						Saisonale Öffnungszeiten
+					</h3>
+%					foreach (@{ $opening_hrs->{seasonal}}) {
+						&bull; <% $_ %><br>
+%					}
+				</div>
 %			    }
 				<p><a href="/adx-26/manage-property.html">Edit</a></p>
 %			}
