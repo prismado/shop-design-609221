@@ -143,20 +143,24 @@
 			<div class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 mt-3">
 %				foreach my $wd (qw(Mo Tu We Th Fr)) {
 %					my $is_today = ($weekday_hr->{$wd} eq $weekday);
-					<div class="col-span-2 grid grid-cols-subgrid items-center">
-						<b class="flex items-center gap-2 justify-self-start rounded-lg
-							<% $is_today ? '-mx-3 px-3 py-1 bg-red-50' : '' %>">
-							<% $weekday_hr->{$wd} || "* $wd *" %>
-%						if ($is_today) {
-							<span class="rounded-full bg-red-600 px-2 py-1 text-[9px] font-semibold
-								uppercase tracking-wide leading-none text-white">Heute</span>
-%						}
-						</b>
-						<span class="justify-self-start rounded-lg
-							<% $is_today ? '-mx-3 px-3 py-1 bg-red-50 font-semibold' : '' %>">
-							<% $opening_hrs->{opening_rows}->{$wd} %>
-						</span>
-					</div>
+%					if ($is_today) {
+						<div class="col-span-2 rounded-xl border border-red-200 px-4 py-3">
+							<div class="flex items-center justify-between">
+								<b><% $weekday_hr->{$wd} %></b>
+								<span class="rounded-full bg-red-600 px-2 py-1 text-[9px] font-semibold
+									uppercase tracking-wide leading-none text-white">Heute</span>
+							</div>
+							<div class="mt-1 font-semibold text-red-600">
+								<% $opening_hrs->{opening_rows}->{$wd} %>
+							</div>
+						</div>
+%					}
+%					else {
+						<div class="col-span-2 grid grid-cols-subgrid items-center">
+							<b><% $weekday_hr->{$wd} || "* $wd *" %></b>
+							<span><% $opening_hrs->{opening_rows}->{$wd} %></span>
+						</div>
+%					}
 %				}
 				<div class="col-span-2 grid grid-cols-subgrid items-center">
 					<b>Samstag / Sonntag</b>
