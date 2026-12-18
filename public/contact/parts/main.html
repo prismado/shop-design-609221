@@ -7,6 +7,7 @@
 	my $lang        = $args{lang};
 	my $pdfconf     = $args{pdfconf};
 	my $opening_hrs = $args{opening_hrs}; # -- 18Dec2026
+	my $s_token     = $args{s_token};
 	my $C           = $args{C};
 
 	my $weekday_hr = $opening_hrs->{weekday_hr};
@@ -110,8 +111,8 @@
 				</div>
 %			}
 
-%			if ($perm->{is_devel}) {
-				<p><a href="/adx-26/manage-property.html">Edit</a></p>
+%			if ($perm->{is_admin}) {
+				<p><a href="/adx-26/manage-property.html">Edit &ndash; <% $args{prop_id} %></a></p>
 %			}
 
 			<p class="text-sm text-gray-500">Gerne sind wir während der folgenden Zeiten telefonisch für Sie erreichbar.</p>
