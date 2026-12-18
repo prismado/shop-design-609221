@@ -19,7 +19,12 @@
 				<a href="<% $args{referer} %>"><% $args{referer} %></a>
 				<% $db_inf->{table_comment} %>
 			</div>
-			<h2 style="font-size:1.75rem">&#9999; DB Edit &ndash; [ <% $args{table} %> ] &middot; <span style="font-size:0.5em"><% $C->time_now(1) %></span></h2>
+			<h2 style="font-size:1.75rem">
+				<nobr>
+					&#9999; DB Edit &ndash;
+					[ <% $args{table} %> ] &middot; <span style="font-size:0.5em"><% $C->time_now(1) %></span>
+				</nobr>
+			</h2>
 			<h5>Where &rarr; <code><b><% $args{wcl} %></b></code></h5>
 
 %		if ($args{special}->{EXT_TOP}) {
