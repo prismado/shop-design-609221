@@ -112,7 +112,11 @@
 %			}
 
 %			if ($perm->{is_admin}) {
-				<p><a href="/adx-26/manage-property.html">Edit &ndash; <% $args{prop_id} %></a></p>
+				<p><a 
+					href="/adm_db_edit.html?table=properties&wcl=id%3D<% $args{prop_id} %>&s_token=<% $s_token %>">
+					Edit &ndash; <% $args{prop_id} %>
+				</a></p>
+% # XXX				<p><a href="/adx-26/manage-property.html">Edit &ndash; <% $args{prop_id} %></a></p>
 %			}
 
 			<p class="text-sm text-gray-500">Gerne sind wir während der folgenden Zeiten telefonisch für Sie erreichbar.</p>
