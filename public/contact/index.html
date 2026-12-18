@@ -10,7 +10,7 @@
 	my $lang           = $C->getSessData('_current_lang') || 'de';
 	my $cookie_consent = $C->get_cookie_consent();
 	my $pdfconf        = $C->load_config(table => 'pdf_config');
-	my $opening_hrs    = $A->get_opening_hours();
+	my $opening_hrs    = $A->get_opening_hours(lang => $lang);
 	my $s_token        = $C->md5_secret('properties');
 	my $weekday        = $C->map_weekday_de( $C->get_weekday(date => $C->now(7)) );
 
