@@ -4,6 +4,7 @@
 	my %args = $m->caller_args(0);
 
 	my $perm        = $args{perm};
+	my $lang        = $args{lang};
 	my $pdfconf     = $args{pdfconf};
 	my $opening_hrs = $args{opening_hrs}; # -- 18Dec2026
 	my $C           = $args{C};
@@ -25,7 +26,7 @@
 
 		<div>
 			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">contact</p>
-			<h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Kontakt
+			<h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2"><% $C->lbl('contact', $lang) %>
 %				if ($perm->{is_admin}) {
 					<a href="/adx/manage-property.html?area=site">&#128393;</a>
 %				}
