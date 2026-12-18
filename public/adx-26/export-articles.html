@@ -1,0 +1,47 @@
+<%init>
+	use utf8;
+	use ScreenPoint::Core;
+	use ScreenPoint::Auctionline;
+
+	# -- Created: 15Nov2026
+
+	my $C = ScreenPoint::Core->new($r, $m);
+	my $A = ScreenPoint::Auctionline->new($C);
+
+	my $cgi = $C->{CGI};
+
+	my $perm = $C->get_user_perm();
+
+	$m->abort unless $perm->{is_admin};
+
+	my %cond_hr = (
+		1 => 'NEW',
+		2 => 'Refurbished'
+	);
+
+	my $sth = $C->{dbh}->prepare(q~
+		SELECT	DISTINCT id, brand, title, `count`, extra, `condition`
+		FROM	vproducts
+		WHERE	`count` > 0 AND lang='de' AND campaign_id=0 AND `condition` != 'IN'
+		ORDER	BY 1 DESC
+		LIMIT	300
+	~);
+	$sth->execute();
+
+	$r->content_type("text/plain; charset=utf-8");
+</%init>
+ProviderKey	Brand	Model	PriceInclVAT	CategoryName	Keywords	ProductLink	QuantityOnStock	Img_1	DiscountPerc	Condition
+% while(my $r = $sth->fetch()) {
+%	my ($id, $brand, $title, $count, $extra, $cond) = @{$r};
+%	my $p = $A->get_product_v2(id => $id, public => 1);
+%	next if $p->{_rc}; # -- 16Nov2026
+%	my $exclude = $C->query(
+%		"select `description` from products_feat where product_id=$id and featkey like 'BOT\_%' order by id desc limit 1")->[0];
+%	$p->{desc_keyw} = "$exclude $p->{desc_keyw}" if $exclude;
+%	$title =~ s/"/&quot;/g;
+%	$title =~ s/[\n\r]/ /g;
+%	$p->{desc_keyw} =~ s/\t/ /g;
+%	$p->{desc_keyw} =~ s/"/&quot;/g;
+%	$p->{desc_keyw} =~ s/[\n\r]/ /g;
+<% $id %>	<% $brand %>	<% $title %>	<% $p->{price_incl_vat} %>	<% $p->{cat_names} %>	<% $p->{desc_keyw} %>	https://<% $C->{CONFIG}->{HTTP_HOST} %>/product/<% $p->{title_enc} %>/<% $id %>	<% $p->{count_product} %>	https://<% $C->{CONFIG}->{HTTP_HOST} %><% $p->{image}->{url_thmb} %>	<% sprintf('%.0f', $p->{discount_perc}) %>	<% $cond_hr{$extra} %>
+% }
