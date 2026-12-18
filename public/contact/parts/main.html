@@ -124,9 +124,6 @@
 
 		<div class="mt-10">
 %			if ($perm->{is_devel}) {
-%				foreach my $wd (qw(Mo Tu We Th Fr)) {
-					X -- <% $wd %> &rarr; <% $opening_hrs->{opening_rows}->{$wd} %><br>
-%				}
 				<p><a href="/adx-26/manage-property.html">Edit</a></p>
 %			}
 			<p class="text-sm text-gray-500">Gerne sind wir während der folgenden Zeiten telefonisch für Sie erreichbar.</p>
@@ -142,6 +139,12 @@
 			</h3>
 			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mt-4 mb-1">Telefonzeiten</p>
 			<div class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 mt-3">
+%				foreach my $wd (qw(Mo Tu We Th Fr)) {
+					<b><% $weekday_hr{$wd} || "* $wd *" %></b>
+					<span><% $opening_hrs->{opening_rows}->{$wd} %></span>
+%				}
+<%doc>
+XXX:
 %			foreach my $wd (qw(Mo Tu We Th Fr)) {
 %				my $opening_hours_line = (join '', @{$biz_hours_times{$wd}}) || '';
 %				   $opening_hours_line = "$opening_hours_line Uhr" if $opening_hours_line;
@@ -150,6 +153,8 @@
 				<b><% $weekday_hr{$wd} || "* $wd *" %></b>
 				<span><% $opening_hours_line || 'Geschlossen' %></span>
 %			}
+/XXX
+</%doc>
 				<b>Samstag / Sonntag</b>
 				<span>Geschlossen</span>
 			</div>
