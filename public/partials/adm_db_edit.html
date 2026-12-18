@@ -58,7 +58,7 @@
 %			    else {
 %				if ($data->{length} > 255) {
 					<textarea class="form-control font-weight-bold"
-			style="<% $special->{STYLE} %>; font-family:Consolas; min-height:<% 650 + int(length($v{$data->{column}})/9) %>px; line-height:130%; font-size:0.88rem; color:black; background-color:#DFFF00"
+			style="<% $special->{STYLE} %>; font-family:Consolas; min-height:<% 650 + int(length($v{$data->{column}})/9) %>px; line-height:130%; font-size:0.88rem; color:black; background-color:#F5F7EB"
 						name="db_<% $data->{column} %>" spellcheck="false"><% $val_enc %></textarea>
 %				}
 %				elsif ($data->{type} =~ /int$/i) {
