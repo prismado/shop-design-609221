@@ -11,7 +11,7 @@
 
 	my %biz_hours = my %biz_hours_times = ();
 
-	my %weekday_hr = (
+	my %XXXweekday_hr = (
 		Sa => 'Samstag',
 		Su => 'Sonntag',
 		Mo => 'Montag',
@@ -20,6 +20,7 @@
 		Th => 'Donnerstag',
 		Fr => 'Freitag'
 	);
+	my $weekday_hr = $opening_hrs->{weekday_hr};
 </%init>
 
 	<div class="flex flex-col gap-6">
@@ -125,7 +126,7 @@
 			<p class="text-xs font-bold uppercase tracking-wider text-gray-400 mt-4 mb-1">Telefonzeiten</p>
 			<div class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 mt-3">
 %				foreach my $wd (qw(Mo Tu We Th Fr)) {
-					<b><% $weekday_hr{$wd} || "* $wd *" %></b>
+					<b><% $weekday_hr->{$wd} || "* $wd *" %></b>
 					<span><% $opening_hrs->{opening_rows}->{$wd} %></span>
 %				}
 				<b>Samstag / Sonntag</b>
