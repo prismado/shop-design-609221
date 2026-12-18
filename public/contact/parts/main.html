@@ -99,6 +99,9 @@
 
 		<div class="mt-10">
 %			if ($perm->{is_devel}) {
+%				foreach (sort keys %{ $opening_hrs->{seasonal_raw}}) {
+					XX <% $_ %> &rarr; <% $opening_hrs->{seasonal_raw}->{$_} %><br>
+%				}
 				<p><a href="/adx-26/manage-property.html">Edit</a></p>
 %			}
 			<p class="text-sm text-gray-500">Gerne sind wir während der folgenden Zeiten telefonisch für Sie erreichbar.</p>
