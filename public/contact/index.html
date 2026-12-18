@@ -2,7 +2,6 @@
 	use utf8;
 	use ScreenPoint::Core;
 	use ScreenPoint::Auctionline;
-	# XX use JSON::PP qw(decode_json);
 
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
@@ -12,10 +11,11 @@
 	my $cookie_consent = $C->get_cookie_consent();
 	my $pdfconf        = $C->load_config(table => 'pdf_config');
 	my $opening_hrs    = $A->get_opening_hours();
+	my $s_token        = $C->md5_secret('properties');
 
-	my $cgi = $C->{CGI};
-
-	my $debug = $cgi->param('debug');
+	my $prop_id = $C->query("select id from properties where `key`='site_opening_hours_sys' and page='_core' limit 1")->[0];
+	# XXX my $cgi = $C->{CGI};
+	# XXX my $debug = $cgi->param('debug');
 </%init>
 <!DOCTYPE html>
 <html lang="de" class="scroll-smooth">
@@ -52,6 +52,8 @@
 			lang          => $lang,
 			pdfconf       => $pdfconf,
 			opening_hrs   => $opening_hrs,
+			s_token       => $s_token,
+			prop_id       => $prop_id,
 			C             => $C
 		&>
 	</section>
