@@ -125,7 +125,7 @@
 
 %		if ($app_ms2) {
 			<h5>Devel Info</h5>
-			<% $C->bootstrap_alert($app_ms2, 'warning') %>
+			<& inc_alert.html, msg => $app_ms2, type => 'warning' &>
 			<br />
 %		}
 
