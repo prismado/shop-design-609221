@@ -3,6 +3,7 @@
 
 	my %args = $m->caller_args(0);
 
+use Data::Dumper;
 	my $perm        = $args{perm};
 	my $lang        = $args{lang};
 	my $pdfconf     = $args{pdfconf};
@@ -100,7 +101,7 @@
 		<div class="mt-10">
 %			if ($perm->{is_devel}) {
 %				foreach (sort keys %{ $opening_hrs->{seasonal_raw}}) {
-					XX <% $_ %> &rarr; <% $opening_hrs->{seasonal_raw}->{$_} %><br>
+					XX <% $_ %> &rarr; <% Dumper $opening_hrs->{seasonal_raw}->{$_} %><br>
 %				}
 				<p><a href="/adx-26/manage-property.html">Edit</a></p>
 %			}
