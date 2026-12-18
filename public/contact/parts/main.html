@@ -100,11 +100,8 @@ use Data::Dumper;
 
 		<div class="mt-10">
 %			if ($perm->{is_devel}) {
-%				foreach (sort keys %{ $opening_hrs->{seasonal_raw}}) {
-% # XXX					X -- <% $_ %> &rarr; <% Dumper $opening_hrs->{seasonal_raw}->{$_} %><br>
-%				}
 %				foreach (@{ $opening_hrs->{seasonal}}) {
-					XX <% $_ %><br>
+					X -- <% $_ %><br>
 %				}
 				<p><a href="/adx-26/manage-property.html">Edit</a></p>
 %			}
