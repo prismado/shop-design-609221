@@ -86,7 +86,7 @@
 %					next if $_ eq 'column' or $_ eq 'length' or $_ eq 'type' or $_ eq 'position' or $_ eq 'is_nullable'
 %						or $_ eq 'default' or $_ eq 'comment' or $_ eq 'key' or $_ eq 'extra';
 %					next unless length( $data->{$_} );
-					&bull; <b><% $_ %></b> = "<% $data->{$_} %>"<br />
+					&bull; <b><% $_ %></b> = <% $data->{$_} %><br />
 %				}
 %				if (length( $data->{comment} ) && $special_count == 0) {
 					<i><% $data->{comment} %></i>
