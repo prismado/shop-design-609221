@@ -101,7 +101,10 @@
 
 		<div class="mt-10 sm:col-span-2">
 			<div class="flex items-center gap-4 mt-4 mb-2">
-%			if (@{ $opening_hrs->{seasonal}}) {
+%			if ($opening_hrs->{errstr}) {
+				<p>Error: <% $opening_hrs->{errstr} %></p>
+%			}
+%			if (@{$opening_hrs->{seasonal}}) {
 % #					Saisonale Öffnungszeiten
 					<h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900">
 						<% $C->lbl('seasonal_opening', $lang) %>
