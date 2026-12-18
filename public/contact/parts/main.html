@@ -99,19 +99,22 @@
 			</div>
 
 		<div class="mt-10 sm:col-span-2">
-%			if ($perm->{is_admin}) {
-				<p class="text-right">
-					<a href="/adm_db_edit.html?table=properties&wcl=id%3D<% $args{prop_id} %>&s_token=<% $s_token %>">
-						Öffnungszeiten anpassen
-					</a>
-				</p>
-%			}
+			<div class="flex items-center gap-4 mt-4 mb-2">
 %			if (@{ $opening_hrs->{seasonal}}) {
-				<div class="mb-6">
 % #					Saisonale Öffnungszeiten
-					<h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900 mt-4 mb-2">
+					<h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900">
 						<% $C->lbl('seasonal_opening', $lang) %>
 					</h3>
+%			}
+%			if ($perm->{is_admin}) {
+					<a class="ml-auto whitespace-nowrap"
+						href="/adm_db_edit.html?table=properties&wcl=id%3D<% $args{prop_id} %>&s_token=<% $s_token %>">
+						Öffnungszeiten anpassen
+					</a>
+%			}
+			</div>
+%			if (@{ $opening_hrs->{seasonal}}) {
+				<div class="mb-6">
 %					foreach (@{ $opening_hrs->{seasonal}}) {
 						&bull; <% $_ %><br>
 %					}
