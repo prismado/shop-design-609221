@@ -98,8 +98,7 @@
 			</div>
 
 		<div class="mt-10">
-%			if ($perm->{is_devel}) {
-%			    if (@{ $opening_hrs->{seasonal}}) {
+%			if (@{ $opening_hrs->{seasonal}}) {
 				<div class="mb-6">
 					<h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900 mt-4 mb-2">
 						Saisonale Öffnungszeiten
@@ -108,9 +107,12 @@
 						&bull; <% $_ %><br>
 %					}
 				</div>
-%			    }
+%			}
+
+%			if ($perm->{is_devel}) {
 				<p><a href="/adx-26/manage-property.html">Edit</a></p>
 %			}
+
 			<p class="text-sm text-gray-500">Gerne sind wir während der folgenden Zeiten telefonisch für Sie erreichbar.</p>
 			<h3 class="flex items-center gap-2 text-lg font-semibold text-gray-900 mt-4">
 				<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
