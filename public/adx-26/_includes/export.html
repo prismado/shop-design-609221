@@ -21,17 +21,19 @@
 		);
 	}
 
-	my $macro = $C->exec(comp_file=>'_foo.html', xfoo=>"bar$$", dir=>'macros', call_src=>$0);
+	# XXX my $macro = $C->exec(comp_file=>'_foo.html', xfoo=>"bar$$", dir=>'macros', call_src=>$0);
 </%init>
 <div class="portlet-header border-bottom">
-	<span>Export</span>
+	<span>Export &amp; Tools</span>
 </div>
 
 <div class="portlet-body">
-	<p>
-		Kunden: <a href="export_customers.html?code=utf">Export</a>
-	</p>
+% # XXX	<p> Kunden: <a href="export_customers.html?code=utf">Export</a> </p>
 
+	<& tools_list_611151.html &>
+	<hr>
+<%doc>
+XXX:
 	<div>
 		<& xx_list.html &>
 	</div><hr />
@@ -40,6 +42,8 @@
 	<div class="alert alert-info">
 		<% $macro->{out} %>
 	</div>
+/XXX
+</%doc>
 
 	<form method="post">
 		<input type=text class="form-control" style="max-width:45vw !important" placeholder="Image Path In"  name="in_path"  value="<% $in_path %>">
@@ -69,23 +73,13 @@
 
 <%doc>
 XXX:
-	<p class="mt-3">
-		<a href="#" class="js-ajax-modal"
-			data-href="_ajax/modal_signin_md.html"
-			data-ajax-modal-size="modal-md"
-			data-ajax-modal-centered="false"
-			data-ajax-modal-backdrop="static">
-			Sign In
-		</a>
-		(Modal)
-	</p>
 /XXX
 </%doc>
 
 	<p>
 %	foreach (sort keys %$perm) {
 %		next if /^\_\_.+/;
-		[ perm ] &bull; <b><% $_ %></b> = <code><% $perm->{$_} %></code><br>
+% # XXX		[ perm ] &bull; <b><% $_ %></b> = <code><% $perm->{$_} %></code><br>
 %	}
 	</p>
 
