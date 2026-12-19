@@ -10819,6 +10819,9 @@
     .group-hover\:bg-white:is(:where(.group):hover *) {
       background-color: var(--color-white);
     }
+    .group-hover\:text-gray-400:is(:where(.group):hover *) {
+      color: var(--color-gray-400);
+    }
     .group-hover\:opacity-100:is(:where(.group):hover *) {
       opacity: 100%;
     }
