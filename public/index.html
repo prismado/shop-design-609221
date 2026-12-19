@@ -78,6 +78,8 @@
 			<h1 class="text-xl md:text-2xl font-bold text-gray-900"><% $C->txt('product_promo_header_title', $lang) %>
 %				if ($perm->{is_devel}) {
 					<span class="text-lg">
+					<a href="#!" onclick="openModal('edit-promo-612190');">XX Modal</a> &mdash;
+			<& partials/inc_modal.html, id => 'edit-promo-612190', title => 'tbd asdf', body_html => '<i>Hello</i>' &>
 					<a href="adx/manage-property.html?area=product_promo_header_image_url">&#128393;</a> &mdash;
 					<a href="adx/manage-property.html?area=product_promo_header">&#128393;</a>
 					</span>
@@ -114,6 +116,7 @@
 	<& partials/inc_toast.html &>
 	<script>
 	<& partials/toast_js.html &>
+	<& partials/modal_js.html &>
 	<& partials/product_portlet_js.html, lang => $lang, C => $C &>
 %	if ($tnote->{rows}) {
 %		foreach my $tn (@{$tnote->{notes}}) {
