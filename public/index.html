@@ -25,8 +25,8 @@
 	my $home       = $#path_elems ? '..' : '.';
 
 	my $modal_edit_promo;
-	if ($perm->{is_devel}) {
-		$modal_edit_promo = $C->slurp_file_unicode('opt/lib/templates/modal_adm_edit_teaser.html');
+	if ($perm->{is_admin}) {
+		$modal_edit_promo = $C->slurp_file_unicode('/opt/lib/templates/modal_adm_edit_teaser.html');
 	}
 </%init>
 <!DOCTYPE html>
