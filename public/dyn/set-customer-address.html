@@ -11,11 +11,11 @@
 
 	my $cgi = $C->{CGI};
 
-	my $rc  = 0;
-	my $msg = '';
-
 	my $sid = $C->getSID();
 	my $uid = $C->getUID();
+
+	my $rc  = 0;
+	my $msg = "UID $uid / SID $sid";
 
 	if ($uid > 0) {
 		# -- Existierender Benutzer ist eingeloggt
