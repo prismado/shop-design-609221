@@ -6,10 +6,12 @@
 	use Prismado::API;
 	use JSON::PP;
 	use MIME::Base64 qw(decode_base64);
+	use ScreenPoint::Core;
 	use CGI;
 
 	my $API = Prismado::API->new();
-	my $cgi = CGI->new;
+	my $C   = ScreenPoint::Core->new($r, $m);
+	my $cgi = $C->{CGI};
 
 	my $order_id = $cgi->param('id') + 0;
 
@@ -31,7 +33,8 @@
 
 	my @result = ();
 	foreach my $d (@{$ostat->{status_recs}}) {
-		push(@result, "XX $d->{created_at}: $d->{status_id}");
+		my $ts = $C->trans_date_short($d->{created_at});
+		push(@result, "$ts: Status-ID $d->{status_id}");
 	}
 
 	my $data = {
