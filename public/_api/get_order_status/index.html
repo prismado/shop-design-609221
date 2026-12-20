@@ -55,6 +55,7 @@
 	unless ($perm->{is_admin}) {
 		$rc = 1;
 		push(@result, 'Permission denied.');
+		$status = 'Anfrage abgelehnt.';
 	}
 
 	my $data = {
