@@ -72,13 +72,19 @@
 %		foreach (sort keys %$api_get_order_status) {
 			[get_order_status] - <% $_ %> = <% $api_get_order_status->{$_} %><br>
 %		}
+		<br />
+		<table>
 %		foreach my $d (@{$api_get_order_status->{result}}) {
+			<tr>
+			<td><% $d->{ts} %></td>
+			<td>
 %			foreach (sort keys %$d) {
-%				next if $_ eq 'id';
+%				next if $_ eq 'id' or $_ eq 'ts';
 				X -- <b><% $_ %></b> = <% $d->{$_} %><br>
 %			}
-			----------------<br>
+			</td></tr>
 %		}
+		</table>
 		<hr />
 
 		<p>
