@@ -30,13 +30,13 @@
 
 	my $hostname = `hostname`; chomp $hostname;
 
-	# -- true/false-Wert: JSON::PP::true
-
 	my $ostat = $API->get_order_status(
 		id    => $order_id,
 		role  => 'customer',
 		limit => 5
 	) if $perm->{is_admin};
+
+	my $cust_id = $C->query("select uid from orders where id=$order_id")->[0];
 
 	my @result = ();
 	foreach my $d (@{$ostat->{status_recs}}) {
@@ -62,6 +62,7 @@
 		hostname    => $hostname,
 		version     => "0.8002",
 		api_uid     => $api_uid,
+		cust_id     => $cust_id,
 		result_code => $rc,
 		status      => $status,
 		history     => join ' | ', @result
