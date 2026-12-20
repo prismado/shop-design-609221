@@ -78,11 +78,12 @@
 			<tr>
 			<td><% $d->{ts} %></td>
 			<td><% $d->{src} %></td>
+			<td>UID <% $d->{uid} %></td>
 			<td><% $d->{status_id} %></td>
 			<td>
 %			foreach (sort keys %$d) {
-%				next if $_ eq 'id' or $_ eq 'ts' or $_ eq 'status_id' or $_ eq 'src';
-				X -- <b><% $_ %></b> = <% $d->{$_} %><br>
+%				next if $_ eq 'id' or $_ eq 'ts' or $_ eq 'status_id' or $_ eq 'src' or $_ eq 'uid';
+				&bull; <b><% $_ %></b> = <% $d->{$_} %><br>
 %			}
 			</td></tr>
 %		}
