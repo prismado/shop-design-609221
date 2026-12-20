@@ -45,6 +45,8 @@
 		push(@result, "$ts: Status-ID $d->{status_id} $d->{src_hr} $text");
 	}
 
+	my $status = 'Bestellung in Bearbeitung.';
+
 	unless ($perm->{is_admin}) {
 		$rc = 1;
 		push(@result, 'Permission denied.');
@@ -55,6 +57,7 @@
 		version     => "0.8002",
 		api_uid     => $api_uid,
 		result_code => $rc,
+		status      => $status,
 		message     => join ' | ', @result
 	};
 
