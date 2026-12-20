@@ -76,7 +76,7 @@
 			[get_order_status] - <% $_ %> = <% $api_get_order_status->{$_} %><br>
 %		}
 %		foreach (sort keys %{$api_get_order_status->{ostat}}) {
-			XX <% $_ %> = <% $api_get_order_status->{ostat}->{$_} %><br>
+			X -- <b><% $_ %></b> = <% $api_get_order_status->{ostat}->{$_} %><br>
 %		}
 		<table class="table">
 %		foreach my $d (@{$api_get_order_status->{status_recs}}) {
