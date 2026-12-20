@@ -7,6 +7,7 @@
 	my $P     = $args{P}; # -- 21Apr2026
 	my $PA    = $args{PA}; # -- 06Jun2026
 	my $PS    = $args{PS};
+	my $TOKEN = $args{token} // ''; # -- 20Dec2026
 
 	use Crypt::Lite;
 	my $crypt = Crypt::Lite->new(encoding => 'hex8');
@@ -52,7 +53,7 @@
 
 	my $res_remote_api = $PA->get(
 		GET           => "https://www.auctionline.ch/_api/get_order_status/?id=101009",
-		Authorization => 'Bearer XX'
+		Authorization => "Bearer $TOKEN"
 	);
 </%init>
 <div class="portlet-body">
