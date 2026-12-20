@@ -29,6 +29,11 @@
 
 	my $ostat = $API->get_order_status(id => $order_id, role => 'customer');
 
+	my @result = ();
+	foreach my $d (@{$ostat->{status_recs}}) {
+		push(@result, "XX $d->{created_at}: $d->{status_id}");
+	}
+
 	my $data = {
 		hostname => $hostname,
 		version  => "0.8001",
@@ -38,7 +43,7 @@
 		},
 		api_uid     => $api_uid,
 		result_code => 0,
-		message     => "tbd $$ / Order-ID $order_id"
+		message     => join ', ', @result
 	};
 
 	$r->content_type("text/plain; charset=utf-8");
