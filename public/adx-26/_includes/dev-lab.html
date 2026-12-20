@@ -43,6 +43,9 @@
 	my $new_prop_id = $PS->set_property(key => 'zz_foo', val => "PID $$");
 
 	my $api_check = $PA->get_errors( within_min => $api_within_min, time_range_sec => $api_time_range_sec );
+
+	my $api_get_order_status = $PA->get_order_status(
+			id => $C->query('select MAX(id) from orders where status=4')->[0]);
 </%init>
 <div class="portlet-body">
 
@@ -66,6 +69,11 @@
 
 	<h3>🚀 Prismado::API</h3>
 	<p class="mt-3">
+%		foreach (sort keys %$api_get_order_status) {
+			XX <% $_ %> = <% $api_get_order_status->{$_} %><br>
+%		}
+		<hr />
+
 		<p>
 			<a href="/_api"><tt><b>/_api</b></tt></a> &mdash;
 			<a href="/_api/get_errors"><tt><b>/_api/get_errors</b></tt></a> &mdash;
