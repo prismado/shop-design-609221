@@ -18,6 +18,7 @@
 	my $bMailX = $cgi->param('bMailX');
 	my $bMailC = $cgi->param('bMailC'); # -- Mail Check / 21Jun2025
 	my $bReset = $cgi->param('bReset'); # -- Reset Cookie(s) etc
+	my $token  = $cgi->param('token'); # -- 20Dec2026
 	my $bTopNo = $cgi->param('bTopNo');
 
 	my $perm = $C->get_user_perm();
@@ -123,6 +124,7 @@
 							<& _includes/dev-lab.html, C=>$C, A=>$A, P=>$P, perm=>$perm, bMailX=>$bMailX, res_mail_x=>$res_mail_x,
 								PA => $PA,
 								PS => $PS,
+								token => $token,
 								email=>$email, host_env_prim=>$host_env_prim, debug=>$debug &>
 						</div>
 					</div>
