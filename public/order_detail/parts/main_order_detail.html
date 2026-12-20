@@ -244,11 +244,12 @@
 						Status <% $d->{status_id} %>
 					</span>
 				</span>
+				<span class="text-gray-700"><% $d->{src_hr} %></span>
 				<span class="text-gray-700 min-w-0">
-					<% $d->{src_hr} %> <% $text %>
-%				if ($email) {
+					<% $text %>
+%					if ($email) {
 					<span class="text-gray-400">&middot; <% $email %></span>
-%				}
+%					}
 				</span>
 			</div>
 %		}
