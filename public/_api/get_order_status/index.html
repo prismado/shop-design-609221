@@ -28,8 +28,6 @@
 
 	my $perm = $C->get_user_perm($api_uid);
 
-	# XXX $rc = 1 unless $perm->{is_admin};
-
 	my $hostname = `hostname`; chomp $hostname;
 
 	# -- true/false-Wert: JSON::PP::true
