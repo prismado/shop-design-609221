@@ -46,7 +46,7 @@
 
 	my $api_get_order_status = $PA->get_order_status(
 			id    => $C->query('select MAX(id) from orders where status=4')->[0],
-			limit => 3
+			limit => 4
 	);
 </%init>
 <div class="portlet-body">
