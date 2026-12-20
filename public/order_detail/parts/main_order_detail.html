@@ -248,7 +248,7 @@
 				<span class="text-gray-700 min-w-0">
 					<% $text %>
 %					if ($email) {
-					<span class="text-gray-400">&middot; <% $email %></span>
+					<span class="text-gray-400">&middot; <% (split /\@/, $email)[0] %></span>
 %					}
 				</span>
 			</div>
