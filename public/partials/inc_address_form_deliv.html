@@ -4,6 +4,7 @@
 
 	my $id      = $args{id};
 	my $on_save = $args{on_save};
+	my $lang    = $args{lang} || 'de'; # -- 20Dec2026
 </%init>
 
 <form id="<% $id %>-form" class="space-y-4"
@@ -11,6 +12,8 @@
 		document.getElementById('<% $id %>-save-btn').disabled = true;
 		document.getElementById('<% $id %>-save-btn-label').textContent = 'Speichern…';
 		<% $on_save %>(this);">
+
+	<input type="hidden" name="lang" value="<% $lang %>">
 
 	<div>
 		<label class="block text-sm font-medium text-gray-700 mb-1" for="<% $id %>-gender_2">Anrede</label>
