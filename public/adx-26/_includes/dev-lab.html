@@ -46,6 +46,7 @@
 
 	my $api_get_order_status = $PA->get_order_status(
 			id    => $C->query('select MAX(id) from orders where status=4')->[0],
+			role  => 'customer',
 			limit => 4
 	);
 </%init>
@@ -79,12 +80,6 @@
 %		}
 <%doc>
 XXX:
-%		foreach my $d (@{$api_get_order_status->{ostat}->{status_recs}}) {
-%			foreach (sort keys %$d) {
-				&bull; <b><% $_ %></b> = <% $d->{$_} %><br>
-%			}
-			----------------<br>
-%		}
 /XXX
 </%doc>
 		<table class="table">
