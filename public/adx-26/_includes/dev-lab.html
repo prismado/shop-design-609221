@@ -77,24 +77,28 @@
 %		foreach (sort keys %{$api_get_order_status->{ostat}}) {
 			XX <% $_ %> = <% $api_get_order_status->{ostat}->{$_} %><br>
 %		}
+<%doc>
+XXX:
 %		foreach my $d (@{$api_get_order_status->{ostat}->{status_recs}}) {
 %			foreach (sort keys %$d) {
 				&bull; <b><% $_ %></b> = <% $d->{$_} %><br>
 %			}
 			----------------<br>
 %		}
+/XXX
+</%doc>
 		<table class="table">
-%		foreach my $d (@{$api_get_order_status->{result}}) {
+%		# XXX foreach my $d (@{$api_get_order_status->{result}}) {
+%		foreach my $d (@{$api_get_order_status->{status_recs}}) {
 			<tr>
-				<td><% $d->{ts} %></td>
+				<td nowrap><% $C->trans_date_short($d->{created_at}) %></td>
 				<td><% $d->{src} %></td>
-				<td>UID <% $d->{uid} %></td>
+				<td nowrap>UID <% $d->{uid} %></td>
 				<td><% $d->{status_id} %></td>
-				<td><% $d->{action} %></td>
-				<td>
+				<td><% $d->{xval} %><br />
 %				foreach (sort keys %$d) {
-%					next if $_ eq 'id' or $_ eq 'ts' or $_ eq 'status_id' or $_ eq 'src' or $_ eq 'uid'
-%							or $_ eq 'action';
+%					next if $_ eq 'id' or $_ eq 'status_id' or $_ eq 'src' or $_ eq 'uid' or $_ eq 'xval'
+%						or $_ eq 'created_at';
 					&bull; <b><% $_ %></b> = <% $d->{$_} %><br>
 %				}
 				</td>
