@@ -38,6 +38,7 @@
 	my $vouch_inf = $A->get_voucher_info($grand_tot->{voucher_code});
 
 	my $addr_modal_body = $m->scomp('../partials/inc_address_form_deliv.html',
+		lang    => $lang, # -- 20Dec2026
 		id      => 'addr-deliv',
 		on_save => 'saveDeliveryAddress'
 	);
@@ -203,7 +204,8 @@
 					</div>
 				</div>
 
-				<& ../partials/inc_modal.html, id => 'addr-deliv', title => 'Lieferadresse erfassen',
+% #				Lieferadresse
+				<& ../partials/inc_modal.html, id => 'addr-deliv', title => $C->txt('deliv_addr', $lang),
 					body_html => $addr_modal_body &>
 %			}
 
