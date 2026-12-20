@@ -40,9 +40,9 @@
 
 	my @result = ();
 	foreach my $d (@{$ostat->{status_recs}}) {
-		my $ts   = $C->trans_date_short($d->{created_at});
+		my $ts   = $C->trans_date_very_short($d->{created_at});
 		my $text = $d->{text_hr} || '-';
-		push(@result, "$ts: Status-ID $d->{status_id} $d->{src_hr} $text");
+		push(@result, "$ts: Status $d->{status_id} $d->{src_hr} $text");
 	}
 
 	my $delivered  = $C->query("select id from orders_status where order_id=$order_id and status_id=251 limit 1")->[0];
