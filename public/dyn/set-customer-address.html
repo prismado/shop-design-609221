@@ -9,7 +9,7 @@
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
 
-	my $lang = 'de';
+	# XXX my $lang = 'de';
 
 	my $cgi = $C->{CGI};
 
@@ -27,6 +27,7 @@
 		my %data = ();
 		   $data{cust_name}    = $cgi->param('firstname_2') // '';
 		   $data{cust_surname} = $cgi->param('lastname_2')  // '';
+		   $data{lang}         = $cgi->param('lang')        // 'dx'; # -- 20Dec2026
 
 		foreach my $key ($cgi->all_parameters) {
 			(my $key_new = $key) =~ s/\_[12]$//;
