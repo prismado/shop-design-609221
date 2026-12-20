@@ -29,7 +29,11 @@
 
 	# -- true/false-Wert: JSON::PP::true
 
-	my $ostat = $API->get_order_status(id => $order_id, role => 'customer');
+	my $ostat = $API->get_order_status(
+		id    => $order_id,
+		role  => 'customer',
+		limit => 1
+	);
 
 	my @result = ();
 	foreach my $d (@{$ostat->{status_recs}}) {
