@@ -13,6 +13,8 @@
 	my $C   = ScreenPoint::Core->new($r, $m);
 	my $cgi = $C->{CGI};
 
+	my $rc = 0;
+
 	my $order_id = $cgi->param('id') + 0;
 
 	(my $token = $r->headers_in->{'Authorization'}) =~ s/^Bearer //;
@@ -26,8 +28,9 @@
 
 	my $perm = $C->get_user_perm($api_uid);
 
-	my $hostname = `hostname`;
-	chomp $hostname;
+	# XXX $rc = 1 unless $perm->{is_admin};
+
+	my $hostname = `hostname`; chomp $hostname;
 
 	# -- true/false-Wert: JSON::PP::true
 
@@ -35,7 +38,7 @@
 		id    => $order_id,
 		role  => 'customer',
 		limit => 5
-	);
+	) if $perm->{is_admin};
 
 	my @result = ();
 	foreach my $d (@{$ostat->{status_recs}}) {
@@ -44,11 +47,16 @@
 		push(@result, "$ts: Status-ID $d->{status_id} $d->{src_hr} $text");
 	}
 
+	unless ($perm->{is_admin}) {
+		$rc = 1;
+		push(@result, 'Permission denied.');
+	}
+
 	my $data = {
 		hostname    => $hostname,
-		version     => "0.8001 - Admin: $perm->{is_admin}",
+		version     => "0.8002",
 		api_uid     => $api_uid,
-		result_code => 0,
+		result_code => $rc,
 		message     => join ' | ', @result
 	};
 
