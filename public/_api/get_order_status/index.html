@@ -24,6 +24,8 @@
 		$api_uid = (split /\./, $token_decoded)[5] + 0;
 	}
 
+	my $perm = $C->get_user_perm($api_uid);
+
 	my $hostname = `hostname`;
 	chomp $hostname;
 
@@ -44,7 +46,7 @@
 
 	my $data = {
 		hostname    => $hostname,
-		version     => "0.8001",
+		version     => "0.8001 - Admin: $perm->{is_admin}",
 		api_uid     => $api_uid,
 		result_code => 0,
 		message     => join ' | ', @result
