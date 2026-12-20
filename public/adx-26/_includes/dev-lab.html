@@ -72,6 +72,12 @@
 %		foreach (sort keys %$api_get_order_status) {
 			XX <% $_ %> = <% $api_get_order_status->{$_} %><br>
 %		}
+%		foreach my $d (@{$api_get_order_status->{result}}) {
+%			foreach (sort keys %$d) {
+				XX <% $_ %> = <% $d->{$_} %><br>
+%			}
+			----------------<br>
+%		}
 		<hr />
 
 		<p>
