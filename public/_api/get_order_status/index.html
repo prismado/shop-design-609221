@@ -45,7 +45,12 @@
 		push(@result, "$ts: Status-ID $d->{status_id} $d->{src_hr} $text");
 	}
 
+	my $delivered  = $C->query("select id from orders_status where order_id=$order_id and status_id=251 limit 1")->[0];
+	my $on_its_way = $C->query("select id from orders_status where order_id=$order_id and status_id=250 limit 1")->[0];
+
 	my $status = 'Bestellung in Bearbeitung.';
+	   $status = 'Auf dem Weg zu Ihnen.' if $on_its_way;
+	   $status = 'Zugestellt.'           if $delivered;
 
 	unless ($perm->{is_admin}) {
 		$rc = 1;
