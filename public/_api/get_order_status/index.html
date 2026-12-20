@@ -63,7 +63,7 @@
 		api_uid     => $api_uid,
 		result_code => $rc,
 		status      => $status,
-		message     => join ' | ', @result
+		history     => join ' | ', @result
 	};
 
 	$r->content_type("text/plain; charset=utf-8");
