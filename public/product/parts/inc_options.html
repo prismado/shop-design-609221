@@ -23,7 +23,7 @@
 				onchange="setProductOption(this, <% $opt_id %>, <% $prod_id %>)"
 				class="w-full appearance-none rounded-xl border border-gray-300 bg-white pl-4 pr-10 py-2.5
 					text-sm text-gray-800 cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-500
-					transition">
+					transition [color-scheme:light]">
 				<option value="" disabled selected><% $C->txt('option_choose', $lang) %></option>
 %			foreach (@$elems) {
 %				my ($id, $style, $opt_label, $desc, $ref, $amount, $stock, $det_id) = split /\t/;
