@@ -10473,6 +10473,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  .\[color-scheme\:light\] {
+    color-scheme: light;
+  }
   .opacity-0 {
     opacity: 0%;
   }
@@ -11232,6 +11235,9 @@
     }
     .sm\:items-center {
       align-items: center;
+    }
+    .sm\:items-start {
+      align-items: flex-start;
     }
     .sm\:justify-between {
       justify-content: space-between;
