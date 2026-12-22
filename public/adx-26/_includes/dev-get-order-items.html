@@ -88,8 +88,8 @@
 %						if ($perm->{is_devel}) {
 		<a class="mr-3" href="/API/?action=get_basket_options_by_order_pos&token=<% $args{api_token} %>&order_pos_id=<% $row->{orders_product_id} %>">API</a>
 %						}
-					<a href="/adm_db_edit.html?table=orders_products&wcl=order_id%3D<% $order_id %>+AND+prod_id%3D<% $row->{prod_id} %>"><i
-						class="fi fi-pencil"></i></a> &ndash;
+					<a href="/adm_db_edit.html?table=orders_products&wcl=id%3D<% $row->{orders_product_id} %>"><i
+						class="fi fi-pencil text-red-800"></i></a> &ndash;
 					<a href="/adm_db_edit.html?table=orders&wcl=id%3D<% $order_id %>"><i class="fi fi-pencil"></i> <small>Order</small></a>
 					</span>
 %				}
