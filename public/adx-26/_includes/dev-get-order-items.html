@@ -69,7 +69,7 @@
 %	foreach my $row (@{$ord_items->{item_rows}}) {
 %		$ord_pos++ if $row->{prod_id};
 		<tr style="background-color:#e1e1e1 !important">
-			<td class="font-weight-bold fs--18" colspan="3">Pos. # <% $ord_pos %>: <% $row->{title} %></td>
+			<td class="font-weight-bold fs--18" colspan="3">Pos. # <% $ord_pos %> &rarr; <% $row->{title} %></td>
 		</tr>
 %		foreach (sort keys %{$row}) {
 %			next if $_ eq 'title';
