@@ -22,11 +22,13 @@ function addProductToBasket(el, prodId) {
 							5000, data.img, '/basket');
 
 				// -- Falls der Button ein Label fürs "bereits im Warenkorb"-Label mitbringt
-				//    (siehe @product/parts/main.html), jetzt das Plus-Icon entfernen und das
-				//    Label entsprechend austauschen.
+				//    (siehe @product/parts/main.html), jetzt das Plus-Icon durch einen
+				//    Okay-Haken ersetzen und das Label entsprechend austauschen.
 				if (el.dataset.labelInBasket) {
 					var icon = el.querySelector('svg');
-					if (icon) icon.remove();
+					if (icon) {
+						icon.innerHTML = '<path d="m4.5 12.75 6 6 9-13.5" />';
+					}
 					for (var i = el.childNodes.length - 1; i >= 0; i--) {
 						var node = el.childNodes[i];
 						if (node.nodeType === 3 && node.textContent.trim()) {
