@@ -22,6 +22,19 @@ function openModal(id) {
 		modal.classList.remove('opacity-0');
 		if (panel) panel.classList.remove('scale-95', 'opacity-0');
 	});
+
+	// -- Modale mit einem Warenkorb-Vorschau-Body (siehe
+	//    opt/lib/templates/modal_choose_basket_or_checkout.html) laden ihren Inhalt bei
+	//    jedem Öffnen frisch nach, da sich der Warenkorb zwischenzeitlich geändert haben kann.
+	var cartPreview = modal.querySelector('#modal-cart-preview-body');
+	if (cartPreview) {
+		fetch('/dyn/modal-basket.html')
+			.then(function (res) { return res.text(); })
+			.then(function (html) { cartPreview.innerHTML = html; })
+			.catch(function () {
+				cartPreview.innerHTML = '<p class="px-4 py-3 text-red-500">Warenkorb konnte nicht geladen werden.</p>';
+			});
+	}
 }
 
 function closeModal(id) {
