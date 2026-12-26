@@ -224,6 +224,7 @@
 					class="inline-flex items-center justify-center
 					gap-2 bg-[#1c1512] hover:bg-red-600 text-white text-sm font-medium px-6 py-3
 					rounded-full transition shadow cursor-pointer">
+%				    unless ($in_basket) {
 					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
 						stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
 						class="w-[16.8px] h-[16.8px] text-white shrink-0">
@@ -232,6 +233,7 @@
 						<circle cx="6.4" cy="18.2" r="2.2" />
 						<circle cx="16.4" cy="18.2" r="2.2" />
 					</svg>
+%				    }
 					<% $btn_basket %>
 				</button>
 %			    }
