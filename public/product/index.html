@@ -15,7 +15,6 @@
 	my $pta   = $cgi->param('pta') // ''; # -- 13Dec2026
 	my $ptb   = $cgi->param('ptb') // '';
 	my $ptc   = $cgi->param('ptc') // '';
-	# XXX my $debug = $cgi->param('debug');
 
 	if ($pta or $ptb or $ptc) {
 		if    ($pta) { $C->start_tag_tracking( tag=>"$pta\-1" ); }
