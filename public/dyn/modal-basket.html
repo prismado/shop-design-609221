@@ -11,19 +11,13 @@
 	my $A = ScreenPoint::Auctionline->new($C);
 
 	my $bask_info =	$A->get_basket_items_v2();
-
-	# XXX my @items = ();
-
-	foreach	my $d (@{$bask_info->{items}}) {
-		# XXX push(@items, { });
-	}
-
-	# XX $r->content_type('application/json; charset=utf-8');
 </%init>
 % foreach my $d (@{$bask_info->{items}}) {
 	&bull; <% $d->{count} %> &times; <% $d->{pdata}->{title} %><br>
 			<% $d->{pdata}->{desc_keyw} %> -- Prod-ID <% $d->{prod_id} %>:
 		CHF <% sprintf('%.2f', $d->{pdata}->{price_incl_vat}) %>
-		Upsell: CHF <% sprintf('%.2f', $d->{upsell}) %>
+%		if ($d->{upsell} > 0) {
+			&ndash; plus CHF <% sprintf('%.2f', $d->{upsell}) %> Upgrade
+%		}
 	<br>
 % }
