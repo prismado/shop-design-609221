@@ -81,8 +81,10 @@
 	<h3>🚀 Prismado::API</h3>
 
 	<p class="mt-3">
+%		my $TKN_DISP = substr($TOKEN, 0, 4) . '...';
+%		   $TKN_DISP = 'N/A' unless $TOKEN;
 		<code>$PA-&gt;get_order_status(); # -- id=101009 / Bearer (Token) <a
-			href="./dev-lab?token=<% $TOKEN %>"><% $TOKEN || 'N/A' %></a>
+			href="./dev-lab?token=<% $TOKEN %>"><% $TKN_DISP %></a>
 		</code>
 		<tt class="fs--10">&rarr; /_api/get_order_status/?id=<i>{order_id}</i></tt>
 		<br>
