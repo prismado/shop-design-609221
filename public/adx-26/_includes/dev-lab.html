@@ -7,7 +7,8 @@
 	my $P     = $args{P}; # -- 21Apr2026
 	my $PA    = $args{PA}; # -- 06Jun2026
 	my $PS    = $args{PS};
-	my $TOKEN = $args{token} // ''; # -- 20Dec2026
+	my $chk_oid = $args{chk_oid}; # -- 26Dec2026
+	my $TOKEN   = $args{token} // '';
 
 	use Crypt::Lite;
 	my $crypt = Crypt::Lite->new(encoding => 'hex8');
@@ -80,7 +81,7 @@
 	<h3>🚀 Prismado::API</h3>
 
 	<p class="mt-3">
-		<code>$PA-&gt;get_order_status(); # -- id=101009</code><br>
+		<code>$PA-&gt;get_order_status(); # -- id=101009 / Bearer (Token) <% $TOKEN %></code><br>
 %		foreach (sort keys %$res_remote_api) {
 			[res_remote_api] - <b><% $_ %></b> = <% $res_remote_api->{$_} %><br>
 %		}
