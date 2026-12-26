@@ -8982,6 +8982,9 @@
   .min-w-300 {
     min-width: calc(var(--spacing) * 300);
   }
+  .min-w-\[1\.5rem\] {
+    min-width: 1.5rem;
+  }
   .min-w-\[18px\] {
     min-width: 18px;
   }
