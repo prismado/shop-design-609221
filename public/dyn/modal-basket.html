@@ -10,6 +10,8 @@
 	my $C = ScreenPoint::Core->new($r, $m);
 	my $A = ScreenPoint::Auctionline->new($C);
 
+	my $lang = $C->{CGI}->param('lang') || 'de';
+
 	my $bask_info =	$A->get_basket_items_v2();
 </%init>
 <div class="max-h-64 overflow-y-auto divide-y divide-gray-100 py-2">
@@ -49,7 +51,8 @@
 			</svg>
 		</span>
 		<span class="flex-1 min-w-0">
-			<span class="block font-medium text-gray-900 font-semibold">Zum Warenkorb</span>
+% #			Zum Warenkorb
+			<span class="block font-medium text-gray-900 font-semibold"><% $C->txt('to_basket', $lang) %></span>
 		</span>
 		<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
 				stroke="currentColor" class="w-4 h-4 flex-shrink-0 text-gray-300
