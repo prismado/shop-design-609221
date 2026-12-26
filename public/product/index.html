@@ -81,7 +81,7 @@
 	<!-- Produkt (Mitte, ca. 70%) -->
 	<section>
 % #		Der Artikel wurde hinzugefügt
-		<& partials/inc_modal.html, id => 'open-modal-612261', title => $C->lbl('item_added', $lang),
+		<& partials/inc_modal.html, id => 'open-modal-612261', title => '✓ ' . $C->lbl('item_added', $lang),
 			body_html => ${$modal_choose_basket_or_checkout}
 		&>
 		<& parts/main.html,
