@@ -1,5 +1,10 @@
 
-API:
-----
+API - [IM-3]
+------------
 
 https://api.algonetic.ch/v1/get-order-status/104971%2F101009
+
+REST API Endpoint Shop
+----------------------
+
+/_api/get_order_status/?id=$order_id
