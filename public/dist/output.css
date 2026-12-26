@@ -7077,9 +7077,6 @@
   .-top-0\.5 {
     top: calc(var(--spacing) * -0.5);
   }
-  .-top-1\.5 {
-    top: calc(var(--spacing) * -1.5);
-  }
   .top-0 {
     top: 0px;
   }
@@ -7109,9 +7106,6 @@
   }
   .-right-0\.5 {
     right: calc(var(--spacing) * -0.5);
-  }
-  .-right-1\.5 {
-    right: calc(var(--spacing) * -1.5);
   }
   .right-0 {
     right: 0px;
@@ -8689,6 +8683,9 @@
   .h-100 {
     height: calc(var(--spacing) * 100);
   }
+  .h-\[16\.8px\] {
+    height: 16.8px;
+  }
   .h-\[18px\] {
     height: 18px;
   }
@@ -8870,6 +8867,9 @@
   }
   .w-\[12\%\] {
     width: 12%;
+  }
+  .w-\[16\.8px\] {
+    width: 16.8px;
   }
   .w-\[18px\] {
     width: 18px;
