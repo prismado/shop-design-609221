@@ -17,9 +17,15 @@ function addProductToBasket(el, prodId) {
 		.then(function (res) { return res.json(); })
 		.then(function (data) {
 			if (data.rc === 0) {
-% #				Der Artikel wurde hinzugefügt
-				showToast(true, '<% $C->lbl('item_added', $lang) %><br><% $C->txt('to_basket', $lang) %>',
-							5000, data.img, '/basket');
+				if (el.dataset.openModal) {
+					// -- Statt der Toast-Meldung das Modal mit Basket-/Checkout-Wahl öffnen
+					//    (siehe @product/parts/main.html).
+					openModal(el.dataset.openModal);
+				} else {
+% #					Der Artikel wurde hinzugefügt
+					showToast(true, '<% $C->lbl('item_added', $lang) %><br><% $C->txt('to_basket', $lang) %>',
+								5000, data.img, '/basket');
+				}
 
 				// -- Falls der Button ein Label fürs "bereits im Warenkorb"-Label mitbringt
 				//    (siehe @product/parts/main.html), jetzt das Plus-Icon durch einen

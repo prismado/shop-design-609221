@@ -40,6 +40,9 @@
 	my $options_total = $A->get_cur_options_from_session($id); # -- Betrag / $id = Prod-ID
 	my $conv_track_on = $C->get_property('google_conv_tracking_on', '_global', 'sys');
 	my $in_basket     = $C->query("select id FROM basket WHERE sid=$perm->{sid} AND prod_id=$id")->[0]; # -- 26Dec2026
+
+	my $modal_choose_basket_or_checkout =
+		$C->slurp_file_unicode('/opt/lib/templates/modal_choose_basket_or_checkout.html');
 </%init>
 <!DOCTYPE html>
 <html lang="<% $lang %>" class="scroll-smooth">
@@ -77,6 +80,10 @@
 
 	<!-- Produkt (Mitte, ca. 70%) -->
 	<section>
+% #		Der Artikel wurde hinzugefügt
+		<& partials/inc_modal.html, id => 'open-modal-612261', title => $C->lbl('item_added', $lang),
+			body_html => ${$modal_choose_basket_or_checkout}
+		&>
 		<& parts/main.html,
 			C    => $C,
 			A    => $A,
@@ -98,6 +105,7 @@
 <& partials/footer_js.html, C => $C, home => $home &>
 <script>
 <& partials/toast_js.html &>
+<& partials/modal_js.html &>
 <& parts/inc_js.html, lang => $lang &>
 <& partials/product_portlet_js.html, lang => $lang, C => $C &>
 </script>
