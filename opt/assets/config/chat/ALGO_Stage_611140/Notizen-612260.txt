@@ -8,3 +8,4 @@ REST API Endpoint Shop
 ----------------------
 
 /_api/get_order_status/?id=$order_id
+
