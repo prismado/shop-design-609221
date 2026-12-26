@@ -46,7 +46,7 @@
 
 	my $api_check = $PA->get_errors( within_min => $api_within_min, time_range_sec => $api_time_range_sec );
 
-	my $check_order_id = $C->query('select MAX(id) from orders where status=4')->[0];
+	my $check_order_id = $chk_oid || $C->query('select MAX(id) from orders where status=4')->[0];
 	my $api_get_order_status = $PA->get_order_status(
 			id    => $check_order_id,
 			role  => 'customer',
