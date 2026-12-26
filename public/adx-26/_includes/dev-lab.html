@@ -45,8 +45,9 @@
 
 	my $api_check = $PA->get_errors( within_min => $api_within_min, time_range_sec => $api_time_range_sec );
 
+	my $check_order_id = $C->query('select MAX(id) from orders where status=4')->[0];
 	my $api_get_order_status = $PA->get_order_status(
-			id    => $C->query('select MAX(id) from orders where status=4')->[0],
+			id    => $check_order_id,
 			role  => 'customer',
 			limit => 4
 	);
@@ -86,6 +87,7 @@
 	</p>
 
 	<p class="mt-3">
+		<code>Order-ID <% $check_order_id %></code><br>
 %		foreach (sort keys %$api_get_order_status) {
 			[get_order_status] - <% $_ %> = <% $api_get_order_status->{$_} %><br>
 %		}
