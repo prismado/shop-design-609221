@@ -15,6 +15,7 @@
 	my $options_total = sprintf('%.2f', $args{options_total});
 
 	my $btn_basket = $C->txt('btn_into_basket', $lang);
+	   $btn_basket = 'Hinzugefügt' if $in_basket;
 
 	my $img_url = $prod->{image}->{url};
 	   $img_url = '/assets/images/no_image.webp' unless $prod->{image}->{ext};
