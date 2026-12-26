@@ -94,7 +94,7 @@
 	</p>
 
 	<p class="mt-3">
-		<code>$PA-&gt;get_order_status(id =&gt; <% $check_order_id %>, role =&gt; 'customer');</code><br>
+		<code>$PA-&gt;get_order_status(id =&gt; <a href="./dev-lab?chk_oid=<% $check_order_id %>"><% $check_order_id %></a>, role =&gt; 'customer');</code><br>
 %		foreach (sort keys %$api_get_order_status) {
 			[get_order_status] - <b><% $_ %></b> = <% $api_get_order_status->{$_} %><br>
 %		}
