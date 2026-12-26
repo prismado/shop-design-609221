@@ -20,6 +20,7 @@
 	my $bReset = $cgi->param('bReset'); # -- Reset Cookie(s) etc
 	my $token  = $cgi->param('token'); # -- 20Dec2026
 	my $bTopNo = $cgi->param('bTopNo');
+	my $chk_oid= $cgi->param('chk_oid') // 0; $chk_oid += 0;
 
 	my $perm = $C->get_user_perm();
 	my $appenv = $C->get_safe_property('SHOP_CONFIG_ENV', 'sys'); # -- 17Nov2026
@@ -121,11 +122,16 @@
 				<div class="row gutters-sm">
 					<div class="col-12 mb-3">
 						<div class="portlet">
-							<& _includes/dev-lab.html, C=>$C, A=>$A, P=>$P, perm=>$perm, bMailX=>$bMailX, res_mail_x=>$res_mail_x,
-								PA => $PA,
-								PS => $PS,
-								token => $token,
-								email=>$email, host_env_prim=>$host_env_prim, debug=>$debug &>
+							<& _includes/dev-lab.html, C=>$C, A=>$A, P=>$P, perm=>$perm,
+								bMailX        => $bMailX,
+								res_mail_x    => $res_mail_x,
+								PA            => $PA,
+								PS            => $PS,
+								token         => $token,
+								email         => $email,
+								chk_oid       => $chk_oid,
+								host_env_prim => $host_env_prim,
+								debug         => $debug &>
 						</div>
 					</div>
 				</div>
