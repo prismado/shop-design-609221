@@ -14,6 +14,8 @@
 	my $in_basket     = $args{in_basket};
 	my $options_total = sprintf('%.2f', $args{options_total});
 
+	my $btn_basket = $C->txt('btn_into_basket', $lang);
+
 	my $img_url = $prod->{image}->{url};
 	   $img_url = '/assets/images/no_image.webp' unless $prod->{image}->{ext};
 </%init>
@@ -220,7 +222,7 @@
 				<button type="button" onclick="addProductToBasket(this, <% $id %>)"
 					class="inline-flex items-center justify-center
 					gap-2 bg-[#1c1512] hover:bg-red-600 text-white text-sm font-medium px-6 py-3
-					rounded-full transition shadow cursor-pointer"><% $C->txt('btn_into_basket', $lang) %></button>
+					rounded-full transition shadow cursor-pointer"><% $btn_basket %></button>
 %			    }
 				<button type="button" onclick="saveToWishlist(this, <% $id %>)"
 					class="inline-flex items-center justify-center gap-2
