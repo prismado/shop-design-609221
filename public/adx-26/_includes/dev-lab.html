@@ -81,7 +81,8 @@
 	<h3>🚀 Prismado::API</h3>
 
 	<p class="mt-3">
-%		my $TKN_DISP = substr($TOKEN, 0, 4) . '...';
+%		my $TKN_DISP = substr($TOKEN, 0, 4) . '...' .
+%			substr($TOKEN, 25, 4); # -- dynamisch letzte 4 Zeichen aus $TOKEN
 %		   $TKN_DISP = 'N/A' unless $TOKEN;
 		<code>$PA-&gt;get_order_status(); # -- id=101009 / Bearer (Token) <a
 			href="./dev-lab?token=<% $TOKEN %>"><% $TKN_DISP %></a>
