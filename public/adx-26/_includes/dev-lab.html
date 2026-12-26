@@ -94,6 +94,8 @@
 %		foreach (sort keys %{$api_get_order_status->{ostat}}) {
 			&larr; [ostat] &middot; <b><% $_ %></b> = <% $api_get_order_status->{ostat}->{$_} %><br>
 %		}
+		<br />
+		<code>@{$api_get_order_status-&gt;{status_recs}}</code>
 		<table class="table">
 %		foreach my $d (@{$api_get_order_status->{status_recs}}) {
 			<tr>
