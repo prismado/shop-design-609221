@@ -28,7 +28,10 @@ function openModal(id) {
 	//    jedem Öffnen frisch nach, da sich der Warenkorb zwischenzeitlich geändert haben kann.
 	var cartPreview = modal.querySelector('#modal-cart-preview-body');
 	if (cartPreview) {
-		fetch('/dyn/modal-basket.html')
+		// -- lang kommt bewusst aus dem bereits im DOM vorhandenen <html lang="...">
+		//    statt serverseitig per Session-Lookup (teures SELECT auf der grossen
+		//    session-Tabelle) nachgeschlagen zu werden.
+		fetch('/dyn/modal-basket.html?lang=' + encodeURIComponent(document.documentElement.lang || 'de'))
 			.then(function (res) { return res.text(); })
 			.then(function (html) { cartPreview.innerHTML = html; })
 			.catch(function () {
