@@ -38,14 +38,15 @@
 	$prod->{_rc} = 0 if $prod->{_rc} == 5; # -- Override in this theme. Set article to invisible if needed // 06Dec2026
 
 	my $options_total = $A->get_cur_options_from_session($id); # -- Betrag / $id = Prod-ID
-	my $conv_track_on = $C->get_property('google_conv_tracking_on', '_global', 'sys'); # -- 27Nov2026
+	my $conv_track_on = $C->get_property('google_conv_tracking_on', '_global', 'sys');
+	my $in_basket     = $C->query("select id FROM basket WHERE sid=$perm->{sid} AND prod_id=$id")->[0]; # -- 26Dec2026
 </%init>
 <!DOCTYPE html>
 <html lang="<% $lang %>" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><% $prod->{title} %> | <% $C->{CONFIG}->{site_title} %> – Elektronik & Occasion-Geräte online kaufen</title>
+<title><% $prod->{title} %> | <% $C->{CONFIG}->{site_title} %> – Elektronik online kaufen</title>
 <meta name="description" content="<% $prod->{title} %>, Refurbished-Geräte und Zubehör mit 12 Monaten Garantie. Versand am Folge-Werktag.">
 % if ($conv_track_on) {
 %	# -- adx/manage-property.html?area=google_conv_tracking
