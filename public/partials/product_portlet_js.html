@@ -21,6 +21,21 @@ function addProductToBasket(el, prodId) {
 				showToast(true, '<% $C->lbl('item_added', $lang) %><br><% $C->txt('to_basket', $lang) %>',
 							5000, data.img, '/basket');
 
+				// -- Falls der Button ein Label fürs "bereits im Warenkorb"-Label mitbringt
+				//    (siehe @product/parts/main.html), jetzt das Plus-Icon entfernen und das
+				//    Label entsprechend austauschen.
+				if (el.dataset.labelInBasket) {
+					var icon = el.querySelector('svg');
+					if (icon) icon.remove();
+					for (var i = el.childNodes.length - 1; i >= 0; i--) {
+						var node = el.childNodes[i];
+						if (node.nodeType === 3 && node.textContent.trim()) {
+							node.textContent = ' ' + el.dataset.labelInBasket;
+							break;
+						}
+					}
+				}
+
 				// -- Zähler & Mini-Basket-Cache aus derselben Quelle (fetchCartInfo, siehe
 				//    partials/header.html) aktuell halten, statt den Badge lokal hochzuzählen
 				//    und das Mini-Basket dabei veralten zu lassen.
