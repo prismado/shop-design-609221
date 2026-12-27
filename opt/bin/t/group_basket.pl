@@ -26,11 +26,17 @@ my $sid = $ARGV[0] + 0;
 sub t(%) {
 	my %args = @_;
 
-	# XXX my $res = $A->mirakl_accept_order_line();
-	my $res = $A->group_basket(sid => $args{sid});
+	my $res = $A->group_basket(
+		sid   => $args{sid},
+		debug => 1
+	);
 
 	foreach (sort keys %$res) {
 		print sprintf('%-15s', $_), "= $res->{$_}\n";
+	}
+
+	foreach (sort keys %{$res->{memo}}) {
+		print sprintf('%-15s', $_), "= $res->{memo}->{$_}\n";
 	}
 }
 
