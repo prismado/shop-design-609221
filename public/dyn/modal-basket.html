@@ -25,7 +25,7 @@
 			<p class="truncate text-sm font-medium text-gray-900"><% $d->{pdata}->{title} %></p>
 			<p class="truncate text-xs text-gray-500"><% $d->{pdata}->{desc_keyw} %></p>
 %			if ($d->{upsell} > 0) {
-				<p class="text-xs text-red-500">incl. CHF <% sprintf('%.2f', $d->{upsell}) %> Upgrade</p>
+				<p class="text-xs text-green-500">incl. CHF <% sprintf('%.2f', $d->{upsell}) %> Upgrade</p>
 %			}
 		</div>
 		<p class="flex-shrink-0 whitespace-nowrap text-sm font-semibold text-gray-900">
