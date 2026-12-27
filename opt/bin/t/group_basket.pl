@@ -34,10 +34,6 @@ sub t(%) {
 	foreach (sort keys %$res) {
 		print sprintf('%-15s', $_), "= $res->{$_}\n";
 	}
-
-	foreach (sort keys %{$res->{memo}}) {
-		# XX print sprintf('%-15s', $_), "= $res->{memo}->{$_}\n";
-	}
 }
 
 __END__
