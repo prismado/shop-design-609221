@@ -11,8 +11,6 @@
 	my $A      = $args{A};
 
 	my $sale_suggestion = $A->get_sale_suggestion(id => $id, limit => 3);
-
-	# XXX my $counter = 0;
 </%init>
 % if (@{$sale_suggestion->{suggestion}}) {
 	<h2 class="text-lg font-bold text-gray-900 mt-8 pt-6 border-t border-gray-200">
