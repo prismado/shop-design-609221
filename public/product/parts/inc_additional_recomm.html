@@ -34,21 +34,5 @@
 
 <%doc>
 XXX:
-<div class="divide-y divide-gray-100 mt-4">
-% while(my $r = $sth->fetch()) {
-%	my $p = $A->get_product_v2(id => $r->[0], public => 1, opts => 1);
-%	next if $r->[0] == $id;
-%	next if $p->{_rc};
-%	next if $p->{campaign_id};
-%	last if ++$counter > 3;
-	<& ../partials/product_portlet_hor.html, id => $r->[0], prod => $p, A => $A, C => $C &>
-% }
-
-% unless ($counter) {
-%	my $daily_offer_cat_id = $A->get_daily_offer_categ()->{id};
-%	# -- /category/?id=16&frnd=daily-offer
-	<p><a href="/products/daily-offer/<% $daily_offer_cat_id %>"><% $C->lbl('daily_offers', $lang) %></a></p>
-% }
-</div>
 /XXX
 </%doc>
