@@ -20,9 +20,10 @@
 		debug => 0
 	) if $id;
 
+	$A->group_basket(); # -- 27Dec2026
+
 	my $thumb = '';
 	if ($id) {
-		# XX my $p = $A->get_product_v2(id => $id);
 		my $i = $A->get_product_image(id => $id);
 		$thumb = $i->{url_thmb};
 	}
