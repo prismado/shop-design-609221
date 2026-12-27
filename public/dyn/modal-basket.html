@@ -24,6 +24,14 @@
 		<div class="min-w-0 flex-1">
 			<p class="truncate text-sm font-medium text-gray-900"><% $d->{pdata}->{title} %></p>
 			<p class="truncate text-xs text-gray-500"><% $d->{pdata}->{desc_keyw} %></p>
+%			if (@{ $d->{opts}->{array} }) {
+				<p class="text-xs">
+%				foreach (@{ $d->{opts}->{array} }) {
+%					my ($label, $desc, $ref, $feature_id, $amount) = split /\t/;
+					<% $label %>: <% $desc %>, CHF <% $A->add_vat($amount) %><br>
+%				}
+				</p>
+%			}
 %			if ($d->{upsell} > 0) {
 				<p class="text-xs text-green-500">incl. CHF <% sprintf('%.2f', $d->{upsell}) %> Upgrade</p>
 %			}
