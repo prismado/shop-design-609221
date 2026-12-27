@@ -10,10 +10,6 @@
 	my $C      = $args{C};
 	my $A      = $args{A};
 
-	# XXX my $sth = $C->{dbh}->prepare(
-	# XXX	"select DISTINCT product_id from products2categ where cat_id IN ($prod->{cat_ids}) order by 1 DESC limit 10");
-	# XXX   $sth->execute();
-
 	my $sale_suggestion = $A->get_sale_suggestion(id => $id, limit => 3);
 
 	# XXX my $counter = 0;
