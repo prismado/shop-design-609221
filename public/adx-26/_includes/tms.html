@@ -28,7 +28,7 @@
 	my $wcl2 = $q ? ('AND xval IN (' . (join ', ', @filtered_pt_tags) . ')' ) : '';
 
 	my $sth = $C->{dbh}->prepare(qq~
-		select	id, SUBSTR(k, 44, 31), xval, tstamp
+		select	id, SUBSTR(k, 11, 32) AS uuid, SUBSTR(k, 44, 31), xval, tstamp
 		from 	work 
 		where 	(k like 'track\_tag\_%' AND k NOT LIKE 'track\_tag\_%\_sid\_%') $wcl2
 		order 	by id desc 
@@ -141,7 +141,7 @@ XXX:
 	</tr>
 %	my %notes = ();
 %	while(my $r = $sth->fetch()) {
-%		my ($id, $k, $tag, $ts) = @{$r};
+%		my ($id, $fp, $k, $tag, $ts) = @{$r};
 %		my $sid = $args{show_sid} ? $C->query("select sid from log where action like '%$k' order by id desc limit 1")->[0] : 0;
 %		$notes{$tag} ||= $C->query("select notes from pt_tags where tag='$k' limit 1")->[0] || '';
 %		# XXX $notes{$tag} ||= $C->query("select notes from pt_tags where tag='$tag'")->[0] || '';
@@ -153,8 +153,8 @@ XXX:
 % # XXX			<b><% $tag %></b>
 		</td>
 		<td><% $notes{$tag} %></td>
-		<td style="padding-left:45px"><% $k %>
-%			if ($k eq $uuid->{uuid2}) {
+		<td style="padding-left:45px"><% $fp %>
+%			if ($fp eq $uuid->{uuid2}) {
 				<i>(Sie)</i>
 %			}
 		</td>
