@@ -7,8 +7,9 @@
 	my $A = ScreenPoint::Auctionline->new($C);
 
 	my $cgi = $C->{CGI};
-	my $debug   = $cgi->param('debug');
-	my $showmsg = $cgi->param('showmsg');
+	my $track_tag = $cgi->param('pt'); # -- 31Dec2026
+	my $debug     = $cgi->param('debug');
+	# XXX my $showmsg   = $cgi->param('showmsg');
 
 	my $tnote = $C->get_toast_notes();
 	my $perm  = $C->get_user_perm();
@@ -34,7 +35,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><% $C->{CONFIG}->{site_title} %> – Elektronik & Occasion-Geräte online kaufen</title>
+<title><% $C->{CONFIG}->{site_title} %> – Elektronik online kaufen</title>
 <meta name="description" content="Elektronik, Occasion-Geräte und Zubehör mit 12 Monaten Garantie. Versand am Folge-Werktag.">
 % if ($conv_track_on) {
 %	# -- adx/manage-property.html?area=google_conv_tracking
