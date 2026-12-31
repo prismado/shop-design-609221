@@ -59,11 +59,12 @@
 %			while(my $r = $sth->fetch()) {
 %				my ($id, $key, $val, $ts) = @{$r};
 %				next if $memo{$key};
-				<tr>
+				<tr clasx="fs--12">
 					<td><a href="/adm_db_edit?wcl=id%3D<% $id %>&table=session">E</a></td>
-					<td class="pl-2"><% $C->trans_date_short($ts) %>: <b><% $key %></b></td>
-					<td>= <tt class="text-lg text-red-800"><% $val %></tt></td>
-					<td>&rarr; <a href="./?delSessKey=<% $key %>"><i>X</i></a></td>
+					<td class="pl-3"><% $C->trans_date_short($ts) %></td>
+					<td class="pl-3"><b><% $key %></b></td>
+					<td class="pl-3"><tt class="text-red-800"><% $val %></tt></td>
+					<td>&rarr; <a class="text-red-800" href="./?delSessKey=<% $key %>"><i>X</i></a></td>
 				</tr>
 %				$memo{$key} = 1;
 %			}
