@@ -8,12 +8,13 @@
 
 	my $debug      = $args{debug};
 	my $perm       = $args{perm};
+	my $r_uuid     = $args{r_uuid};
 	my $cgi        = $args{cgi};
 	my $dev_host   = $args{host_env_prim} eq 'yes' ? 1 : 0;
 </%init>
 <div class="portlet-body">
 
-	<h2>Argon2 Hash Login <span class="fs--13">SID <% $perm->{sid} %></span></h2>
+	<h2>Argon2 Hash Login <span class="fs--13">SID <% $perm->{sid} %> &ndash; UUID <% $r_uuid->{uuid} %></span></h2>
 	<p class="mt-3 mb-4">
 		app_secret: "<% substr($C->{CONFIG}->{app_secret}, 0, 3) %>..." &rarr;
 			<a href="/adx/special_keys.html?area=app">Edit</a>
