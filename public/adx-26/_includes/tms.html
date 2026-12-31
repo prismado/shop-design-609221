@@ -142,7 +142,8 @@ XXX:
 %	my %notes = ();
 %	while(my $r = $sth->fetch()) {
 %		my ($id, $fp, $k, $tag, $ts) = @{$r};
-%		my $sid = $args{show_sid} ? $C->query("select sid from log where action like '%$k' order by id desc limit 1")->[0] : 0;
+%	# XXX my $sid = $args{show_sid} ? $C->query("select sid from log where action like '%$k' order by id desc limit 1")->[0] : 0;
+%		my $sid = $args{show_sid} ? $C->query("select sid from log where action like '%$fp' order by id desc limit 1")->[0] : 0;
 %		$notes{$tag} ||= $C->query("select notes from pt_tags where tag='$k' limit 1")->[0] || '';
 %		# XXX $notes{$tag} ||= $C->query("select notes from pt_tags where tag='$tag'")->[0] || '';
 		<tr>
