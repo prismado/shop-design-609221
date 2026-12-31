@@ -16,7 +16,11 @@
 </%init>
 <div class="portlet-body">
 
-	<h2>Argon2 Hash Login <span class="fs--13">SID <% $perm->{sid} %> &ndash; UUID <code><% $r_uuid->{uuid} %></code></span></h2>
+	<h2>Argon2 Hash Login
+		<span class="fs--13">
+			<a href="/debug-610200/">SID <% $perm->{sid} %></a> &ndash; UUID <code><% $r_uuid->{uuid} %></code>
+		</span>
+	</h2>
 	<p class="mt-3 mb-4">
 		app_secret: "<% substr($C->{CONFIG}->{app_secret}, 0, 3) %>..." &rarr;
 			<a href="/adx/special_keys.html?area=app">Edit</a>
