@@ -13,7 +13,8 @@
 	my $debug = $C->getSessData('debug') || 0;
 	my $perm  = $C->get_user_perm();
 	my $appenv= $C->get_safe_property('SHOP_CONFIG_ENV', 'sys');
-	my $uuid  = $C->get_uuid();
+	my $uuid  = $C->get_uuid(required_sid => 1);
+	# XXX my $uuid  = $C->get_uuid();
 	my $s_tok = $C->md5_secret('pt_tags');
 
 	if ($bAdd) {
