@@ -1,0 +1,72 @@
+<%init>
+	use utf8;
+	my %args = $m->caller_args(0);
+
+	my $C     = $args{C};
+	my $debug = $args{debug};
+	my $perm  = $args{perm};
+	my $ptag  = $args{ptag};
+	my $tag_notes = $args{tag_notes};
+
+	my $sth = $C->{dbh}->prepare(qq~
+		select	order_id, created_at, xval
+		from	orders_status
+		where	status_id=220 AND xval LIKE 'N310260-58: P-Tag $ptag%'
+		order	by id desc
+		limit	500
+	~);
+	   $sth->execute();
+
+	my $res;
+
+	my $ts1             = $C->now(1, - 77*60);
+	my $check_ts_func_1 = $C->age_of_timestamp_min($ts1);
+	my $check_res_1     = $C->{_msg};
+</%init>
+<div class="portlet-header border-bottom">
+	<span><% $sth->rows() %> Conversion-Ereignisse</span>
+</div>
+
+<style>
+	.two-columns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+	}
+
+	.two-columns p { column-count: 2; column-gap: 80px; }
+</style>
+
+<div class="portlet-body">
+	<p style="font-size:75%;">Die aufgeführten Conversions sind möglicherweise nicht vollständig, wenn URL-Patterns durch den Werbetreibenden eingeschränkt oder abgeschnitten werden oder wenn Benutzer ihre Einwilligung zur Datenverarbeitung (Consent) verweigern.</p>
+
+	<p><code style="font-size:125%;"><% $ptag %></code> &ndash; <% $tag_notes %></p>
+
+	<table class="table">
+%	while(my $r = $sth->fetch()) {
+%		my ($order_id, $created, $xval) = @{$r};
+%		my $amount = $C->query("select amount_incl_vat from orders where id=$order_id")->[0];
+		<tr>
+			<td><% $C->trans_date_short_nt($created) %></td>
+			<td nowrap><a href="/adm_order.html?id=<% $order_id %>">O-ID <% $order_id %></a></td>
+			<td><% $xval %></td>
+			<td class="font-weight-bold"><% sprintf('%.2f', $amount) %></td>
+		</tr>
+%	}
+	</table>
+
+<%doc>
+	<ol class="two-columns" stylx="display:flex !important">
+		<li>eins - <% $C->trans_date($ts1) %> &rarr; vor <% $check_ts_func_1 %> min<br><small><% $check_res_1 %></small></li>
+		<li>zwei - <% $C->trans_date($ts2) %> &rarr; vor <% $check_ts_func_2 %> min<br><small><% $check_res_2 %></small></li>
+		<li>drei / 1976 &rarr; <% $C->age_of_timestamp_min('1976-01-01 00:00:00') %> min</li>
+		<li>vier</li>
+	</ol>
+</%doc>
+
+<%doc>
+XXX:
+/XXX
+</%doc>
+
+</div>
