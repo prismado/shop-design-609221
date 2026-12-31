@@ -76,7 +76,8 @@
 %	   $st2->execute();
 %	while(my $r = $st2->fetch()) {
 %		my ($id, $k, $ts, $val) = @{$r};
-		ID <% $id %>: <% $C->trans_date_very_short($ts) %> &ndash; <% $k %> = <% $val %><br>
+		<a href="/adm_db_edit?wcl=id%3D<% $id %>&table=work"><% $C->trans_date_very_short($ts) %></a> &ndash;
+			<% $k %> = <% $val %><br>
 %	}
 
 	<pre class="line-numbers mt-6" data-start="10"><code 
