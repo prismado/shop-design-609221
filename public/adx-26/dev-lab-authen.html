@@ -23,7 +23,8 @@
 
 	if ($bSubmit) {
 		# my ($rc, $msg) = $C->authen2(user => $cgi_{user}, pass => $cgi_{pass});
-		$C->create_toast_note(body=>qq~User $cgi_{user}<br>tbd~,
+		$C->create_toast_note(
+			body  => qq~User "$cgi_{user}"<br>tbd~,
 			width => '500px',
 			title => 'Auth Test',
 			delay => 7000
