@@ -51,7 +51,7 @@
 %					where service like 'auth%' AND uid=$perm->{uid} ORDER by id DESC LIMIT 99~);
 %	   $sth->execute();
 
-	<h4>Log</h4>
+	<h4>Log <span class="fs--12">(UID <% $perm->{uid} %>)</span></h4>
 	<table class="mt-3">
 %	while(my $r = $sth->fetch()) {
 %		my ($id, $src, $imp, $sid, $mod, $serv, $action, $ts, $rc) = @{$r};
