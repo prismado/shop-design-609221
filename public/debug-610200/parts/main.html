@@ -6,6 +6,7 @@
 	my $perm = $args{perm};
 	my $C    = $args{C};
 	my $A    = $args{A};
+	my $cookie_consent = $args{cookie_consent};
 
 	my $sid = $C->getSID();
 
@@ -70,6 +71,10 @@
 %				$memo{$key} = 1;
 %			}
 			</table>
+
+%			foreach (sort keys %$cookie_consent) {
+				XX <% $_ %> = <% $cookie_consent->{$_} %><br>
+%			}
 		</div>
 
 	</div>
