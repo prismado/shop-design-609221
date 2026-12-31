@@ -84,7 +84,8 @@
 
 	<h5 class="mt-2 fs--16">Check Tracking Tags</h5>
 %	foreach my $d (@{$check_t->{tags}}) {
-		<% $C->trans_date_very_short($d->{ts}) %> &ndash; ID <% $d->{id} %> &rarr; <b><% $d->{tag} %></b><br>
+		<% $C->trans_date_very_short($d->{ts}) %> &ndash; ID <% $d->{id} %> &rarr;
+			Tag: <b><% $d->{tag} %> = <% $d->{val} %></b><br>
 %	}
 
 	<pre class="line-numbers mt-6" data-start="10"><code 
