@@ -9,6 +9,7 @@
 	my $debug      = $args{debug};
 	my $perm       = $args{perm};
 	my $r_uuid     = $args{r_uuid};
+	my $check_t    = $args{check_t};
 	my $cgi        = $args{cgi};
 	my $dev_host   = $args{host_env_prim} eq 'yes' ? 1 : 0;
 
@@ -79,6 +80,10 @@
 %		my ($id, $k, $ts, $val) = @{$r};
 		<a href="/adm_db_edit?wcl=id%3D<% $id %>&table=work"><% $C->trans_date_very_short($ts) %></a> &ndash;
 			<tt><% $k %></tt> = <code><% $val %></code><br>
+%	}
+
+%	foreach my $d (@{$check_t->{tags}}) {
+		<% $d->{ts} %>: ID <% $d->{id} %> &rarr; <b><% $d->{tag} %></b><br>
 %	}
 
 	<pre class="line-numbers mt-6" data-start="10"><code 
