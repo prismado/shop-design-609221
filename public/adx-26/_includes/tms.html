@@ -28,7 +28,7 @@
 	my $wcl2 = $q ? ('AND xval IN (' . (join ', ', @filtered_pt_tags) . ')' ) : '';
 
 	my $sth = $C->{dbh}->prepare(qq~
-		select	id, SUBSTR(k, 11, 32), xval, tstamp
+		select	id, SUBSTR(k, 44, 31), xval, tstamp
 		from 	work 
 		where 	(k like 'track\_tag\_%' AND k NOT LIKE 'track\_tag\_%\_sid\_%') $wcl2
 		order 	by id desc 
@@ -143,12 +143,14 @@ XXX:
 %	while(my $r = $sth->fetch()) {
 %		my ($id, $k, $tag, $ts) = @{$r};
 %		my $sid = $args{show_sid} ? $C->query("select sid from log where action like '%$k' order by id desc limit 1")->[0] : 0;
-%		$notes{$tag} ||= $C->query("select notes from pt_tags where tag='$tag'")->[0] || '';
+%		$notes{$tag} ||= $C->query("select notes from pt_tags where tag='$k' limit 1")->[0] || '';
+%		# XXX $notes{$tag} ||= $C->query("select notes from pt_tags where tag='$tag'")->[0] || '';
 		<tr>
 		<td nowrap><% $C->trans_date_short($ts) %></td>
 		<td nowrap>
 			<a class="float-end" href="/adm_db_edit.html?table=work&wcl=id%3D<% $id %>"><i class="fi fi-pencil"></i></a>
-			<b><% $tag %></b>
+			<b><% $k %></b>
+% # XXX			<b><% $tag %></b>
 		</td>
 		<td><% $notes{$tag} %></td>
 		<td style="padding-left:45px"><% $k %>
