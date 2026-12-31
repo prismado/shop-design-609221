@@ -21,6 +21,7 @@
 	my $perm   = $C->get_user_perm();
 	my $appenv = $C->get_safe_property('SHOP_CONFIG_ENV', 'sys');
 	my $r_uuid = $C->get_uuid(required_sid => 1);
+	my $check_t=$C->check_tag_tracking(required_sid => 1);
 
 	if ($bSubmit) {
 		# my ($rc, $msg) = $C->authen2(user => $cgi_{user}, pass => $cgi_{pass});
@@ -92,8 +93,9 @@
 					<div class="col-12 mb-3">
 						<div class="portlet">
 							<& _includes/dev-lab-authen.html, C=>$C, A=>$A, perm=>$perm, cgi=>\%cgi_,
-								r_uuid => $r_uuid,
-								debug=>$debug &>
+								r_uuid  => $r_uuid,
+								check_t => $check_t,
+								debug   => $debug &>
 						</div>
 					</div>
 				</div>
