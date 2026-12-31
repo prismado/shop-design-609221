@@ -21,12 +21,14 @@
 	my $perm   = $C->get_user_perm();
 	my $appenv = $C->get_safe_property('SHOP_CONFIG_ENV', 'sys');
 	my $r_uuid = $C->get_uuid(required_sid => 1);
-	my $check_t=$C->check_tag_tracking(required_sid => 1);
+	my $check_t= $C->check_tag_tracking(required_sid => 1);
 
 	if ($bSubmit) {
 		# my ($rc, $msg) = $C->authen2(user => $cgi_{user}, pass => $cgi_{pass});
 		$C->log(service => 'auth-test', msg => "UUID: <code>$r_uuid->{uuid2}</code>");
-		$C->start_tag_tracking(tag => $perm->{sid});
+
+		$C->start_tag_tracking(tag => "sid_$perm->{sid}");
+
 		$C->create_toast_note(
 			body  => qq~User "$cgi_{user}"<br>tbd~,
 			width => '500px',
