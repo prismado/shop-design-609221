@@ -122,7 +122,8 @@
 %		# -- Letzter Step: payment
 %		if ($age_min > 60) {
 			<a href="/account"><% $C->txt('account', $lang) %></a> &rsaquo;
-			<a href="/account/orders"><% $C->lbl('your_orders', $lang) %></a> &rsaquo; Order-ID <% $order_id %><br>
+			<a href="/account/orders"><% $C->lbl('your_orders', $lang) %></a> &rsaquo;
+			<% $C->txt('mail_note_order_nr', $lang) %> <% $order_id %><br>
 %		}
 %		else {
 			<& ../partials/inc_shopping_progress.html, step => 'completed', C => $C &>
