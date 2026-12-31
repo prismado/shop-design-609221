@@ -25,6 +25,10 @@
 	my @path_elems = split /\//, $this;
 	my $home       = $#path_elems ? '..' : '.';
 
+	if ($track_tag) {
+		$C->start_tag_tracking(tag => $track_tag);
+	}
+
 	my $modal_edit_promo;
 	if ($perm->{is_admin}) {
 		$modal_edit_promo = $C->slurp_file_unicode('/opt/lib/templates/modal_adm_edit_teaser.html');
