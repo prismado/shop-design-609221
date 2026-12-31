@@ -91,7 +91,7 @@
 			class="badge badge-pill badge-indigo fs--15"><% $d->{tag} %></span></a></td>
 		<td class="prism-limit-len-300"><% $d->{notes} %></td>
 		<td nowrap><% $C->trans_date_short($d->{ts}) %></td>
-		<td class="text-center"><% $C->get_workval("ptag_$d->{tag}_count")+0 %>
+		<td class="text-center"><a href="/adx/tms-report?id=<% $d->{id} %>"><% $C->get_workval("ptag_$d->{tag}_count")+0 %></a>
 %			if ($perm->{is_devel}) {
 				<a href="/adm_db_edit.html?table=work&wcl=`k`=%27ptag_<% $d->{tag} %>_count%27"><i class="fi fi-pencil"></i></a>
 %			}
