@@ -74,7 +74,7 @@
 	</table>
 
 %	my $st2 = $C->{dbh}->prepare(qq~SELECT id, k, tstamp, xval FROM work
-%					where k like 'track_tag_%' ORDER by id DESC LIMIT 25~);
+%					where k like 'track_tag_$r_uuid->{uuid2}%' ORDER by id DESC LIMIT 25~);
 %	   $st2->execute();
 %	while(my $r = $st2->fetch()) {
 %		my ($id, $k, $ts, $val) = @{$r};
