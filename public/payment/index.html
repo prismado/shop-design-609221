@@ -62,6 +62,14 @@
 		~)->[0];
 		push(@msgs, "Fehler $data{order_id} beim Erstellen der Bestellung. $reason");
 	}
+	else {
+		my $check_tag = $C->check_tag_tracking(required_sid => 1);
+		foreach my $t (@{ $check_tag->{tags} }) {
+			my $tag_note = $C->query("select notes from pt_tags where tag='$t->{tag}' limit 1")->[0] || "* $t->{tag} *";
+			$A->set_order_status($data{order_id}, 220,
+				"N310260-58: P-Tag $t->{tag} [ $tag_note ] - " . $C->trans_date_short_nt($t->{ts}), 'payment');
+		}
+	}
 
 	$C->saveSessData('order_id', $data{order_id}) if $data{order_id} > 0;
 	$C->saveSessData('terms_accepted', 1);
