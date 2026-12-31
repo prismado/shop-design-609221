@@ -120,8 +120,11 @@
 
 	<div class="mb-8">
 %		# -- Letzter Step: payment
-%		if ($age_min < 60) {
-		<& ../partials/inc_shopping_progress.html, step => 'completed', C => $C &>
+%		if ($age_min > 60) {
+			<% $C->txt('account', $lang) %><br>
+%		}
+%		else {
+			<& ../partials/inc_shopping_progress.html, step => 'completed', C => $C &>
 %		}
 	</div>
 
