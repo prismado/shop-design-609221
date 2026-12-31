@@ -57,7 +57,7 @@
 			</p>
 
 			<h4 class="font-semibold">Session &middot; SID <% $sid %></h4>
-			<table class="mt-2">
+			<table class="mt-2 mb-3">
 %			while(my $r = $sth->fetch()) {
 %				my ($id, $key, $val, $ts) = @{$r};
 %				next if $memo{$key};
@@ -73,7 +73,7 @@
 			</table>
 
 %			foreach (sort keys %$cookie_consent) {
-				XX <% $_ %> = <% $cookie_consent->{$_} %><br>
+				[cookie_consent] &ndash; <b><% $_ %></b> = <% $cookie_consent->{$_} %><br>
 %			}
 		</div>
 
