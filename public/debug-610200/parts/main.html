@@ -55,11 +55,12 @@
 %				}
 			</p>
 
-			<table>
+			<h4>Session</h4>
+			<table class="mt-2">
 %			while(my $r = $sth->fetch()) {
 %				my ($id, $key, $val, $ts) = @{$r};
 %				next if $memo{$key};
-				<tr clasx="fs--12">
+				<tr>
 					<td><a href="/adm_db_edit?wcl=id%3D<% $id %>&table=session">E</a></td>
 					<td class="pl-3"><% $C->trans_date_very_short($ts) %></td>
 					<td class="pl-3"><b><% $key %></b></td>
