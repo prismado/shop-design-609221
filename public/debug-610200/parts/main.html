@@ -61,7 +61,7 @@
 %				next if $memo{$key};
 				<tr clasx="fs--12">
 					<td><a href="/adm_db_edit?wcl=id%3D<% $id %>&table=session">E</a></td>
-					<td class="pl-3"><% $C->trans_date_short($ts) %></td>
+					<td class="pl-3"><% $C->trans_date_very_short($ts) %></td>
 					<td class="pl-3"><b><% $key %></b></td>
 					<td class="pl-3"><tt class="text-red-800"><% $val %></tt></td>
 					<td>&rarr; <a class="text-red-800" href="./?delSessKey=<% $key %>"><i>X</i></a></td>
