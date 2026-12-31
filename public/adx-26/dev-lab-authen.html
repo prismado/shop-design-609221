@@ -19,6 +19,7 @@
 	# $cgi_{user}       ||= 'ssg';
 
 	my $perm = $C->get_user_perm();
+	my $appenv = $C->get_safe_property('SHOP_CONFIG_ENV', 'sys');
 
 	if ($bSubmit) {
 		# my ($rc, $msg) = $C->authen2(user => $cgi_{user}, pass => $cgi_{pass});
@@ -66,7 +67,7 @@
 		<div id="wrapper_content" class="d-flex flex-fill">
 			<aside id="aside-main"
 				class="aside-start aside-secondary bg-gradient-light shadow-xs font-weight-light aside-hide-xs d-flex flex-column h-auto">
-				<& _includes/sidebar.html, perm=>$perm, C=>$C &>
+				<& _includes/sidebar.html, perm => $perm, appenv => $appenv, C => $C &>
 			</aside>
 
 			<div id="middle" class="flex-fill">
