@@ -21,7 +21,6 @@
 	my $perm   = $C->get_user_perm();
 	my $appenv = $C->get_safe_property('SHOP_CONFIG_ENV', 'sys');
 	my $r_uuid = $C->get_uuid(required_sid => 1);
-	my $check_t= $C->check_tag_tracking(required_sid => 1);
 
 	if ($bSubmit) {
 		# my ($rc, $msg) = $C->authen2(user => $cgi_{user}, pass => $cgi_{pass});
@@ -41,6 +40,8 @@
 		$C->set_cookie('onload_modal_shop', 0, '/adx', '-3d');
 		$m->redirect('dev-lab.html');
 	}
+
+	my $check_t = $C->check_tag_tracking(required_sid => 1);
 
 	my @breadcrumb = ();
 	push(@breadcrumb, ['Config Dev', 'config-dev.html']);
