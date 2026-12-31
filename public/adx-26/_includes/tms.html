@@ -147,7 +147,7 @@ XXX:
 %		$notes{$tag} ||= $C->query("select notes from pt_tags where tag='$k' limit 1")->[0] || '';
 %		# XXX $notes{$tag} ||= $C->query("select notes from pt_tags where tag='$tag'")->[0] || '';
 		<tr>
-		<td nowrap><% $C->trans_date_short($ts) %></td>
+		<td nowrap><% $C->trans_date_very_short($ts) %></td>
 		<td nowrap>
 			<a class="float-end" href="/adm_db_edit.html?table=work&wcl=id%3D<% $id %>"><i class="fi fi-pencil"></i></a>
 			<b><% $k %></b>
