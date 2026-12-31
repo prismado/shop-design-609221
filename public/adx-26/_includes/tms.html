@@ -30,7 +30,7 @@
 	my $sth = $C->{dbh}->prepare(qq~
 		select	id, SUBSTR(k, 11, 32), xval, tstamp
 		from 	work 
-		where 	k like 'track\_tag\_%' $wcl2
+		where 	(k like 'track\_tag\_%' AND k NOT LIKE 'track\_tag\_%\_sid\_%') $wcl2
 		order 	by id desc 
 		limit 	500
 	~);
