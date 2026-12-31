@@ -50,6 +50,11 @@
 
 	$m->redirect('/') unless $order_id;
 
+	if ($age_min < 4 && $order_id) {
+		my $conv_track_tag = $C->get_property('google_conv_tracking_tag', '_global', 'sys');
+		$A->set_order_status($order_id, 200, "Bestellung erfolgreich abgeschlossen (G-Conversion-Code $conv_track_tag)", 'order_detail');
+	}
+
 	my $conv_track_on = $C->get_property('google_conv_tracking_on', '_global', 'sys'); # -- 27Nov2026
 </%init>
 <!DOCTYPE html>
