@@ -83,7 +83,7 @@
 %	}
 
 %	foreach my $d (@{$check_t->{tags}}) {
-		<% $d->{ts} %>: ID <% $d->{id} %> &rarr; <b><% $d->{tag} %></b><br>
+		<% $C->trans_date_very_short($d->{ts}) %> &ndash; ID <% $d->{id} %> &rarr; <b><% $d->{tag} %></b><br>
 %	}
 
 	<pre class="line-numbers mt-6" data-start="10"><code 
