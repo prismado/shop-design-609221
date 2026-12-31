@@ -71,6 +71,14 @@
 %	}
 	</table>
 
+%	my $st2 = $C->{dbh}->prepare(qq~SELECT id, k, tstamp, xval FROM work
+%					where k like 'track%' ORDER by id DESC LIMIT 99~);
+%	   $st2->execute();
+%	while(my $r = $st2->fetch()) {
+%		my ($id, $k, $ts, $val) = @{$r};
+		XX <% $id %>: <% $ts %> &ndash; <% $k %> = <% $val %><br>
+%	}
+
 	<pre class="line-numbers mt-6" data-start="10"><code 
 		class="language-perl">my ($rc, $msg) = $C-&gt;authen2( ); # -- user / pass / action=stay</code></pre>
 
