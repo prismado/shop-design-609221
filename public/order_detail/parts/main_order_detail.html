@@ -121,7 +121,7 @@
 	<div class="mb-8">
 %		# -- Letzter Step: payment
 %		if ($age_min > 60) {
-			<a href="/account"><% $C->txt('account', $lang) %></a><br>
+			<a href="/account"><% $C->txt('account', $lang) %></a> &rsaquo; <a href="/account/orders">Bestellungen</a><br>
 %		}
 %		else {
 			<& ../partials/inc_shopping_progress.html, step => 'completed', C => $C &>
