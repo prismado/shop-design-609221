@@ -14,6 +14,10 @@
 
 	my $order_stmt = $A->get_order_statement(order_id => $order_id, add_vat => 1);
 
+	if ($order_stmt->{odat}->{_rc}) {
+		$m->out("<p class='mb-8'>Error $order_stmt->{odat}->{_rc}: $order_stmt->{odat}->{_msg}</p>");
+	}
+
 	my $order_history = {}; # -- 03Dec2026
 
 	if ($age_min / 60 > 12) {
