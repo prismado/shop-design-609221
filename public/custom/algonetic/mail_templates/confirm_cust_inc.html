@@ -77,6 +77,8 @@
 	my $shipping_net = $odat->{shipping_amount} / (1 + $odat->{vat_rate} / 100);
 	my $shipping_tax = $odat->{shipping_amount} - $shipping_net;
 
+	my $proto = $C->{CONFIG}->{HTTP_HOST} eq 'localhost' ? 'http' : 'https'; # -- 01Jan2027
+
 	my $tax_amount = $C->query("SELECT xval+0 FROM orders_details where order_id=$s{order_id} and xkey='vat_amount'")->[0];
 </%init>
 <!-- ============================== Confirmation Customer Start ============================== -->
@@ -100,7 +102,7 @@
 <body style="font-family:Roboto,Calibri,Arial">
 
 	<img style="margin-top:0px; margin-bottom:15px" width="180" XXheight="62"
-		src="https://<% $C->{CONFIG}->{HTTP_HOST} %>/images/logo_mailtemplate_<% $logo_src %>.png">
+		src="<% $proto %>://<% $C->{CONFIG}->{HTTP_HOST} %>/images/logo_mailtemplate_<% $logo_src %>.png">
 
 <p style="margin-left:5px; font-size:0.95rem">
 %	if ($odat->{gender} == 2) {
