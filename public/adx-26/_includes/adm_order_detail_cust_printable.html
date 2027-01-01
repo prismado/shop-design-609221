@@ -90,6 +90,8 @@
 %	}
 % }
 
+<%doc>
+XXX:
 <small>Liefer-Datum: <%$order_dat->{delivery_date}%><br><br></small>
 
 <form>
@@ -112,14 +114,11 @@
 	</big>
 		&ndash; (<% $args{cust_email} %>)
 </p>
+/XXX
+</%doc>
 
-% if ($C->is_devel()) {
-	<br>
-	[ <a href="adm_order_detail_cust.html?id=<% $id %>&debug=1">Send with version</a> ]
-	&mdash; amount_incl_vat = <%$order_dat->{amount_incl_vat}%><br><br>
-
-	<a style='color:maroon; font-weight:bold' href='admix.html?func=orders&id=<% $id %>'>Del</a> ...
-% }
+% # XXX if ($C->is_devel()) {
+% # XXX }
 <%doc>
 	Algo-23 / Algo-26
 
