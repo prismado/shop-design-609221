@@ -1,0 +1,1660 @@
+Return-Path: <info@mail.my.mediamarkt.ch>
+Delivered-To: reto@eszh.ch
+Received: from con2.luckywork.net ([fd4d:6169:6c63:6f77::11])
+	by b5ebaf48c7ba with LMTP
+	id miwDD8dnNmsKOwAAQJ2Isg
+	(envelope-from <info@mail.my.mediamarkt.ch>)
+	for <reto@eszh.ch>; Thu, 31 Dec 2026 15:33:43 +0100
+X-Original-To: mediamarkt@algonetic.ch
+Received: from omp.mail-my-mediamarkt-ch.oraclersys.com (omp.mail-my-mediamarkt-ch.oraclersys.com [140.86.230.209])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by con2.luckywork.net (Postcow) with ESMTPS id D9350E28967
+	for <mediamarkt@algonetic.ch>; Thu, 31 Dec 2026 15:33:36 +0100 (CET)
+Authentication-Results: con2.luckywork.net;
+	dkim=pass header.d=mail.my.mediamarkt.ch header.s=mediasatu005-20230811 header.b=mS0rb2a2;
+	spf=pass (con2.luckywork.net: domain of info@mail.my.mediamarkt.ch designates 140.86.230.209 as permitted sender) smtp.mailfrom=info@mail.my.mediamarkt.ch;
+	dmarc=pass (policy=reject) header.from=mail.my.mediamarkt.ch
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=algonetic.ch;
+	s=dkim; t=1798727622; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:list-unsubscribe:
+	 list-unsubscribe-post:dkim-signature;
+	bh=9GjLDWsALhhTymLyiAoUcReee0+u1hw0LxkjBJIKhIY=;
+	b=rrpg+CT2gHXbKtNwpcu90+f5NlGyNnWG+95Fb5FEqNVlwuQh6fZwwBc0rxAJqPkJlC+F9K
+	weYIYJV6MqHaZHppmm2MtN9u5aQ3EYmQeMRyFhQviZ46D/jul7c8br7e+faGpo4gMPiBVS
+	ssMqEAd1LmiqG7J7q6eVh0uuvgVZIWo=
+ARC-Authentication-Results: i=1;
+	con2.luckywork.net;
+	dkim=pass header.d=mail.my.mediamarkt.ch header.s=mediasatu005-20230811 header.b=mS0rb2a2;
+	spf=pass (con2.luckywork.net: domain of info@mail.my.mediamarkt.ch designates 140.86.230.209 as permitted sender) smtp.mailfrom=info@mail.my.mediamarkt.ch;
+	dmarc=pass (policy=reject) header.from=mail.my.mediamarkt.ch
+ARC-Seal: i=1; s=dkim; d=algonetic.ch; t=1798727622; a=rsa-sha256;
+	cv=none;
+	b=jAc4bre/J0hcB3p58dhdRolVIr/XDrJC2M+JQxs0sJDdG8nAlbLsZLn1EBS9gC4qbzf7gd
+	I2u1Qad/AlOwPqu4w0Vod/fd7+eKlRdNeEt6f9Z0aJ611ehSiy93d5yjaWrxcsugvbw7MA
+	7oroJ8Kww7+hRhS5JSGF9zQbcnGIJl8=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=mediasatu005-20230811;
+ d=mail.my.mediamarkt.ch;
+ h=MIME-Version:Content-Type:Content-Transfer-Encoding:Date:To:From:Reply-To:
+ Subject:List-Unsubscribe:List-Unsubscribe-Post:Message-ID;
+ i=info@mail.my.mediamarkt.ch;
+ bh=9GjLDWsALhhTymLyiAoUcReee0+u1hw0LxkjBJIKhIY=;
+ b=mS0rb2a2idV71h8T2EXtOQZmUwmgnVr59+bIKLgNy72s5EE/e+MaZrcqbQuWGeNVh57Vlq00Rodo
+   tJo1FC0P5sF5VR3QaKw0TKMis3AdF16w4VtC+XQbrxgd1BcXbaDXVgePkXC4xVnS2XlvT0afvGUG
+   j67Gci1TOr6B5MthG0mxLTrz/1moAW6T5tdA7tA44ZZdp3IkOe4gPY3TaGW4O9OKjWDEQxoBazCb
+   k05Rqgqi2kTWSYj3pqGQPcPXydYrAYrXPwR6EXRJQJSgSXQAH9haKmT1FqKeCAr7xuQa9Y4OqfQJ
+   sVYvpN6w10jEXS6NhBpRfn6wNCCv47IhwIc36A==
+MIME-Version: 1.0
+Content-Type: text/html;
+	charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 31 Dec 2026 14:33:29 +0000
+To: mediamarkt@algonetic.ch
+From: =?UTF-8?B?TWVkaWFNYXJrdCBTY2h3ZWl6?= <info@mail.my.mediamarkt.ch>
+Reply-To: =?UTF-8?B?TWVkaWFNYXJrdCBTY2h3ZWl6?= <reply@mail.my.mediamarkt.ch>
+Subject: =?UTF-8?B?TWl0IGVpbmVtIEtsaWNrIHp1csO8Y2sgenVtIFdhcmVua29yYg==?=
+Feedback-ID: 81866:1048608:oraclersys
+List-Unsubscribe: <mailto:unsubscribe-CQjkPkSSRQG5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzb@imh.rsys110.origin.responsys.ocs.oraclecloud.com?subject=List-Unsubscribe>, <https://service-mail.my.mediamarkt.ch/pub/optout/UnsubscribeOneStepConfirmAction?YES=true&_ri_=X0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzb&_ei_=EUlaGGF4SNMvxFF7KucKuWMsM6egSl4xTt9AlBht_2I9-xzQ_F8McWV_zYfXhURmzQ2ULHRwY0VliHoFkvwQ2Xwmvy3REsG_LMnzJe_iAYTamI8MumXSbvI0qVcs8AozBxmqfy8a4WUU5H_x55N9_TXwRjgLZp59W1oXMl2R3azyneCRelKroGWn30&_di_=hoju2dm6scrcolgoh3cp6rjktf0q0o2kglusovp17qlm6bmp73c0.>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-sgxh1: uLKpHuHjslxHtnhgLlpJQJo
+X-rext: 8.rsys110.EYpls8e1SnZ4_e8Hp-wJ8gvgx4m2ZUfWnpuqTPhRRVd0vJ2LgXNeCk3dDpNq
+X-cid: mediasatu005.4289368
+X-ei: EZ2NrRe2txYAVpldx4qtKnf4036Y8y88q6GKl0uFhDW9Z37fG3ky7l5Rl4XRKt1YQy75Tv5CSOwjS2F0z7XafIcEi3abBshj2uYX9HWAlg
+Message-ID: <0.1.D.3.1DD9933E786B13E.0@omp.mail-my-mediamarkt-ch.oraclersys.com>
+X-Last-TLS-Session-Version: TLSv1.3
+X-Rspamd-Queue-Id: D9350E28967
+X-Spamd-Result: default: False [0.95 / 15.00];
+	REPLYTO_EXCESS_BASE64(1.50)[];
+	FROM_EXCESS_BASE64(1.50)[];
+	RBL_SENDERSCORE_REPUT_9(-1.00)[140.86.230.209:from];
+	DMARC_POLICY_ALLOW(-0.50)[mail.my.mediamarkt.ch,reject];
+	IP_REPUTATION_HAM(-0.48)[asn: 31898(-0.13), country: US(-0.01), ip: 140.86.230.209(-0.34)];
+	R_DKIM_ALLOW(-0.20)[mail.my.mediamarkt.ch:s=mediasatu005-20230811];
+	R_SPF_ALLOW(-0.20)[+ip4:140.86.230.209];
+	MIME_HTML_ONLY(0.20)[];
+	ZERO_FONT(0.10)[1];
+	MANY_INVISIBLE_PARTS(0.05)[1];
+	HAS_LIST_UNSUB(-0.01)[];
+	MX_GOOD(-0.01)[];
+	BAYES_HAM(-0.00)[11.67%];
+	RCVD_IN_DNSWL_NONE(0.00)[140.86.230.209:from];
+	RCPT_COUNT_ONE(0.00)[1];
+	MIME_TRACE(0.00)[0:~];
+	RCPT_MAILCOW_DOMAIN(0.00)[algonetic.ch];
+	ARC_SIGNED(0.00)[algonetic.ch:s=dkim:i=1];
+	BCC(0.00)[];
+	ARC_NA(0.00)[];
+	REPLYTO_DN_EQ_FROM_DN(0.00)[];
+	REPLYTO_DOM_EQ_FROM_DOM(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	ASN(0.00)[asn:31898, ipnet:140.86.230.0/24, country:US];
+	RCVD_COUNT_ZERO(0.00)[0];
+	TO_DN_NONE(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	REPLYTO_DOM_NEQ_TO_DOM(0.00)[];
+	RBL_NIXSPAM_FAIL(0.00)[140.86.230.209:server fail];
+	HAS_REPLYTO(0.00)[reply@mail.my.mediamarkt.ch];
+	DKIM_TRACE(0.00)[mail.my.mediamarkt.ch:+];
+	FROM_HAS_DN(0.00)[]
+
+<=21DOCTYPE html PUBLIC =22-//W3C//DTD XHTML 1=2E0 Transitional//EN=22 =22h=
+ttp://www=2Ew3=2Eorg/TR/xhtml1/DTD/xhtml1-transitional=2Edtd=22><html style=
+=3D=22opacity: 1;=22 xmlns=3D=22http://www=2Ew3=2Eorg/1999/xhtml=22 xmlns:o=
+=3D=22urn:schemas-microsoft-com:office:office=22 xmlns:v=3D=22urn:schemas-m=
+icrosoft-com:vml=22>
+<head>
+    <meta http-equiv=3D=22Content-Type=22 content=3D=22text/html; charset=
+=3Dutf-8=22>
+    <meta content=3D=22width=3Ddevice-width, initial-scale=3D1, maximum-sca=
+le=3D1=22 name=3D=22viewport=22>
+    <meta content=3D=22telephone=3Dno=22 name=3D=22format-detection=22>
+    <meta content=3D=22date=3Dno=22 name=3D=22format-detection=22>
+    <meta content=3D=22address=3Dno=22 name=3D=22format-detection=22>
+    <meta content=3D=22email=3Dno=22 name=3D=22format-detection=22>
+    <title>MediaMarkt</title>
+<html>
+<head> <title>Untitled</title></head>
+<body>
+</body>
+</html>
+<=21-- Gmail app supported styles: start -->
+    <style type=3D=22text/css=22>
+        /*FIXES AND UNIVERSAL*/
+        a=5Bhref=5E=3D=22x-apple-data-detectors=22=5D=7B
+            color:inherit =21important;
+            text-decoration:inherit =21important;
+        =7D
+       =20
+        a=7B
+            color:=23006A4D;
+        =7D
+        =2EReadMsgBody=7Bwidth:100%;=7D
+        =2EExternalClass=7Bwidth:100%;=7D
+        =2EExternalClass *=7Bline-height:100%;=7D
+       =20
+        html =7B
+            box-sizing: border-box;
+            -webkit-transform: translateZ(0);
+            -webkit-perspective: 1000;
+            -webkit-backface-visibility: hidden;
+            -moz-backface-visibility:hidden;
+            -ms-backface-visibility:hidden;
+        =7D
+        body=7B
+            margin:0;
+            -webkit-text-size-adjust:none;
+            -webkit-text-size-adjust:none;
+            -ms-text-size-adjust:none;
+            -webkit-animation:bugfix infinite 1s;
+        =7D
+       =20
+        * =7Bbox-sizing:unset;=7D
+    </style>
+    <style>
+        /*MOBILE*/
+        =40media only screen and (max-width:480px) =7B
+            =2Em_h=7Bdisplay:none =21important;=7D
+            =2Em_d_b=7Bdisplay:block =21important;=7D
+           =20
+            =2Em_bsbb=7Bbox-sizing:border-box =21important;=7D
+           =20
+            =2Em_mhunset=7Bmax-height:unset =21important;=7D
+           =20
+            =2Em_wauto=7Bwidth:auto =21important;=7D
+            =2Em_w33pc=7Bwidth:33% =21important;=7D
+            =2Em_w50pc=7Bwidth:50% =21important;=7D
+            =2Em_w100pc=7Bwidth:100% =21important;=7D
+            =2Em_w100pc-30=7Bwidth:calc(100% - 30px) =21important;=7D
+            =2Em_w100pc-40=7Bwidth:calc(100% - 40px) =21important;=7D
+            =2Em_w100pc-100=7Bwidth:calc(100% - 100px) =21important;=7D
+            =2Em_w70=7Bwidth:70px =21important;=7D
+            =2Em_w11=7Bwidth:11px =21important;=7D
+            =2Em_w100=7Bwidth:100px =21important;=7D
+            =2Em_w130=7Bwidth:130px =21important;=7D
+           =20
+            =2Em_hauto=7Bheight:auto =21important;=7D
+            =2Em_h8=7Bheight:8px =21important;=7D
+            =2Em_h11=7Bheight:11px =21important;=7D
+            =2Em_h15=7Bheight:15px =21important;=7D
+            =2Em_h72=7Bheight:72px =21important;=7D
+            =2Em_h100=7Bheight:100px =21important;=7D
+           =20
+            =2Em_mauto=7Bmargin:auto =21important;=7D
+            =2Em_mr10=7Bmargin-right:10px =21important;=7D
+            =2Em_mt16=7Bmargin-top:16px =21important;=7D
+            =2Em_mt24=7Bmargin-top:24px =21important;=7D
+           =20
+            =2Em_p0=7Bpadding:0 =21important;=7D
+            =2Em_p0_20=7Bpadding:0 20px =21important;=7D
+            =2Em_p0_32=7Bpadding:0 32px =21important;=7D
+            =2Em_p8_24=7Bpadding:8px 24px =21important;=7D
+            =2Em_p8=7Bpadding:8px =21important;=7D
+            =2Em_p32=7Bpadding:32px =21important;=7D
+            =2Em_p32_24=7Bpadding:32px 24px =21important;=7D
+            =2Em_p9_30=7Bpadding:9px 30px =21important;=7D
+            =2Em_p20_0=7Bpadding:20px 0 =21important;=7D
+            =2Em_p20=7Bpadding:20px =21important=7D
+            =2Em_pb0=7Bpadding-bottom:0px =21important=7D
+            =2Em_pb20=7Bpadding-bottom:20px =21important=7D
+            =2Em_pb30=7Bpadding-bottom:30px =21important=7D
+            =2Em_pb32=7Bpadding-bottom:32px =21important=7D
+            =2Em_pt0=7Bpadding-top:0px =21important=7D
+            =2Em_pt16=7Bpadding-top:16px =21important=7D
+            =2Em_pt20=7Bpadding-top:20px =21important=7D
+            =2Em_pt24=7Bpadding-top:24px =21important=7D
+            =2Em_pt28=7Bpadding-top:28px =21important=7D
+            =2Em_pt30=7Bpadding-top:30px =21important=7D
+            =2Em_pt45=7Bpadding-top:45px =21important=7D
+            =2Em_plr24=7Bpadding-left:24px =21important; padding-right:24px=
+ =21important;=7D
+            =2Em_pr16=7Bpadding-right:16px =21important;=7D
+            =2Em_pr50=7Bpadding-right:50px =21important;=7D
+           =20
+            =2Em_sharedFooter=7Bpadding:20px 0 4px 0 =21important=7D
+           =20
+            =2Em_tac=7Btext-align:center =21important;=7D
+            =2Em_tal=7Btext-align:left =21important;=7D
+            =2Em_tar=7Btext-align:right =21important;=7D
+            body=5Bdata-outlook-cycle=5D =2Em_tal=7Btext-align:left =21impo=
+rtant;=7D
+           =20
+            =2Em_fnone=7Bfloat:none =21important;=7D
+           =20
+            =2Em_nobg=7Bbackground:none =21important;=7D
+            =2Em_bgcontain=7Bbackground-size:contain =21important;=7D
+            =2Em_bgcover=7Bbackground-size:cover =21important; background-p=
+osition:center =21important;=7D
+            =2Em_bgw100pc=7Bbackground-size:100% auto =21important;=7D
+            =2Em_bgc117887=7Bbackground-color:=23117887 =21important;=7D
+           =20
+            =2Em_fs24=7Bfont-size:24px =21important; line-height:1=2E2em =
+=21important;=7D
+            =2Em_fs12=7Bfont-size:12px =21important; line-height:1=2E2em =
+=21important;=7D
+           =20
+            =2Em_bb1pxgrey=7Bborder-bottom:1px solid =23e1e1e1 =21important=
+;=7D
+            =2Em_bb1pxccc=7Bborder-bottom:1px solid =23cccccc =21important;=
+=7D
+            =2Em_br_lr0=7Bborder-left:0 =21important; border-right:0 =21imp=
+ortant;=7D
+            =2Em_bnone=7Bborder:none =21important;=7D
+           =20
+        =7D
+       =20
+        =40media only screen and (max-width:360px) =7B=7D
+       =20
+        =40-webkit-keyframes bugfix=7B
+            from=7B
+                padding:0;
+            =7D
+            to=7B
+                padding:0;
+            =7D
+        =7D
+       =20
+        =40media yahoo =7B
+            *=7B
+                -ms-overflow-y:hidden=21important;
+                -ms-overflow-x:hidden=21important;
+            =7D
+           =20
+            =2Ey_bsbb=7Bbox-sizing:border-box =21important;=7D
+        =7D
+       =20
+        /* Dark Mode text-over-image overrides */
+        =40media (prefers-color-scheme: dark) =7B
+            =2Ed_lightText=7Bcolor:=23fffffe =21important;=7D
+            =2Ed_darkText=7Bcolor:=23323233 =21important;=7D
+        =7D
+        /* hotmail dark mode*/
+        =5Bdata-ogsc=5D =2Ed_lightText=7Bcolor:=23fffffe =21important;=7D
+        =5Bdata-ogsc=5D =2Ed_darkText=7Bcolor:=23323233 =21important;=7D
+
+        =23MessageViewBody, =23MessageWebViewDiv=7B
+            width:calc(100% - 20px) =21important;
+            margin:0 auto =21important;
+        =7D
+    </style>
+    <=21--=5Bif gte mso 9=5D>
+    <style type=3D=22text/css=22>
+        v=5C:* =7B behavior: url(=23default=23VML); display:inline-block=7D
+        o=5C:* =7B behavior: url(=23default=23VML); =7D
+    </style>
+    <xml>
+        <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml>
+    <=21=5Bendif=5D-->
+    <=21--=5Bif gt mso 15=5D>
+    <style type=3D=22text/css=22 media=3D=22all=22>
+        /* Outlook 2016 Height/Pagebreak Fix */
+        table, tr, td =7Bborder-collapse: collapse;=7D
+        tr =7B font-size:0px; line-height:0px; border-collapse: collapse; =
+=7D
+		=2Em_tal=7Btext-align:left =21important;=7D
+    </style>
+    <=21=5Bendif=5D-->
+
+    <=21--=5Bif =21mso=5D><=21-- custom fonts -->
+    <=21--=5Bendif=5D--><=21----></head>
+   <body class=3D=22body=22><table cellpadding=3D=220=22 cellspacing=3D=220=
+=22 style=3D=22border: 0px; padding: 0px; margin: 0px; position: absolute; =
+display: none; float: left=22>
+<tr>
+<td height=3D=221=22 style=3D=22font-size: 1px; line-height: 1px; padding: =
+0px;=22>
+<img src=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/pub/as?_ri_=3DX0G=
+zc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL=
+8sUK9ivzbVXHkMX%3Dw&_ei_=3DEUlaGGF4SNMvxFF7KucKuWMsM6egSl4xTt9AlBht_2I9-xzQ=
+_F8McWV_zYfXhURmzQ2ULHRwY0VliHoFkvwQ2Xwmvy3REsG_LMnzJe_iAYTamI8MumXSbvI0qVc=
+s8AozBxmqfy8a4WUU5H_x55N9_TXwRjgLZp59W1oXMl2R3azyneCRelKroGWn30=2E&_di_=3Dl=
+a1buje7clvrcjhsiermd6qtpgpcgurmv461jrgsuhfh7eugdbig=22></img>
+</td>
+</tr>
+</table>
+
+      =20
+
+      <table cellspacing=3D=220=22 cellpadding=3D=220=22 border=3D=220=22 w=
+idth=3D=22100%=22 height=3D=22100%=22 class=3D=22gwfw=22>
+         <tr>
+            <td width=3D=22100%=22 align=3D=22center=22 valign=3D=22top=22>
+               <table cellspacing=3D=220=22 cellpadding=3D=220=22 border=3D=
+=220=22 width=3D=22100%=22>
+                =20
+                  <tr>
+                     <td align=3D=22center=22>
+                        <table cellspacing=3D=220=22 cellpadding=3D=220=22 =
+border=3D=220=22 width=3D=22490=22 class=3D=22ol490 fw=22>
+                           <tr>
+                              <td style=3D=22padding:0 5px;=22 class=3D=22i=
+ph=22>
+                                 <table cellspacing=3D=220=22 cellpadding=
+=3D=220=22 border=3D=220=22 width=3D=22480=22  class=3D=22ol480 fw=22>
+                                    <tr>
+                                       <td data-content-region-name=3D=2200=
+_H1_Preheader=22><=21-- Edit below this section=20
+    Edit above this section -->
+<table align=3D=22center=22 border=3D=220=22 cellpadding=3D=220=22 cellspac=
+ing=3D=220=22 class=3D=22m_h=22 style=3D=22margin:auto;=22 width=3D=22660=
+=22>
+  <tbody>
+    <tr>
+      <td style=3D=22font-size:0; line-height:0; display:none; mso-hide:all=
+; overflow:hidden; max-height:0;=22>Deine Artikel warten auf dich</td>
+    </tr>
+  </tbody>
+</table>
+
+</td>
+                                    </tr>
+                                     <tr>
+                                       <td data-content-region-name=3D=2200=
+_H2_Header=22>
+<table class=3D=22m_w100pc=22 border=3D=220=22 cellpadding=3D=220=22 cellsp=
+acing=3D=220=22 width=3D=22660=22 align=3D=22center=22 valign=3D=22top=22 s=
+tyle=3D=22margin:auto; width:660px;=22>
+<tr>
+<td valign=3D=22top=22 style=3D=22background-color:=23df1000; vertical-alig=
+n:top; font-size:0; line-height:0;=22>
+<=21--LOGO IMAGE-->
+<a href=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gz=
+c2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8=
+sUK9ivzbVXtpKX%3DSSSBTTC&_ei_=3DEVKsoMn7cW0Z96fFFNri6y4nKX_E5UTKVOsBMRzpBm9=
+mSDoC0lZorBVC-ZUGP_Of7kuRj5NoadcoMW5dkz6UM4Za0VRShdiMW5sPPuUDpjtZISiCUV-Bdf=
+3CNXlXvP9MQg_wzLT7Gmqris9UXotIrABASTQx6rk7nrUJ9F0bv1Rqusd5x4J1oJSaivxnVeCrR=
+xrGpPAmyDF1R0_txZDvJf9Oi-lkCT9NAgQJCZQxIMb5CEQAMksKkvQ8MpgMhlaoTKsU1LiZu1ZU=
+2jHnkZ0mPucBkgo0LFjhi78Mw_G9mCo1e6zp6ZZv5qAn=2E&_di_=3Dsj1httodi4dpn4rcglak=
+p30js429n6vfvpn5s8lupe7uf1dibnv0=22 style=3D=22border:0; text-decoration:no=
+ne;=22>
+<img class=3D=22m_h=22 src=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech=
+/assets/responsysimages/mediasatu005/contentlibrary/=21blocks/images/img-mm=
+-header-desktop-mymediamarkt=2Epng=22 width=3D=22660=22 height=3D=2260=22 s=
+tyle=3D=22border:0; width:660px; height:60px;=22>
+<=21--=5Bif =21mso=5D><=21-- mobile image -->
+<img class=3D=22m_d_b m_w100pc m_hauto=22 src=3D=22https://service-mail=2Em=
+y=2Emediamarkt=2Ech/assets/responsysimages/mediasatu005/contentlibrary/=21b=
+locks/images/img-mm-header-mobile-mymediamarkt=2Epng=22 alt=3D=22=22 width=
+=3D=22320=22 style=3D=22display:none; height:auto; width:100%;=22>
+<=21=5Bendif=5D--><=21---->
+<=21--=5Bif gte mso 15=5D><br />&nbsp;<=21=5Bendif=5D-->
+</a>
+</td>
+</tr>
+</table>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=2200=
+_H4_Headline=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=2200=
+_H6_Navigation=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                   <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock01=22 style=3D=22font-size:0; line-height:0;=22 style=3D=22font-size:0; =
+line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock02=22 style=3D=22font-size:0; line-height:0;=22 style=3D=22font-size:0; =
+line-height:0;=22><=21-- Edit below this section=20
+<html>
+<head> <title>Untitled</title></head>
+<body>
+</body>
+</html>
+    Edit above this section -->
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock03=22 style=3D=22font-size:0; line-height:0;=22><=21-- Edit below this s=
+ection=20
+    Edit above this section -->
+<table align=3D=22center=22 bgcolor=3D=22=23fffffe=22 border=3D=220=22 cell=
+padding=3D=220=22 cellspacing=3D=220=22 class=3D=22m_w100pc=22 height=3D=22=
+15=22 style=3D=22width:660px;=22 width=3D=22660=22>
+   <tbody>
+      <tr>
+         <td style=3D=22height:1px; font-size:1px; line-height:1px; padding=
+-top:14px; box-sizing:content-box;=22></td>
+      </tr>
+   </tbody>
+</table>
+
+<table align=3D=22center=22 border=3D=220=22 cellpadding=3D=220=22 cellspac=
+ing=3D=220=22 class=3D=22m_w100pc=22 style=3D=22margin:auto; width:660px;=
+=22 valign=3D=22top=22>
+   <tbody>
+      <tr>
+         <td class=3D=22m_plr24=22 style=3D=22padding:32px; mso-padding-alt=
+:28px 32px 32px 32px; border:1px solid =23cccccc;=22 valign=3D=22top=22>
+         <table border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=
+=22 style=3D=22margin:auto; width:100%;=22 valign=3D=22top=22>
+            <tbody>
+               <tr>
+                  <td class=3D=22m_w100pc=22 style=3D=22color: rgb(0, 0, 1)=
+; font-family: arial, helvetica, sans-serif; font-size: 18px; line-height: =
+28px; font-weight: bold; vertical-align: top; padding-bottom: 16px; text-al=
+ign: center;=22 valign=3D=22top=22>Hallo Reto,</td>
+               </tr>
+               <tr>
+                  <td align=3D=22left=22 class=3D=22m_w100pc=22 style=3D=22=
+color:=233a3a3a; font-family:arial,helvetica,sans-serif; font-size:16px; li=
+ne-height:24px; vertical-align:top; padding-bottom:16px;=22 valign=3D=22top=
+=22>
+                  <p style=3D=22color: rgb(58, 58, 58); font-family: arial,=
+ helvetica, sans-serif; font-size: 16px; text-align: center;=22>deine Beste=
+llung ist fast abgeschlossen=2E Nutze unsere Unterst&uuml;tzung vor Ort und=
+ buche deinen exklusiven Termin f&uuml;r Beratung und Service=2E Tipp: Mit =
+der MediaMarkt App verpasst du keine Angebote &ndash; jetzt mit Preisalarm,=
+ exklusiven Deals und mehr=2E
+                  </p>
+                  </td>
+               </tr>
+               <tr>
+               </tr>
+            </tbody>
+         </table>
+         </td>
+      </tr>
+   </tbody>
+</table>
+
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock04=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                                                     =20
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock05=22 style=3D=22font-size:0; line-height:0;=22><=21-- Edit below this s=
+ection=20
+    Edit above this section -->
+      <table align=3D=22center=22 bgcolor=3D=22=23fffffe=22 border=3D=220=
+=22 cellpadding=3D=220=22 cellspacing=3D=220=22 class=3D=22m_w100pc=22 heig=
+ht=3D=2215=22 style=3D=22width:660px;=22 width=3D=22660=22>
+        <tbody>
+          <tr>
+            <td style=3D=22height:1px; font-size:1px; line-height:1px; padd=
+ing-top:14px; box-sizing:content-box;=22>
+            </td>
+          </tr>
+        </tbody>
+</table>
+    <table align=3D=22center=22 border=3D=220=22 cellpadding=3D=220=22 cell=
+spacing=3D=220=22 class=3D=22m_w100pc=22 style=3D=22margin:auto; width:660p=
+x;=22 valign=3D=22top=22>
+      <tbody>
+        <tr>
+          <td class=3D=22m_plr24=22 style=3D=22padding:5px; mso-padding-alt=
+:28px 32px 32px 32px;=22 valign=3D=22top=22>
+            <table border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=22=
+0=22 style=3D=22margin:auto; width:100%=22 valign=3D=22top=22>
+              <tbody>
+                <tr>
+                  <td align=3D=22center=22 class=3D=22m_w100pc=22 style=3D=
+=22vertical-align:top;=22 valign=3D=22top=22><=21--=5Bif gte mso 9=5D>
+<v:roundrect href=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_=
+ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKR=
+NcTenzcvL8sUK9ivzbVXtpKX%3DSSSBTWC&amp;_ei_=3DEVKsoMn7cW0Z96fFFNri6y6kJrvP9=
+QeuWbhdo31kaKPwO17umVi-ZjEakx0Q5N2vBxPNjFMRrA_wyd9O_H9xehixMvpEaZNnt5ed6pBu=
+lcyChiDY5Wj8-MnGqWwuNGuJHoCAEdHt9UGjvUxAcEzpyzSfOEneZCWg7mmiqyje8q7bM8douF5=
+zdnmfLoycRX6tfMCRmiPY63HIZaSF4FscxC2yp9Sx8aGEdq2SO_S3sdE0mn3ppnmtHu7EqzjMYf=
+jsvyUdohPscyUtPRVzS-flntXLd93HU2B1UKi2xtOiisGJ0GUgyePN1Wm-GgrsZxC0r5GfiKGhn=
+gi470=2E&amp;_di_=3Dkrn28eq5pajuv6hub1g5t725gkbm9gefugkd9i37ne6c4t8o70hg=22=
+ align=3D=22center=22 style=3D=22v-text-anchor:middle; mso-wrap-style:none;=
+ mso-fit-shape-to-text:t; height:48px; width:80px;=22 arcsize=3D=2215%=22 s=
+trokecolor=3D=22=23df1000=22 fillcolor=3D=22=23df1000=22><w:anchorlock/>
+<center style=3D=22color:=23fffffe; font-family:Helvetica, sans-serif; font=
+-size:16px; font-weight:bold;=22>Einkauf abschliessen</center></v:roundrect>
+<=21=5Bendif=5D--><a href=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/=
+pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2=
+yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBTWC&amp;_ei_=3DEVKsoMn7cW0Z96fFFNri6=
+y6kJrvP9QeuWbhdo31kaKPwO17umVi-ZjEakx0Q5N2vBxPNjFMRrA_wyd9O_H9xehixMvpEaZNn=
+t5ed6pBulcyChiDY5Wj8-MnGqWwuNGuJHoCAEdHt9UGjvUxAcEzpyzSfOEneZCWg7mmiqyje8q7=
+bM8douF5zdnmfLoycRX6tfMCRmiPY63HIZaSF4FscxC2yp9Sx8aGEdq2SO_S3sdE0mn3ppnmtHu=
+7EqzjMYfjsvyUdohPscyUtPRVzS-flntXLd93HU2B1UKi2xtOiisGJ0GUgyePN1Wm-GgrsZxC0r=
+5GfiKGhngi470=2E&amp;_di_=3Dkrn28eq5pajuv6hub1g5t725gkbm9gefugkd9i37ne6c4t8=
+o70hg=22 style=3D=22mso-hide:all; font-family:Arial, Helvetica, sans-serif;=
+ font-size:16px; color:=23fffffe; font-weight:bold; line-height:19px; text-=
+decoration:none; display:inline-block; padding:16px 32px; border:1px solid =
+=23df1000; background-color:=23df1000; border-radius:8px;=22 target=3D=22_b=
+lank=22 title=3D=22=22>Einkauf abschliessen</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+</table>
+
+</td>
+                                    </tr>
+
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock06=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock07=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                     <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock08=22 style=3D=22font-size:0; line-height:0;=22><=21-- Edit below this s=
+ection=20
+    Edit above this section -->
+<table class=3D=22m_w100pc=22 align=3D=22center=22 width=3D=22660=22 cellpa=
+dding=3D=220=22 cellspacing=3D=220=22 border=3D=220=22 height=3D=2215=22 bg=
+color=3D=22=23fffffe=22 style=3D=22width:660px;=22><tr><td style=3D=22heigh=
+t:1px; font-size:1px; line-height:1px; padding-top:14px; box-sizing:content=
+-box;=22>&nbsp;</td></tr></table>
+    <table align=3D=22center=22 border=3D=220=22 cellpadding=3D=220=22 cell=
+spacing=3D=220=22 class=3D=22m_w100pc=22 style=3D=22margin:auto; width:660p=
+x;=22 valign=3D=22top=22 width=3D=22660=22>
+      <tbody>
+        <tr>
+          <td style=3D=22background-color:=23df1000; vertical-align:top; fo=
+nt-family:Arial, Helvetica, sans-serif; color:=23fffffe; font-size:24px; li=
+ne-height:24px; font-weight:bold; text-align:center; padding:17px 40px;=22 =
+valign=3D=22top=22>Kennst du schon diese Vorteile von MediaMarkt?</td>
+        </tr>
+      </tbody>
+</table>
+
+</td>
+                                    </tr>
+                                 =20
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock09=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                      <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock10=22 style=3D=22font-size:0; line-height:0;=22><=21-- Edit below this s=
+ection=20
+    Edit above this section -->
+<table align=3D=22center=22 bgcolor=3D=22=22 border=3D=220=22 cellpadding=
+=3D=220=22 cellspacing=3D=220=22 class=3D=22m_w100pc=22 height=3D=2215=22 s=
+tyle=3D=22width:660px;=22 width=3D=22660=22>
+   <tbody>
+      <tr>
+         <td style=3D=22height:1px; font-size:1px; line-height:1px; padding=
+-top:14px; box-sizing:content-box;=22></td>
+      </tr>
+   </tbody>
+</table>
+
+<table align=3D=22center=22 border=3D=220=22 cellpadding=3D=220=22 cellspac=
+ing=3D=220=22 class=3D=22m_w100pc=22 style=3D=22margin:0 auto; background-c=
+olor:=23fffffe; border:1px solid =23cccccc; width:660px; box-sizing:border-=
+box;=22 valign=3D=22top=22 width=3D=22660=22>
+   <tbody>
+      <tr>
+         <td class=3D=22m_hauto m_nobg=22 height=3D=221=22 style=3D=22verti=
+cal-align:top; font-size:0; line-height:0; padding:0;=22 valign=3D=22top=22>
+         <table align=3D=22center=22 border=3D=220=22 cellpadding=3D=220=22=
+ cellspacing=3D=220=22 class=3D=22m_w100pc=22 style=3D=22margin:0 auto; wid=
+th:600px;=22 valign=3D=22top=22 width=3D=22600=22>
+            <tbody>
+               <tr>
+                  <td align=3D=22left=22 style=3D=22font-size:0; line-heigh=
+t:0;=22 valign=3D=22top=22><=21--=5Bif gte mso 9=5D>
+<table border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=
+=3D=22center=22 valign=3D=22top=22>
+<tr>
+<td valign=3D=22top=22>
+<=21=5Bendif=5D-->
+                  <table align=3D=22left=22 border=3D=220=22 cellpadding=3D=
+=220=22 cellspacing=3D=220=22 class=3D=22m_w100pc=22 style=3D=22width:285px=
+; margin:0 auto; vertical-align:top;=22 valign=3D=22top=22 width=3D=22285=
+=22>
+                     <tbody>
+                        <tr>
+                           <td align=3D=22center=22 class=3D=22m_p20=22 sty=
+le=3D=22vertical-align:top;=22>
+                           <table align=3D=22center=22 border=3D=220=22 cel=
+lpadding=3D=220=22 cellspacing=3D=220=22 class=3D=22m_wauto=22 style=3D=22m=
+argin:0 auto; width:285px;=22 valign=3D=22top=22>
+                              <tbody>
+                                 <tr>
+                                    <td align=3D=22left=22 class=3D=22m_p0=
+=22 style=3D=22font-size:0; line-height:0; padding:30px 0;=22 valign=3D=22t=
+op=22>
+                                    <table align=3D=22center=22 border=3D=
+=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 class=3D=22m_w100pc=22 =
+height=3D=22auto=22 style=3D=22margin:0 auto;=22 width=3D=22285=22>
+                                       <tbody>
+                                          <tr>
+                                             <td align=3D=22left=22 style=
+=3D=22font-size:0; line-height:0;=22 valign=3D=22top=22><a href=3D=22https:=
+//service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5i=
+tkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSS=
+SBTAC&amp;_ei_=3DEVKsoMn7cW0Z96fFFNri6y5Ui7IMpyxTLL6hK0Q4-EFCgLGgvVyL6VnZKN=
+RDRpVJgNC-B8ro2InWVnQmEWq1AV6i11Q8MjQeL3O30os8pJ46GH1PZnvWf4FI3nsABEp4Xc4HS=
+Vf7Rt_jRwvVYxzwp4aK3LUENeCXRzf1hg14pmu3WIy66G_j9R0I-AUw4BRoRphbW3_YjV7FWD7x=
+YttR5SMUk5u5oEsjKDEFtM17kMqjSEXi11O3nm4jcQI44Cmy1K_8StqmBIaQhpFsc5QaoY0TYrT=
+jjWrzcvAq9YYoIawh-4w9ur9tgoqQXBk4Z4zPVqy1rM=2E&amp;_di_=3D364pv3clf9qd4sgh8=
+qbreadroil0egsj31ftubv00is2qeukd4a0=22><img alt=3D=22MediaMarkt App=2E myMe=
+diaMarkt=2E Meine Vorteile=2E Meine App=21 Jetzt mit Preisalarm, exklusiven=
+ Deals und vielem mehr=2E=22 class=3D=22m_w100pc m_hauto=22 src=3D=22https:=
+//service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/mediasatu005/c=
+ontentlibrary/mmch/01_national_campaigns/2025/cw43-push-app/NL_650x788_App_=
+Push_DE=2Ejpg=22 width=3D=22285=22 /></a></td>
+                                          </tr>
+                                       </tbody>
+                                    </table>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                           </td>
+                        </tr>
+                     </tbody>
+                  </table>
+                  <=21--=5Bif gte mso 9=5D>
+</td><td  valign=3D=22top=22 style=3D=22background-color:=23fffffe;=22>
+<=21=5Bendif=5D-->
+
+                  <table align=3D=22left=22 border=3D=220=22 cellpadding=3D=
+=220=22 cellspacing=3D=220=22 class=3D=22m_h=22 height=3D=224=22 style=3D=
+=22width:28px; height:4px; margin:0 auto; vertical-align:top;=22 valign=3D=
+=22top=22 width=3D=2228=22>
+                     <tbody>
+                        <tr>
+                           <td height=3D=221=22 style=3D=22width:1px; heigh=
+t:1px; font-size:1px; line-height:1px; padding-top:3px; padding-left:24px; =
+box-sizing:content-box;=22 width=3D=221=22><span>&nbsp;</span></td>
+                        </tr>
+                     </tbody>
+                  </table>
+                  <=21--=5Bif gte mso 9=5D>
+</td><td  valign=3D=22top=22>
+<=21=5Bendif=5D-->
+
+                  <table align=3D=22right=22 border=3D=220=22 cellpadding=
+=3D=220=22 cellspacing=3D=220=22 class=3D=22m_w100pc=22 style=3D=22width:28=
+5px; margin:0 auto; vertical-align:top;=22 valign=3D=22top=22 width=3D=2228=
+5=22>
+                     <tbody>
+                        <tr>
+                           <td align=3D=22center=22 class=3D=22m_p20=22 sty=
+le=3D=22vertical-align:top;=22>
+                           <table align=3D=22center=22 border=3D=220=22 cel=
+lpadding=3D=220=22 cellspacing=3D=220=22 class=3D=22m_wauto=22 style=3D=22m=
+argin:0 auto; width:285px;=22 valign=3D=22top=22>
+                              <tbody>
+                                 <tr>
+                                    <td align=3D=22left=22 class=3D=22m_p0=
+=22 style=3D=22font-size:0; line-height:0; padding:30px 0;=22 valign=3D=22t=
+op=22>
+                                    <table align=3D=22center=22 border=3D=
+=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 class=3D=22m_w100pc=22 =
+height=3D=22auto=22 style=3D=22margin:0 auto;=22 width=3D=22285=22>
+                                       <tbody>
+                                          <tr>
+                                             <td align=3D=22left=22 style=
+=3D=22font-size:0; line-height:0;=22 valign=3D=22top=22><a href=3D=22https:=
+//service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5i=
+tkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSS=
+SBTCC&amp;_ei_=3DEVKsoMn7cW0Z96fFFNri6y6IqxFlX4-G65ercJGnmafvdocu1G6I1M1tLS=
+p2DO3FJSaZhspdkFYONXmjtTod6Ok-FvlTxCNUr8TBs4ar8SYFoSPRxIEi2GhYES_HQCVnO6sov=
+_-sGBgPTqWxby2O1plQjH-_a31vjQD8PhKn67Im1WffOlXzavuxZ6XcAgGgR5TpxUsY028hxRMk=
+Xc9je1-Z0FkMUrM6WfouwXLLQSj6sxMthgakXxJvBdRtPs9hxfH4bZSoRhpkLMw0E2Y-qHZRWzY=
+BtgQSgscAax5lW4BWfE_xuI9c0Y7263NIWSSU_rkquq7UBe4vV55ACsNbMkRfiOCRdgUs7BPwed=
+X5asmhVg=2E&amp;_di_=3Dipa2hsh5bthtdvh8jmg7vr3vr50dssvgaq66l3s9aba10146k880=
+=22><img alt=3D=22Buche deinen pers=C3=B6nlichen Beratungstermin=2E=22 clas=
+s=3D=22m_w100pc m_hauto=22 src=3D=22https://service-mail=2Emy=2Emediamarkt=
+=2Ech/assets/responsysimages/mediasatu005/contentlibrary/mmch/01_national_c=
+ampaigns/ramp-up/banner_generic/NL_650x788_Beratung_im_Markt_NEU_DE=2Ejpg=
+=22 width=3D=22285=22 /></a></td>
+                                          </tr>
+                                       </tbody>
+                                    </table>
+                                    </td>
+                                 </tr>
+                              </tbody>
+                           </table>
+                           </td>
+                        </tr>
+                     </tbody>
+                  </table>
+                  <=21--=5Bif gte mso 9=5D>
+</td>
+</tr>
+</table>
+<=21=5Bendif=5D--></td>
+               </tr>
+               <=21--=5Bif gt mso 15=5D><tr><td style=3D=E2=80=9Cfont-size:=
+0px; line-height:0px; height:0=2E1pt=E2=80=9D>&nbsp;</td></tr><=21=5Bendif=
+=5D-->
+            </tbody>
+         </table>
+         </td>
+      </tr>
+      <=21--=5Bif gt mso 15=5D><tr><td style=3D=E2=80=9Cfont-size:0px; line=
+-height:0px; height:0=2E1pt=E2=80=9D>&nbsp;</td></tr><=21=5Bendif=5D-->
+   </tbody>
+</table>
+
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock11=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock12=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock13=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock14=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22Bl=
+ock15=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22ZZ=
+_F00_Spacer=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22ZZ=
+_F03_ClubFooter=22 style=3D=22font-size:0; line-height:0;=22>
+
+
+<=21-- Edit below this section=20
+        Edit above this section -->
+
+
+
+<table class=3D=22m_w100pc=22 align=3D=22center=22 width=3D=22660=22 cellpa=
+dding=3D=220=22 cellspacing=3D=220=22 border=3D=220=22 height=3D=2215=22 bg=
+color=3D=22=23fffffe=22 style=3D=22width:660px;=22><tr><td style=3D=22heigh=
+t:1px; font-size:1px; line-height:1px; padding-top:14px; box-sizing:content=
+-box;=22>&nbsp;</td></tr></table>
+<table class=3D=22m_w100pc-40=22 align=3D=22center=22 border=3D=220=22 cell=
+padding=3D=220=22 cellspacing=3D=220=22 width=3D=22660=22 style=3D=22margin=
+:auto;=22>
+                <tr>
+                    <td class=3D=22=22 valign=3D=22top=22 style=3D=22vertic=
+al-align:top; padding-bottom:16px; font-family:Arial, Helvetica, sans-serif=
+; font-size:18px; line-height:21px; font-weight:bold; text-align:left;=22>
+                        myMediaMarkt
+                    </td>
+                </tr>
+                <tr>
+                    <td class=3D=22=22>
+                        <table class=3D=22m_w100pc=22 align=3D=22center=22 =
+border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 width=3D=22660=
+=22 style=3D=22margin:auto; border:1px solid =23cccccc;=22>
+                            <tr>
+                                <td align=3D=22center=22 width=3D=2250%=22 =
+valign=3D=22top=22 style=3D=22vertical-align:top; padding:16px 0; font-fami=
+ly:Arial, Helvetica, sans-serif; font-size:16px; line-height:19px; border-b=
+ottom:1px solid =23cccccc; border-right:1px solid =23cccccc; background-col=
+or:=23f4f4f4;=22>
+                                    <a href=3D=22https://service-mail=2Emy=
+=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcC=
+nNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBUAC&_ei_=3DEVKsoM=
+n7cW0Z96fFFNri6y62W9R6QeNjBO3Sg4crEPACg51doyvrZDnwWie6DDSWQMQ_r4R-bMkEFvoNm=
+twN601JRzPMx6XxutIWEkfIuPyFf4v5WRoynZHr1qwW5VmsqHWVTae-NIVgmAQzIglpVaPb7Ghg=
+uOfT3it-ns3v9kv9tmd52a_FSrEcadZK1oF3GwdJrdyleYJdbe8aprfgPBIHsM__sViH6ZJdAwH=
+OtATj5uKw9zq_HbHviC-x9kiOGKgiiKQkpeotkb_qn8RrspfvNJMR-spyxZmF7xLMY9WqUcURn0=
+LILvmlLjg32XQFgbpqIoN4jLjjEjxH_T-0xmgoW7-1fO4=2E&_di_=3Dkrf31ci4skvidd3k8e5=
+4ls3ukao1otq6ds94na37t8pmia4sbe70=22 target=3D=22_blank=22 style=3D=22text-=
+decoration:none; color:=233a3a3a;=22>Alle Eink=C3=A4ufe immer digital dabei=
+<span class=3D=22m_d_b=22></span></a>
+                                </td>
+                                <td align=3D=22center=22 valign=3D=22top=22=
+ style=3D=22vertical-align:top; padding:16px 0; font-family:Arial, Helvetic=
+a, sans-serif; font-size:16px; line-height:19px; border-bottom:1px solid =
+=23cccccc; background-color:=23f4f4f4;=22>
+                                    <a href=3D=22https://service-mail=2Emy=
+=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcC=
+nNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBUCC&_ei_=3DEVKsoM=
+n7cW0Z96fFFNri6y62W9R6QeNjBO3Sg4crEPAC6_NHPy3oz4Cw9J2Ve8if9qrb4glYOQK7vYRQq=
+H_BuqzxCiwWA_VG6A2xeOFD55IPkB-Wm4znTgEf5gl_aWScvOJX7voMuOn0CnJ0aOTji0OqhhlK=
+B2aM29-UHC59vW_t4QateYIRQ8VUscKWUIjH2XPSGJlvygbdP-V0otaRET3xIBHvlRYlSUyLMPS=
+jf91HQ58KmbGH-JOOYqy8OOQCCFjfHgFwzA2WDIOwRov2yPn9d4m5nZEMEC40Zc-3vrhCYPAPZD=
+YtmhWi1ekRVZZ8NbhxUFUzjJdX49xQU4uPJW_bYPzvo0=2E&_di_=3Dl49thum8o3cq7kn9ev4o=
+f8p4s0rpstk2rqvqf9t0h1el9fsn6v10=22 target=3D=22_blank=22 style=3D=22text-d=
+ecoration:none; color:=233a3a3a;=22>Exklusive Coupons</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align=3D=22center=22 width=3D=2250%=22 =
+valign=3D=22top=22 style=3D=22vertical-align:top; padding:16px 0; font-fami=
+ly:Arial, Helvetica, sans-serif; font-size:16px; line-height:19px; border-b=
+ottom:1px solid =23cccccc; border-right:1px solid =23cccccc; background-col=
+or:=23f4f4f4;=22>
+                                    <a href=3D=22https://service-mail=2Emy=
+=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcC=
+nNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBWRC&_ei_=3DEVKsoM=
+n7cW0Z96fFFNri6y62W9R6QeNjBO3Sg4crEPACGWHDo2Oj9iUARHxP_C-beQYNhFiSDgO7f03X1=
+j-FE-QImmbGIhTn59nvSUdGmCoUhT0EPV19c8wJXtJEe4IbHZYnqUsVVPzxOfYe-9khyplluo4H=
+6M_LtZ8PZkyxICwhEZTqV5kf2rD52Su-CLAMunixUxuHw-Zn8GXzs1FKjuGwar2hVm_HM0HzNPz=
+ciOrwCgOETPPWCOTVvy-uwBFyYWELu8xF1RYcwECXIRd6LWwi4HlaNe43vPZqrKXgJCsTSjmksN=
+hTut-DyVDoTNQm_y6PzArH7PgCfPtcOxgV=2E&_di_=3Dnh8g6nqkfp5jpc7dslqhhqhoenqn4a=
+vslsp4iuiqh1loogp17qc0=22 target=3D=22_blank=22 style=3D=22text-decoration:=
+none; color:=233a3a3a;=22>Deine Vorteile =E2=80=93 jederzeit in der App<spa=
+n class=3D=22m_d_b=22></span></a>
+                                </td>
+                                <td align=3D=22center=22 valign=3D=22top=22=
+ style=3D=22vertical-align:top; padding:16px 0; font-family:Arial, Helvetic=
+a, sans-serif; font-size:16px; line-height:19px; border-bottom:1px solid =
+=23cccccc; background-color:=23f4f4f4;=22>
+                                    <a href=3D=22https://service-mail=2Emy=
+=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcC=
+nNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBWTC&_ei_=3DEVKsoM=
+n7cW0Z96fFFNri6y62W9R6QeNjBO3Sg4crEPACCKg26760t7KgsMDKW0atAgKnynfKEfSjJd17h=
+cKnSxhmeZF0kX9DfiXYkJgXwg6C_n7IUbEQnRU8Un4nvoCNKO-lvidJT-3FVR5Duc2BhQ5Ql79A=
+kfVOND6i7V0_xYE2JQSuz_BHcu3YNLySHKDPkyVPEJ45aXhZh2jym7dtq7wwcIOAmOb1FE1G-b-=
+_ewz5EkV5O8VoPrT2piCAqNYVesQI1Nmwccd2Y7tvA9Lv7ujOJEY-1EMmt4kDNYeH1cwyIPeWC6=
+75FJSTtbqXxWtUU7ujw1pr5k6CO7L6-EM=2E&_di_=3Du3cddhhmvn3ngrcvlm4hr3pihktvtm9=
+ulqqed7ua546t8dop07qg=22 target=3D=22_blank=22 style=3D=22text-decoration:n=
+one; color:=233a3a3a;=22>Jetzt alle Vorteile entdecken<span class=3D=22m_d_=
+b=22></span></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class=3D=22=22 valign=3D=22top=22 colsp=
+an=3D=222=22 style=3D=22vertical-align:top; padding:16px 32px; font-family:=
+Arial, Helvetica, sans-serif; font-size:16px; line-height:21px; font-weight=
+: bold; text-align:left; color:=233a3a3a;=22>
+                                    Noch Fragen offen? Wir sind f=C3=BCr di=
+ch da=21
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class=3D=22m_pt0=22 valign=3D=22top=22 =
+colspan=3D=222=22 style=3D=22vertical-align:top; padding:20px 0; font-size:=
+0; line-height:0;=22>
+                                    <table class=3D=22m_w100pc=22 border=3D=
+=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22center=22 va=
+lign=3D=22top=22 style=3D=22margin:auto;=22>
+                                        <tr>
+                                            <td class=3D=22m_plr24=22 align=
+=3D=22center=22 style=3D=22=22>
+                                                <=21--=5Bif gte mso 9=5D>
+                                                <table border=3D=220=22 cel=
+lpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22center=22 valign=3D=22t=
+op=22><tr><td valign=3D=22top=22>
+                                                <=21=5Bendif=5D-->
+                                                <table class=3D=22m_w100pc =
+m_mt16=22 border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 alig=
+n=3D=22left=22 valign=3D=22top=22 width=3D=22198=22 style=3D=22margin:auto;=
+ width:198px;=22>
+                                                    <tr>
+                                                        <td class=3D=22m_ta=
+c=22 align=3D=22left=22 style=3D=22width:46px;=22>
+                                                            <a href=3D=22=
+=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22border:0; text-decorati=
+on:none;=22>
+                                                                <img class=
+=3D=22=22 src=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/respo=
+nsysimages/mediasatu005/contentlibrary/=21blocks/images/icon_p=2Epng=22 alt=
+=3D=22=22 height=3D=2230=22 style=3D=22height:30px; max-width:30px;=22>
+                                                            </a>
+                                                        </td>
+                                                        <td align=3D=22left=
+=22 style=3D=22text-align:left; font-family:Arial, Helvetica, sans-serif; f=
+ont-size:16px; line-height:21px;=22>
+                                                            <a href=3D=22=
+=22 target=3D=22_blank=22 title=3D=22tel: 0848 544 455=22 style=3D=22 color=
+:=233a3a3a; text-decoration:none;=22>
+                                                                0848 544 45=
+5<br class=3D=22m_h=22>&nbsp;
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                <=21--=5Bif gte mso 9=5D>
+                                                        </td><td>
+                                                <=21=5Bendif=5D-->
+                                                <table class=3D=22m_w100pc =
+m_mt16=22 border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 alig=
+n=3D=22left=22 valign=3D=22top=22 width=3D=22198=22 style=3D=22margin:auto;=
+ width:198px;=22>
+                                                    <tr>
+                                                        <td class=3D=22m_ta=
+c=22 align=3D=22left=22 style=3D=22width:46px;=22>
+                                                            <a href=3D=22=
+=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22border:0; text-decorati=
+on:none;=22>
+                                                                <img class=
+=3D=22=22 src=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/respo=
+nsysimages/mediasatu005/contentlibrary/=21blocks/images/icon_c=2Epng=22 alt=
+=3D=22=22 height=3D=2230=22 style=3D=22height:30px; max-width:30px;=22>
+                                                            </a>
+                                                        </td>
+                                                        <td align=3D=22left=
+=22 style=3D=22text-align:left; font-family:Arial, Helvetica, sans-serif; f=
+ont-size:16px; line-height:21px; =22>
+                                                            <a href=3D=22ht=
+tps://service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSR=
+QG5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%=
+3DSSSBWWC&_ei_=3DEVKsoMn7cW0Z96fFFNri6y62W9R6QeNjBO3Sg4crEPACTfrbSox8N6Be4o=
+t04DRKL3OH5dMaRD843S-YO6cPYwtxy8Bc1RqrizlN0yBZlaFIFyrD6HjqeO0-0tD8PkNCBHSej=
+w3ZoXEW_i-YNjoR5XdThwainhxF-64Iow5CvrSuC-tLd-OJeCRVVC9tS5fLuo_8doyC4WvzPnMl=
+0Rk0Y5cK7nd6uNfUdZqq1Sh_kK1x35oa2YEabOqDBuOByhcDaUDQxG_ad4RF0HhpOQjBW3tBGbU=
+a-95ksQvxYkZcqJg8U-fs87rPlcffm72-QO0lwApvstnRU7dpfWPQd3shGtg=2E&_di_=3Dr050=
+d9uejnoncdkr19iljec65q35u420foo19a3q2s4d1l1gojf0=22 target=3D=22_blank=22 t=
+itle=3D=22=22 style=3D=22 color:=233a3a3a;text-decoration:none;=22>
+                                                                Du hast Fra=
+gen und m=C3=B6chtest uns kontaktieren?<br class=3D=22m_h=22>=20
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                <=21--=5Bif gte mso 9=5D>
+                                                        </td><td>
+                                                <=21=5Bendif=5D-->
+                                                <table class=3D=22m_w100pc =
+m_mt16=22 border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 alig=
+n=3D=22left=22 valign=3D=22top=22 width=3D=22198=22 style=3D=22margin:auto;=
+ width:198px;=22>
+                                                    <tr>
+                                                        <td class=3D=22m_ta=
+c=22 align=3D=22left=22 style=3D=22width:46px;=22>
+                                                            <a href=3D=22=
+=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22border:0; text-decorati=
+on:none;=22>
+                                                                <img class=
+=3D=22=22 src=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/respo=
+nsysimages/mediasatu005/contentlibrary/=21blocks/images/icon_faq1=2Epng=22 =
+alt=3D=22=22 height=3D=2230=22 style=3D=22height:30px; max-width:30px;=22>
+                                                            </a>
+                                                        </td>
+                                                        <td align=3D=22left=
+=22 style=3D=22text-align:left; font-family:Arial, Helvetica, sans-serif; f=
+ont-size:16px; line-height:21px;=22>
+                                                            <a href=3D=22ht=
+tps://service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSR=
+QG5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%=
+3DSSSBWAC&_ei_=3DEVKsoMn7cW0Z96fFFNri6y62W9R6QeNjBO3Sg4crEPACGWFPmDIK2rxOuH=
+LvHIVIr-7cu-TB27Kwz3vEGL3NGJx95XcToMrR8LS0q0s0eRgrhWo_hffCLAy6QFKxXtTILVnEu=
+KSOd5W5eE_Z9yDPmTViq124Tj7wNrg6glJZHi5gtjRSvHWZetuUVPFoEa9uc3kxVGc_nnLSR32q=
+mhH1l9j4JWxVAn0SeY2bDvvvNo-5AkHJjy0bii7cnM8SDQFd8hd4vOdfT_77j1qj-tF839qzUQN=
+YXkIePzfVOW_9PmbMP8W9IChX7la-jt0f0g=2E&_di_=3Des7vbidim98tn3ru13ii89bp7od37=
+mkfjqnkujjf988a6874qbd0=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22=
+ color:=233a3a3a; text-decoration:none;=22>
+                                                                Zu den <br =
+class=3D=22m_h=22>FAQs
+                                                            </a>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                <=21--=5Bif gte mso 9=5D>
+                                                </td></tr></table>
+                                                <=21=5Bendif=5D-->
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22ZZ=
+_F04_TopCategories=22 style=3D=22font-size:0; line-height:0;=22>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22ZZ=
+_F05_MyAccount=22 style=3D=22font-size:0; line-height:0;=22>
+<=21-- Use predefined variables from CountryConfig -->
+
+<=21-- Rest of the content of the file remains unchanged -->
+
+
+<table class=3D=22m_w100pc=22 align=3D=22center=22 width=3D=22660=22 cellpa=
+dding=3D=220=22 cellspacing=3D=220=22 border=3D=220=22 height=3D=2215=22 bg=
+color=3D=22=23fffffe=22 style=3D=22width:660px;=22><tr><td style=3D=22heigh=
+t:1px; font-size:1px; line-height:1px; padding-top:14px; box-sizing:content=
+-box;=22>&nbsp;</td></tr></table>
+<table class=3D=22m_w100pc-40=22 align=3D=22center=22 border=3D=220=22 cell=
+padding=3D=220=22 cellspacing=3D=220=22 width=3D=22660=22 style=3D=22margin=
+:auto; width:660px=22>
+                <tr>
+                    <td class=3D=22=22 valign=3D=22top=22 style=3D=22vertic=
+al-align:top; padding-bottom:16px; font-family:Arial, Helvetica, sans-serif=
+; font-size:18px; line-height:21px; font-weight:bold; text-align:left;=22>
+                        Mein Konto
+                    </td>
+                </tr>
+                <tr>
+                    <td class=3D=22=22>
+                        <table class=3D=22m_w100pc=22 align=3D=22center=22 =
+border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 width=3D=22658=
+=22 style=3D=22margin:auto; border:1px solid =23cccccc; width:658px;=22>
+                            <tr>
+                                <td class=3D=22m_plr24=22 width=3D=2250%=22=
+ valign=3D=22top=22 style=3D=22vertical-align:top; padding:16px 0; font-siz=
+e:0; line-height:0; border-bottom:1px solid =23cccccc; border-right:1px sol=
+id =23cccccc; background-color:=23f4f4f4;=22>
+                                    <table class=3D=22m_w100pc=22 border=3D=
+=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22center=22 va=
+lign=3D=22top=22 style=3D=22margin:auto;=22>
+                                        <tr>
+                                            <td align=3D=22left=22 style=3D=
+=22width:45px;=22>
+                                                <a href=3D=22=22 target=3D=
+=22_blank=22 title=3D=22=22 style=3D=22border:0; text-decoration:none;=22>
+                                                    <img class=3D=22=22 src=
+=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/me=
+diasatu005/contentlibrary/=21blocks/images/icon_a=2Epng=22 alt=3D=22=22 hei=
+ght=3D=2230=22 style=3D=22height:30px; max-width:30px;=22>
+                                                </a>
+                                            </td>
+                                            <td class=3D=22m_fs14=22 align=
+=3D=22center=22 style=3D=22text-align:left; font-family:Arial, Helvetica, s=
+ans-serif; font-size:16px; line-height:19px;=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBWCC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y77AjQpiFkel_xAMhqeqICji3Isq27bOPJLn8MegRcJZK1oe8=
+Gp0vGa9v6Usy7PI97hhi6Q6EMULiJ6gC__wPSz_j6oYx9DHqpHJZIe79CwAY-Yt8tIKsGdrqr72=
+Zp7AkyrYWSJtoly2tV_YPoCWtF_NzxYFa0nBCSK9IC9ZNLoHdYmAbdh0o74mePFnhyKb69k4X_i=
+sTbJNs3LqG5nrbESh7PfZVCpUvmC5Ytj4rOLCWS4YmDmkskXy8ddARvS7wJ_ijTzDx11rkePnXv=
+FFUViEu63DLRe38m8Qfp9ApQ_L4WmcVU=2E&_di_=3Di3d6je730lmsura45vl71pjr89om2n6q=
+thdc4skbgvlkm3upka00=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22col=
+or:=233A3A3A; text-decoration:none;=22>
+                                                    Mein Konto
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td class=3D=22m_plr24=22 width=3D=2250%=22=
+ valign=3D=22top=22 style=3D=22vertical-align:top; padding:16px 0; font-siz=
+e:0; line-height:0; border-bottom:1px solid =23cccccc; background-color:=23=
+f4f4f4;=22>
+                                    <table class=3D=22m_w100pc=22 border=3D=
+=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22center=22 va=
+lign=3D=22top=22 style=3D=22margin:auto;=22>
+                                        <tr>
+                                            <td align=3D=22left=22 style=3D=
+=22width:45px;=22>
+                                                <a href=3D=22=22 target=3D=
+=22_blank=22 title=3D=22=22 style=3D=22border:0; text-decoration:none;=22>
+                                                    <img class=3D=22=22 src=
+=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/me=
+diasatu005/contentlibrary/=21blocks/images/icon_wl=2Epng=22 alt=3D=22=22 he=
+ight=3D=2230=22 style=3D=22height:30px; max-width:30px;=22>
+                                                </a>
+                                            </td>
+                                            <td class=3D=22m_fs14=22 align=
+=3D=22center=22 style=3D=22text-align:left; font-family:Arial, Helvetica, s=
+ans-serif; font-size:16px; line-height:19px;=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBYRC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y7ZxxKSFFRwRDdw0ZcltkFNJ7SFxJcYw1Qbsmxn_8O3QMkQCy=
+2xXmLqw4kE87GYNOGWqhxQ8y9TrYAU6SX6e03wlYjWnq1kundHZmTt4y1PLaz-EmzjQbxpsRLhS=
+kWexmY0sLAhBn58W4JHbaxbA96f5ukZ021N821ofVOuskioxqLxOsGEOHwNrst3yGGknkWWdJS9=
+77vd7rhV5gq_Qq-gSboGWwmMSx86IfwR4GuV3Ys2Rvq-JBbohF-SnbDGaa9Euljpe-W7utebr08=
+fOrYAMv0xALMZ3NdGq4aO0TzZaxG3KS2KTiS_79RIcg=2E&_di_=3Dgcg031vjo09eohbiqm8vn=
+tig7456gprb28hp748lagnhg2219vog=22 target=3D=22_blank=22 title=3D=22=22 sty=
+le=3D=22color:=233A3A3A; text-decoration:none;=22>
+                                                    Wunschliste
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class=3D=22m_plr24=22 valign=3D=22top=
+=22 style=3D=22vertical-align:top; padding:16px 0; font-size:0; line-height=
+:0; border-right:1px solid =23cccccc; background-color:=23f4f4f4;=22>
+                                    <table class=3D=22m_w100pc=22 border=3D=
+=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22center=22 va=
+lign=3D=22top=22 style=3D=22margin:auto;=22>
+                                        <tr>
+                                            <td align=3D=22left=22 style=3D=
+=22width:45px;=22>
+                                                <a href=3D=22=22 target=3D=
+=22_blank=22 title=3D=22=22 style=3D=22border:0; text-decoration:none;=22>
+                                                    <img class=3D=22=22 src=
+=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/me=
+diasatu005/contentlibrary/=21blocks/images/icon_f=2Epng=22 alt=3D=22=22 hei=
+ght=3D=2230=22 style=3D=22height:30px; max-width:30px;=22>
+                                                </a>
+                                            </td>
+                                            <td class=3D=22m_fs14=22 align=
+=3D=22center=22 style=3D=22text-align:left; font-family:Arial, Helvetica, s=
+ans-serif; font-size:16px; line-height:19px; =22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBYTC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y7lOzwlLflPXKvZEtwI2VDGJEmJ8Q1kTGYFFm4O8B4EqDgN01=
+AP1FLeGB8wI2CJCaj-IAMAk27jzCc5_XFvSos13lkfjLZlgcc5ymqZtz90HCZv5GzLyxbhQqOzY=
+chyS-HdzMy4cs39tlFrxT4CQD5xo80V9zXBDG18h9jU6i4lLuZi9j_jWUyydzKY8xiJ0oAcSY46=
+xahCRAcT6QZXF7FTaeizRP1dQC5ibuakveucnpMZOsPqvKvEFCyYLwrcZx5edS838ba0wzPF9Gh=
+llEaiL2QQptz2kMgLQYIMZ8uKyO9EM-OiG1GZePPxgnQiBTDB=2E&_di_=3Ds088oed3pf3mlol=
+k4ucs8hoika4d6jt4p2bkr9e9eof506qkms7g=22 target=3D=22_blank=22 title=3D=22=
+=22 style=3D=22color:=233a3a3a;text-decoration:none;=22>
+                                                    Marktsuche
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td class=3D=22m_plr24=22 valign=3D=22top=
+=22 style=3D=22vertical-align:top; padding:16px 0; font-size:0; line-height=
+:0; background-color:=23f4f4f4;=22>
+                                    <table class=3D=22m_w100pc=22 border=3D=
+=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22center=22 va=
+lign=3D=22top=22 style=3D=22margin:auto;=22>
+                                        <tr>
+                                            <td align=3D=22left=22 style=3D=
+=22width:45px;=22>
+                                                <a href=3D=22=22 target=3D=
+=22_blank=22 title=3D=22=22 style=3D=22border:0; text-decoration:none;=22>
+                                                    <img class=3D=22=22 src=
+=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/me=
+diasatu005/contentlibrary/=21blocks/images/icon_ak=2Epng=22 alt=3D=22=22 he=
+ight=3D=2230=22 style=3D=22height:30px; max-width:30px;=22>
+                                                </a>
+                                            </td>
+                                            <td class=3D=22m_fs14=22 align=
+=3D=22center=22 style=3D=22text-align:left; font-family:Arial, Helvetica, s=
+ans-serif; font-size:16px; line-height:19px;=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBYWC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y5n95m36GpIC1h1zYQY8Qrp5ggta2MK97k7J8RYEA72SRYzfI=
+-SweerJcGBuKSuIebVfBrU3Ah0CV6CSSPHo9F1DaFnCB1-Vhp0ZNXwbB1XFRx0_CgDLFaaqndTi=
+5Lve6TQ3FF2-ZZJBJRjvfZZdIGl9O-RoofyhmlDX1BY-uj5_OdaqSeYstWHkRw5bdoFmCEsYSgs=
+3zRpNZpWQFTg_-8N9MYHhpis7_5D-OwPePlHx4qSPlIjHaMY2d8vykkCyvVzaNBoR9wH--WZ58H=
+qUY-I2LcsTSTKUdETzsnloYXuaaAgms-x4Qeq36AkkN0=2E&_di_=3Dbnse6qg2ivknvbnkvd1c=
+b6u09v9jb3u3ml1lgudnb7faht28cl9g=22 target=3D=22_blank=22 title=3D=22=22 st=
+yle=3D=22color:=233a3a3a; font-family:Arial, Helvetica, sans-serif; font-si=
+ze:16px; line-height:19px; text-decoration:none;=22>
+                                                    Meine Coupons
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22ZZ=
+_F08_Social=22 style=3D=22font-size:0; line-height:0;=22>
+<=21-- Use predefined variables from CountryConfig -->
+<table class=3D=22m_w100pc-40=22 align=3D=22center=22 border=3D=220=22 cell=
+padding=3D=220=22 cellspacing=3D=220=22 width=3D=22660=22 style=3D=22margin=
+:auto;=22>
+                <tr>
+                    <td class=3D=22=22 valign=3D=22top=22 style=3D=22vertic=
+al-align:top; padding:20px 0; font-size:16px; line-height:19px; text-align:=
+left;=22>
+                        <table class=3D=22m_w100pc=22 align=3D=22center=22 =
+border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 width=3D=22660=
+=22 style=3D=22margin:auto; width:660px;=22>
+                            <tr>
+                                <td class=3D=22=22 valign=3D=22top=22 style=
+=3D=22vertical-align:top; padding-bottom:16px; font-family:Arial, Helvetica=
+, sans-serif; font-size:18px; line-height:21px; font-weight:bold; text-alig=
+n:center;=22>
+                                    Social Media
+                                </td>
+                            </tr>
+                            <tr>
+                                <td valign=3D=22top=22 colspan=3D=222=22 st=
+yle=3D=22vertical-align:top; padding:0; font-size:16px; line-height:19px; t=
+ext-align:left;=22>
+                                    <table class=3D=22m_p0 m_pt24=22 border=
+=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22center=22=
+ valign=3D=22top=22>
+                                        <tr>
+                                            <td align=3D=22left=22 style=3D=
+=22 padding-right:24px;=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBYAC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y6QMLJkix7INSlZq-Sr0QzpHLbmUjcEmzAd4dyyV6nJGP7Tg8=
+dqbwSsE7IMfTf0812D63mU16ZKJIi2esdkQOMSzcoKfrGcZRA0v1VygFk2OCHg1Mx3rRaq8t2c9=
+h9E3_9QFPu76zTcdsTNmjjCjOzSA7fZFI2QwmgBDsZqqTTLHD8qQ_LjfINe7UoT2dbch3zbJF8o=
+vqaWadL1LjK_CMI9H6CgDYfEBRkY7F82TTMnVEWXMCd0lYnAdiILsFqPheF1JvJSkoNuWnDYJhy=
+ERv7uNU12R2dDqeBo_jqg-3_ZTvpHAvdpftx2L0Bmrj4s9HaeHM=2E&_di_=3Dolavk496o6s4n=
+tk99t9d6rq45m2desula04jjig2jpe78bgi5n50=22 target=3D=22_blank=22 title=3D=
+=22=22 style=3D=22border:0; text-decoration:none;=22><img class=3D=22=22 sr=
+c=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/m=
+ediasatu005/contentlibrary/=21blocks/images/social_fb=2Epng=22 alt=3D=22=22=
+ width=3D=2244=22 style=3D=22width:44px; border:0;=22></a>
+                                            </td>
+                                            <td align=3D=22left=22 style=3D=
+=22 padding-right:24px;=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBYCC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y4aF1NlQJL3KT-Ku4ceL6BhiB0l2VvdXrgSL_Y6QZgGSsRe2d=
+X-1bEZD611Cl9RivrKtkbQrH8UD7HUCxRLGMdqmqWCNUL1DnMlLU0unVI6rF9i6t70RPFuyvj3I=
+1n3d9LjBrWFuJZfOKfvBzFgH00n7bLVjN2QN5isUeHisWBKyo7zT9uwivjVNyGyrZH4BXihqPk9=
+tCPDRH6m4D_kVDebwC28v5W6gY1CaW0_KOmusldS_cSdwwTJSIEL635ZZNTLyVd5Gn7d9y4K_lb=
+9u1Ri_P4Q_rOpSRYkjoGul83lwM=2E&_di_=3D9nfs26mnde01ihgbn5g1abv6ir8ts6hhie75e=
+ed2fflk7oaja17g=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22border:0=
+; text-decoration:none;=22><img class=3D=22=22 src=3D=22https://service-mai=
+l=2Emy=2Emediamarkt=2Ech/assets/responsysimages/mediasatu005/contentlibrary=
+/=21blocks/images/social_yt=2Epng=22 alt=3D=22=22 width=3D=2244=22 style=3D=
+=22width:44px; border:0;=22></a>
+                                            </td>
+                                            <td align=3D=22left=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBARC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y78E4bS2IH4JNhIycP-cAc5FpRefF0qSZHBacO7VEU4fdswrx=
+u5KlegtcJaVcwl-jOaPnQBQgFiomMg1xlZATsmG4iXApBF2UHeoTyAprGOPbpThm4awq6Rsud9M=
+tWCETeMq9QQoBaj0D_HNdKnZ3WbQNTFp4UBejyBf69pMrg2oOTRV8wsrkNK-lqQKn5MWbbnJE_U=
+q64yfSpNkTMgSg7ilkLEyILPZY7Sf8gSJb-VRJNmhhuVcY2rVhHsUFjge-XtqLhq67boJpgcSVr=
+bs2U1HU-1qLpMsBXz6U3WzprhiNzVTbgECR22pvTzL1U=2E&_di_=3Dh0jioi1qn3agfi8t9ocj=
+4gjvvp3hkmtm6lskuij3afrala90qdvg=22 target=3D=22_blank=22 title=3D=22=22 st=
+yle=3D=22border:0; text-decoration:none;=22><img class=3D=22=22 src=3D=22ht=
+tps://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/mediasatu0=
+05/contentlibrary/=21blocks/images/social_i=2Epng=22 alt=3D=22=22 width=3D=
+=2244=22 style=3D=22width:44px; border:0;=22></a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+<tr>
+                    <td class=3D=22m_p0 =22 valign=3D=22top=22 style=3D=22v=
+ertical-align:top; padding:20px 0; font-size:0; line-height:0;=22>
+                        <table class=3D=22m_w100pc =22 border=3D=220=22 cel=
+lpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22center=22 valign=3D=22t=
+op=22 width=3D=22660=22 style=3D=22margin:auto; width:660px;=22>
+                            <tr>
+                                <td class=3D=22=22 valign=3D=22top=22 style=
+=3D=22vertical-align:top; padding-bottom:16px; font-family:Arial, Helvetica=
+, sans-serif; font-size:18px; line-height:21px; font-weight:bold; text-alig=
+n:center;=22>
+                                    Hole dir die App
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align=3D=22center=22 style=3D=22=22>
+ <table align=3D=22center=22 border=3D=220=22 cellpadding=3D=220=22 cellspa=
+cing=3D=220=22 valign=3D=22top=22>
+                      <tbody>
+                        <tr>
+                          <td align=3D=22center=22 valign=3D=22top=22>
+                                    <=21--=5Bif gte mso 9=5D>
+                                    <table border=3D=220=22 cellpadding=3D=
+=220=22 cellspacing=3D=220=22 align=3D=22left=22 valign=3D=22top=22><tr><td=
+ valign=3D=22top=22>
+                                    <=21=5Bendif=5D-->
+                                    <table class=3D=22m_w100pc m_p0 m_mt24=
+=22 border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=
+=22left=22 valign=3D=22top=22 style=3D=22 padding-right:24px;=22>
+                                        <tr>
+                                            <td align=3D=22center=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBATC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y6Am_4DwZ_0TZJhRE8fTFQPVkw8WkgGjlF79Zzm9tWqBlzkLN=
+1AW3c0M92IImhPR5LrW2Qh1cjr9j5MX-YYNwDY-k6C9XeF0BbFbXZ_iTsddmZboApktGw7Ee48s=
+PGAqR98lrcwEoFVQSS5IOE-43g30ScoTBmjWKmE-WVO1W_-JBUR_MhDNgSTjf_Iffnj6nh5k8qf=
+CLn4R5Hi6ozElMoo3hcJC5qzhI7CTVPSHyqon0r-SNFmoxlYA9CkTVKgl8vURrzVOErtht0uaph=
+Oty9Ntzv1jcHCB1_nGu9IIEr6ZaLawOx4kTNmu9dRnYotRporV54VjYb_BxFZ=2E&_di_=3D0ps=
+narvs81sie08hsrm9g2f0nglsd3m2c9l9ma9ep47kgkkep0s0=22 target=3D=22_blank=22 =
+title=3D=22=22 style=3D=22border:0; text-decoration:none;=22>
+                                                    <img class=3D=22=22 src=
+=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/me=
+diasatu005/contentlibrary/=21blocks/images/app_applestore=2Epng=22 alt=3D=
+=22=22 width=3D=22130=22 style=3D=22width:130px;=22>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <=21--=5Bif gte mso 9=5D>
+                                            </td><td>
+                                    <=21=5Bendif=5D-->
+                                    <table class=3D=22m_w100pc m_p0 m_mt24=
+=22 border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=
+=22left=22 valign=3D=22top=22 style=3D=22 padding-right:24px;=22>
+                                        <tr>
+                                            <td align=3D=22left=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBAWC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y4VicKOXRpUoqAAonnjDT4aYghNWj7WeX5THGJogFu_MIhf99=
+62tXJa99NrqhcN2_qmsW_s_zJfEg60C70gYK2ugeCMmU9IfCGYImR6p7QjhOXT7yEujpgACSNnT=
+L9w1c94a301bOf6XU-Eze9JA-wuvV7JbNQ5tcCnRZtdCgH1Nui45Oc_GgCuOZDa24IX-92mQwGJ=
+pw3m8slD2ed56_LpiUbQQu0hjAj7NnSM0eP-XAw-7HigOexc4Jrmip1S-omaNrmBXMm3COTlYLD=
+BOJcVPOIcKfmWSt5CcedGaq3oEnBnufWFRuNI99PKovNouvKh7OyCreTPiDb5jv0nhwYEgpHijm=
+94fgYbsc3vmmrnr31ekko4W5cnMg=2E&_di_=3D2jd5hukitm0jq6jhg84jtibmdl3i3plvaiq1=
+q85bejnl12gb4cdg=22target=3D=22_blank=22 title=3D=22=22 style=3D=22border:0=
+; text-decoration:none;=22>
+                                                    <img class=3D=22=22 src=
+=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/me=
+diasatu005/contentlibrary/=21blocks/images/app_googleplay=2Epng=22 alt=3D=
+=22=22 width=3D=22130=22 style=3D=22width:130px;=22>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <=21--=5Bif gte mso 9=5D>
+                                            </td><td>
+                                    <=21=5Bendif=5D-->
+                                    <table class=3D=22m_w100pc m_p0 m_mt24=
+=22 border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=
+=22left=22 valign=3D=22top=22 style=3D=22padding-right:24px;=22>
+                                        <tr>
+                                            <td align=3D=22left=22>
+                                                <a href=3D=22https://servic=
+e-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gz=
+dWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBAAC&_e=
+i_=3DEVKsoMn7cW0Z96fFFNri6y4x7LLIUjMkP1Ma2qihl2uCPUYnZnFdViZYHXIcVJ2F2UhIso=
+LcSdp15pdyqgVZ6uQl5XYTSndmrjriP2qFmwqqtZfBDWF2WPzDf7A9GuVdtN3nOCR2ODsNvqERf=
+AnsGO0mJvyu-wwnZmDFYAImN03P5ckGwU3S50qrMTUDTukBXI4vS_-nfeC8DcSRHidnmzDzq1eq=
+CCwCA41_KcFslXe3FFHVywwnknNPS9bvMGe7tPbOy6BvH11nr7vwjUii2xsber_s01tLsDxBOES=
+eXFCVOaUW9GIoJVJWz67WyX33f0mL3l0OGg=2E&_di_=3Dqnp793qmnrtfufll6kc1qo7vdaumi=
+3qn63jiogih9c3bg7hsg9vg=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22=
+border:0; text-decoration:none;=22>
+                                                    <img class=3D=22=22 src=
+=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/me=
+diasatu005/contentlibrary/=21blocks/images/app_huwei_v2=2Epng=22 alt=3D=22=
+=22 width=3D=22130=22 style=3D=22width:130px;=22>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <=21--=5Bif gte mso 9=5D>
+                                    </td></tr></table>
+                                    <=21=5Bendif=5D-->
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22ZZ=
+_F09A_Links=22>
+<=21-- Edit below this section
+       Edit above this section -->
+<table class=3D=22m_w100pc=22 align=3D=22center=22 border=3D=220=22 cellpad=
+ding=3D=220=22 cellspacing=3D=220=22 width=3D=22660=22 style=3D=22margin:au=
+to; width:660px;=22>
+               <tr>
+                   <td valign=3D=22top=22 colspan=3D=222=22 style=3D=22vert=
+ical-align:top; padding:0; font-size:0; line-height:0; =22>
+						<table class=3D=22m_w100pc=22 border=3D=220=22 cellpadding=3D=220=22 =
+cellspacing=3D=220=22 width=3D=22660=22 align=3D=22center=22 valign=3D=22to=
+p=22 style=3D=22margin:auto; width:660px;=22>
+                           <tr>
+                               <td valign=3D=22top=22 style=3D=22background=
+-color:=23df1000; vertical-align:top; font-size:0; line-height:0;=22>
+                                   <=21--LOGO IMAGE-->
+                                   <a href=3D=22https://service-mail=2Emy=
+=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcC=
+nNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBACC&_ei_=3DEVKsoM=
+n7cW0Z96fFFNri6y5C2yEI4wC-a2cym2plEZQKy0JoAsRjCRLeyj9Z665LxdAAXJ23huxM1aT7K=
+7hdIGF6CsGK_4o-r3t-xgCi-r_2LQPLyBUoSeDpp3Au81WWOaFNX_YXDjG8H0B4pze6P55A91Lw=
+TQCcdZthyk7ccO0x9Dxjj5zh_79jtssBuAM0-9vWf8TRafTyKR1OfJXe-wvLORdCpcO8QstrM-b=
+RgV9blp1wcwxGZilBiTdTUwvFskw5VLLMpBmWCdQh4MC7Z_NPUdfihqwz6s7f1ESn3NjCjDYGiv=
+6Gkd00=2E&_di_=3Dnhpos6cos1060n6johukbnkd91ap9m1r1pss6p76drdrc0ovskcg=22 st=
+yle=3D=22border:0; text-decoration:none;=22>
+                                       <img class=3D=22m_h=22 src=3D=22http=
+s://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsysimages/mediasatu005=
+/contentlibrary/=21blocks/images/img-mm-header-desktop-nonloy=2Epng=22 widt=
+h=3D=22660=22 height=3D=2260=22 style=3D=22border:0; width:660px; height:60=
+px;=22>
+                                       <=21--=5Bif =21mso=5D><=21-- mobile =
+image -->
+                                       <img class=3D=22m_d_b m_w100pc m_hau=
+to=22 src=3D=22https://service-mail=2Emy=2Emediamarkt=2Ech/assets/responsys=
+images/mediasatu005/contentlibrary/=21blocks/images/img-mm-header-mobile-no=
+nloy=2Epng=22 alt=3D=22=22 width=3D=22320=22 style=3D=22display:none; heigh=
+t:auto; width:100%;=22>
+                                       <=21=5Bendif=5D--><=21---->
+                                       <=21--=5Bif gte mso 15=5D><br />&nbs=
+p;<=21=5Bendif=5D-->
+                                   </a>
+                               </td>
+                           </tr>
+                       </table>
+						 <table class=3D=22m_w100pc=22 border=3D=220=22 cellpadding=3D=220=22=
+ cellspacing=3D=220=22 width=3D?660? align=3D?center? valign=3D?top? style=
+=3D?margin:auto; width:660px;?>
+                           <tr>
+                               <td class=3D=22=22 valign=3D=22top=22 align=
+=3D=22center=22 style=3D=22padding:32px; mso-padding-alt:28px 32px 32px 32p=
+x; color:=233A3A3A; font-family:arial,helvetica,sans-serif; font-size:15px;=
+ line-height:19px; text-align: center; vertical-align:top; padding-top:10px=
+; padding-bottom:20px;=22>Du erh=C3=A4ltst diesen Newsletter, weil du den M=
+ediaMarkt-Newsletter abonniert hast=2E Wenn du diesen nicht mehr erhalten m=
+=C3=B6chtest, melde dich bitte <a href=3D=22https://service-mail=2Emy=2Emed=
+iamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcCnNnzfW=
+uTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBBRC&_ei_=3DET7WGXmmPyMa=
+Awvci8j54yGGHGwVq85pQkUdzw6ligUkXBV5WKfipL5277tPc7oEWIai0gD6Df4MlAIgxJf1epY=
+E3ay-gqR8v6lYwgmnW-gaGXYnJkUf4YuPpb8ktzaje0DyyvVQ_fjQAgZ9qqsaFA_qaxhFgt86oG=
+rAo7zT7bc-dQU6cVVojUTDTzUY0OYa6mZit2AY0CXqZM3wJH1PBHZsb1r7li7g31fMK79GictwJ=
+4uwvjGseQA=2E&_di_=3D36qlllboq2tfpl9huauasdr75oo6lp83qn0snlaeqcjgtosae8s0=
+=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22color:=233A3A3A; font-f=
+amily:arial,helvetica,sans-serif; font-size:15px; line-height:19px; text-de=
+coration:none;=22><strong><u>hier</u></strong></a> ab=2E<br>Bitte beachte: =
+Wenn du Push-Benachrichtigungen in deiner MediaMarkt-App aktiviert hast, er=
+h=C3=A4ltst du weiterhin allgemeine Werbe-Push-Nachrichten in der App=2E We=
+nn du Produkt-Benachrichtigungen (Preisalarm, Produktverf=C3=BCgbarkeit) ak=
+tiviert hast, erh=C3=A4ltst du diese weiterhin via E-Mail oder Push-Nachric=
+ht=2E</td>
+                           </tr>
+                       </table>
+						<table class=3D=22m_w100pc=22 border=3D=220=22 cellpadding=3D=220=22 =
+cellspacing=3D=220=22 align=3D=22center=22 valign=3D=22top=22 style=3D=22ma=
+rgin:auto;=22>
+                           <tr>
+                               <td align=3D=22center=22 style=3D=22border-t=
+op:2px solid =23CCCCCC; border-bottom:2px solid =23cccccc;=22>
+                                   <table class=3D=22m_w100pc=22 border=3D=
+=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22left=22 vali=
+gn=3D=22top=22 style=3D=22margin:auto;=22>
+                                       <tr>
+                                           <td valign=3D=22top=22 style=3D=
+=22vertical-align:top; padding:16px 0; font-size:0; line-height:0;=22>
+                                               <=21--=5Bif gte mso 9=5D>
+                                               <table border=3D=220=22 cell=
+padding=3D=220=22 cellspacing=3D=220=22 align=3D=22left=22 valign=3D=22top=
+=22><tr><td valign=3D=22top=22>
+                                               <=21=5Bendif=5D-->
+                                               <table class=3D=22m_w50pc=22=
+ border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22le=
+ft=22 valign=3D=22top=22 width=3D=22220=22 style=3D=22margin:auto; width:22=
+0px;=22>
+                                                   <tr>
+                                                       <td class=3D=22m_p8_=
+24 m_tal=22 align=3D=22center=22 style=3D=22text-align:center;=22>
+                                                           <a href=3D=22htt=
+ps://service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQ=
+G5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3=
+DSSSBBTC&_ei_=3DEVKsoMn7cW0Z96fFFNri6y7UcLxaCktHiE8yUecVqlzEiaNYbAn7Xw623c0=
+H3OHWuq5KdFG1KGLa0WzUUHKtcOu31HuMOzHA5N5_6aFul1TD4nabQJDjU7ETqXYDiHDXp0fwbX=
+f4KOuR753zciTVC-6MOn5YyFUYpV8fU_tz_lYQoIvcz1Gfjisj0fs5z0c-GHXdZltMm5oJrIa3r=
+sbRJubapvbleFSyTCV4lnwTVHt0d0u3N5Ra-EgN8eG6IMorOTG0Wb8DHW8M6duzTeb4d-cW87t8=
+7B_yzUERsdlJYJSJLU4BXiA1cG6KZLN4=2E&_di_=3D4jobk2ti7iafvfrqh3q9907pi9m5gvdf=
+1gi5o5u38d90e4qqudpg=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22col=
+or:=233a3a3a; font-family:Arial, Helvetica, sans-serif; font-size:16px; lin=
+e-height:19px; text-decoration:none;=22>
+                                                               Kontakt
+                                                           </a>
+                                                       </td>
+                                                   </tr>
+                                               </table>
+                                               <=21--=5Bif gte mso 9=5D>
+                                                       </td><td>
+                                               <=21=5Bendif=5D-->
+                                               <table class=3D=22m_w50pc=22=
+ border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22le=
+ft=22 valign=3D=22top=22 width=3D=22220=22 style=3D=22margin:auto; width:22=
+0px;=22>
+                                                   <tr>
+                                                       <td class=3D=22m_p8_=
+24 m_tal=22 align=3D=22center=22 style=3D=22text-align:center;=22>
+                                                           <a href=3D=22htt=
+ps://service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQ=
+G5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3=
+DSSSBBWC&_ei_=3DEVKsoMn7cW0Z96fFFNri6y5ACsYU-FvjMizxXPehnmtPMAUtTtFZXOjDPEd=
+dlsztoqId_RZDljUx1Qpv4JR8jPA-IijjmVqnPmKKs6cmBIm8mQA3QgvaZ69qutzdSIsYp8SP-y=
+lwl-XktTLtdk9ScYOHyzux3e5WcMRBCfxvth848-EAASw5HncYmbouGui-NDWZKy2g6i5LWX4y0=
+5i_fI7Mb06IBB_SCVvFWT1JBc-hV9bkfk6FEzvqjBQeRcrb386hYwSwF-r7VFhT0UiWrvL947BF=
+_QcBIgqDtTvmcjyMNf2CR9CNOSygjGzmLG7M-5VSkPKJ_vGs2f9b=2E&_di_=3Dfld1qnavvj3i=
+o18mpkeqqoc4gs2j9tqlit1gi12hmria8qsooup0=22 target=3D=22_blank=22 title=3D=
+=22=22 style=3D=22color:=233a3a3a; font-family:Arial, Helvetica, sans-serif=
+; font-size:16px; line-height:19px; text-decoration:none;=22>
+                                                               Impressum
+                                                           </a>
+                                                       </td>
+                                                   </tr>
+                                               </table>
+                                               <=21--=5Bif gte mso 9=5D>
+                                                       </td><td>
+                                               <=21=5Bendif=5D-->
+                                               <table class=3D=22m_w50pc=22=
+ border=3D=220=22 cellpadding=3D=220=22 cellspacing=3D=220=22 align=3D=22le=
+ft=22 valign=3D=22top=22 width=3D=22220=22 style=3D=22margin:auto; width:22=
+0px;=22>
+                                                   <tr>
+                                                       <td class=3D=22m_p8_=
+24 m_tal=22 align=3D=22center=22 style=3D=22text-align:center;=22>
+                                                           <a href=3D=22htt=
+ps://service-mail=2Emy=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQ=
+G5itkCLS1gzdWXLCaiqOcCnNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3=
+DSSSBBAC&_ei_=3DEVKsoMn7cW0Z96fFFNri6y4oUEZ81G1qIfE8JPO-SOVSsLxi-Bm9Wj43LTz=
+doTn1XvzMJc91oD0Kgc5aLZ_Bj_04wqFgm6Wx7VPQNbfmH0PhpFtobYwo08CW0qLgDyjGLDorv1=
+0CWS7XEyfjjIstjoZgbCDMi-MZovAIjHDQo4mIskiBltmYnB5WWXrbpXhHBZQndtObmbYR3Z4Fc=
+NcE-iF4p7T76pRUZmMZEg5yPOdnuD5UIrBUAADjrLNMyuJXYos74WK2jUtDNay_SB2IfZEZc0r6=
+sjIDCw_NTYZ4kmHM1YQZ1CnXlXVY3fDWltx64kKxFKvLeckrACPwmIUa_YqiTeMIIU5VRbkPRw=
+=2E&_di_=3Drfdl2uk3qtnvbo4unmi22vlirq54bmdfm9vvorba6988ml3h7gu0=22 target=
+=3D=22_blank=22 title=3D=22=22 style=3D=22color:=233a3a3a; font-family:Aria=
+l, Helvetica, sans-serif; font-size:16px; line-height:19px; text-decoration=
+:none;=22>
+                                                               Datenschutz
+                                                           </a>
+                                                       </td>
+                                                   </tr>
+                                               </table>
+                                               <=21--=5Bif gte mso 9=5D>
+                                                       </td><td>
+                                            </tr></table>
+                                               <=21=5Bendif=5D-->
+                                           </td>
+                                       </tr>
+                                   </table>
+                               </td>
+                           </tr>
+                       </table>
+
+                   </td>
+               </tr>
+           </table>
+</td>
+                                    </tr>
+                                    <tr>
+                                       <td data-content-region-name=3D=22ZZ=
+_F10A_Legal=22>
+</td>
+                                         <tr>
+                                       <td data-content-region-name=3D=22ZZ=
+_F10B_Legal=22>
+<table class=3D=22m_w100pc=22 border=3D=220=22 cellpadding=3D=220=22 cellsp=
+acing=3D=220=22 valign=3D=22top=22 align=3D=22center=22 style=3D=22margin:a=
+uto; width:660px;=22>
+                <tr>
+                    <td valign=3D=22top=22 style=3D=22padding:0;=22>
+   =20
+                        <table class=3D=22m_p20=22 border=3D=220=22 cellpad=
+ding=3D=220=22 cellspacing=3D=220=22 valign=3D=22top=22 style=3D=22margin:a=
+uto; width:100%=22>
+                            <tr>
+                                <td class=3D=22m_w100pc=22 valign=3D=22top=
+=22 align=3D=22left=22 style=3D=22color:=237d7d7d; font-family:arial,helvet=
+ica,sans-serif; font-size:14px; line-height:18px; vertical-align:top; paddi=
+ng-top:10px; padding-bottom:24px;=22><a href=3D=22https://service-mail=2Emy=
+=2Emediamarkt=2Ech/pub/cc?_ri_=3DX0Gzc2X%3DCQjkPkSSRQG5itkCLS1gzdWXLCaiqOcC=
+nNnzfWuTzd3M4gimzb2yo00zeKRNcTenzcvL8sUK9ivzbVXtpKX%3DSSSBBRC&_ei_=3DET7WGX=
+mmPyMaAwvci8j54yGGHGwVq85pQkUdzw6ligUkXBV5WKfipL5277tPc7oEWIai0gD6Df4MlAIgx=
+Jf1epYE3ay-gqR8v6lYwgmnW-gaGXYnJkUf4YuPpb8ktzaje0DyyvVQ_fjQAgZ9qqsaFA_qaxhF=
+gt86oGrAo7zT7bc-dQU6cVVojUTDTzUY0OYa6mZit2AY0CXqZM3wJH1PBHZsb1r7li7g31fMK79=
+GictwJ4uwvjGseQA=2E&_di_=3D36qlllboq2tfpl9huauasdr75oo6lp83qn0snlaeqcjgtosa=
+e8s0=22 target=3D=22_blank=22 title=3D=22=22 style=3D=22color:=237d7d7d; fo=
+nt-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:18px; t=
+ext-decoration:none;=22></a>Verkauf nur an Endverbraucher und in haushalts=
+=C3=BCblichen Mengen=2E Gilt nur f=C3=BCr von MediaMarkt vertriebene Produk=
+te=2E Alle Preise inkl=2E MWST und vorgezogener Recyclinggeb=C3=BChr (vRG)=
+=2E Irrtum, Druckfehler und Preis=C3=A4nderungen w=C3=A4hrend der Aktion vo=
+rbehalten=2E<br><br> &copy; 2026
+    MediaMarkt
+	Schweiz
+	</td>
+    </tr>
+    </table>
+</td>
+</tr>
+</table></td>
+                                    </tr>
+                                 </table>
+                              </td>
+                           </tr>
+                        </table>
+                     </td>
+                  </tr>
+               </table>
+            </td>
+         </tr>
+      </table>
+   </body>
+</html>
+
+
