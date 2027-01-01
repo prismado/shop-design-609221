@@ -5,7 +5,26 @@
 	var iconOk    = toast.querySelector('.toast-icon-success');
 	var iconError = toast.querySelector('.toast-icon-error');
 	var text      = toast.querySelector('.toast-text');
+	var closeBtn  = toast.querySelector('.toast-close');
 	var hideTimer = null;
+
+	// -- Sofortiges Ausblenden, sowohl vom Auto-Hide-Timeout als auch vom manuellen
+	// Schliessen-Button genutzt, damit wichtige Meldungen nicht zwingend die volle `delay`
+	// abwarten müssen, sondern vom Benutzer selbst weggeklickt werden können.
+	function hideToast() {
+		clearTimeout(hideTimer);
+		toast.classList.add('opacity-0', '-translate-y-2');
+		setTimeout(function () {
+			toast.classList.add('hidden');
+			toast.classList.remove('flex');
+			processToastQueue();
+		}, 300);
+	}
+
+	closeBtn.addEventListener('click', function (e) {
+		e.stopPropagation(); // -- nicht den `url`-Klick des ganzen Toasts auslösen
+		hideToast();
+	});
 
 	// -- Warteschlange: mehrere showToast()-Aufrufe kurz hintereinander (z. B. gestaute
 	// Toast-Notes aus get_toast_notes()) würden sich sonst gegenseitig überschreiben, da es
@@ -63,12 +82,5 @@
 		});
 
 		clearTimeout(hideTimer);
-		hideTimer = setTimeout(function () {
-			toast.classList.add('opacity-0', '-translate-y-2');
-			setTimeout(function () {
-				toast.classList.add('hidden');
-				toast.classList.remove('flex');
-				processToastQueue();
-			}, 300);
-		}, next.delay);
+		hideTimer = setTimeout(hideToast, next.delay);
 	}
