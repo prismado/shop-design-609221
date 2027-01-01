@@ -24,12 +24,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>O-Detail Cust (Adm) &middot; <% $C->{CONFIG}->{HTTP_HOST} %></title>
+<title>Adx | O-Detail <% $id %> Cust &middot; <% $C->{CONFIG}->{HTTP_HOST} %></title>
 <&_includes/header_meta_theme.html&>
 </head>
-<!--[if (gt IE 9)|!(IE)]><!-->
 <body class="">
-<!--<![endif]-->
 <&_includes/adm_navbar.html, C => $C, UID => $UID&>
 <&_includes/dashboard_mainmenu_hor.html, C => $C&>
 <div id="sidebar-nav"><& _includes/dashboard_sidebar_nav.html, license=>$license, C=>$C &></div>
