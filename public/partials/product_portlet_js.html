@@ -23,7 +23,7 @@ function addProductToBasket(el, prodId) {
 					openModal(el.dataset.openModal);
 				} else {
 % #					Der Artikel wurde hinzugefügt
-				showToast(true, '<% $C->lbl('item_added', $lang) %><br><b><% $C->txt('to_basket', $lang) %></b>',
+				showToast(true, '<div class="flex items-center gap-2"><span><% $C->lbl('item_added', $lang) %></span></div><br><b><% $C->txt('to_basket', $lang) %></b>',
 								7000, data.img, '/basket');
 				}
 
