@@ -57,6 +57,15 @@
 
 	my $custom = $C->{CONFIG}->{custom};
 	my $cur_theme = $C->{CONFIG}->{theme};
+
+	my $m2 = $C->exec(
+		comp_file => 'confirm_cust_inc.html',
+		dir       => 'mail_templates',
+		order_id  => $id,
+		A         => $A
+	);
+	
+	# XX $m2->{out};
 </%init>
 % if ($bResend or $bResendAdm) {
 	<% $C->bootstrap_alert((join ', ', @msgs), 'success', 'margin-top:10px') %>
@@ -74,7 +83,8 @@
 
 %	if ($cur_theme eq 'algonetic') {
 		<center><h6>Standard Customer Template <small>&ndash; N612081</small></h6></center>
-		<& ../_mail_templates/confirm_cust_inc_de.html, order_id => $id &>
+		<% $m2->{out} %>
+% # XX		<& ../_mail_templates/confirm_cust_inc_de.html, order_id => $id &>
 %	}
 %	elsif ($cur_theme eq 'auctionline') {
 		<&../custom/auctionline/mail_templates/confirm_cust_inc_de.html, order_id => $id&>
