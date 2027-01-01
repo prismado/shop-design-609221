@@ -230,7 +230,6 @@ foreach my $order_ref (@{ $data->{orders} }) {
 
 		my ($exists, $stock_count) = @{$C->query("select id, `count` from products where id=$prod_id")};
 		unless ($exists) {
-			# XXX my $second_try_sku = $line->{product_shop_sku} // 0;
 			my $second_try_sku = $product_shop_sku // 0;
 			print $C->now(12), " - Error E610201: Prod-ID $prod_id NOT found! - 2nd try: $second_try_sku\n";
 			$prod_id = (split /C/, $second_try_sku)[0] // 0; # -- 30Oct2026
