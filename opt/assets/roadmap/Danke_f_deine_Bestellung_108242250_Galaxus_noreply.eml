@@ -1,0 +1,1194 @@
+Return-Path: <bounces+12270525-5be0-digitex=algonetic.ch@em9954.notifications.galaxus.ch>
+Delivered-To: reto@eszh.ch
+Received: from con2.luckywork.net ([172.22.1.253])
+	by 08a4054c28ad with LMTP
+	id Cf0eDt3W1WW5VgAATrOVeQ
+	(envelope-from <bounces+12270525-5be0-digitex=algonetic.ch@em9954.notifications.galaxus.ch>)
+	for <reto@eszh.ch>; Wed, 21 Feb 2024 11:56:29 +0100
+Received: from urk.ch2.be (mx1.publigate.com [193.30.120.36])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by con2.luckywork.net (Postcow) with ESMTPS id 6841FE21B84
+	for <reto@eszh.ch>; Wed, 21 Feb 2024 11:56:16 +0100 (CET)
+Authentication-Results: con2.luckywork.net;
+	dkim=pass header.d=notifications.galaxus.ch header.s=s1 header.b=CnUu8m0M;
+	dmarc=pass (policy=reject) header.from=galaxus.ch;
+	spf=fail (con2.luckywork.net: domain of "bounces+12270525-5be0-digitex=algonetic.ch@em9954.notifications.galaxus.ch" does not designate 193.30.120.36 as permitted sender) smtp.mailfrom="bounces+12270525-5be0-digitex=algonetic.ch@em9954.notifications.galaxus.ch"
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=eszh.ch;
+	s=dkim; t=1708512986;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:dkim-signature;
+	bh=oQfdkpRx6JlkgBW2udng8SsSgIKsbPWaFDpZoekZy4U=;
+	b=ZS3uo5UUheKDc6zOyYju57l97LLLShyTk9haq5KOMIbFaK2OPPpyt/SKWC2EwDSfsI5xxT
+	qBfM5yPidKnreebcFVUjvQdri4dtqWTWGEwdypcCmxerP2ebLKjyr0d51TfNuP969pu/w5
+	x5A6685tAK/90amXpVPMeO+abNweJTQ=
+ARC-Authentication-Results: i=1;
+	con2.luckywork.net;
+	dkim=pass header.d=notifications.galaxus.ch header.s=s1 header.b=CnUu8m0M;
+	dmarc=pass (policy=reject) header.from=galaxus.ch;
+	spf=fail (con2.luckywork.net: domain of "bounces+12270525-5be0-digitex=algonetic.ch@em9954.notifications.galaxus.ch" does not designate 193.30.120.36 as permitted sender) smtp.mailfrom="bounces+12270525-5be0-digitex=algonetic.ch@em9954.notifications.galaxus.ch"
+ARC-Seal: i=1; s=dkim; d=eszh.ch; t=1708512986; a=rsa-sha256; cv=none;
+	b=o39FSaPBUPJ4eaORAznFFunhbNKshEhSWvcj0/BMrLvIj24upb71jQ+EFdWt44gmvpyz2n
+	KAk+KBEv3JbNevZtA4+Ey8d7BTLH+kM7bVO9EwoXbvJ/mlOd+Nqnnm+a91/UPZVvTPazra
+	8m2MDDy2KN0CjI5q2tqAcHNXezyVlsA=
+Received: from urk.ch2.be (localhost [127.0.0.1])
+	by urk.ch2.be (Postfix) with ESMTP id 35F78C030F
+	for <digitex@algonetic.ch>; Wed, 21 Feb 2024 11:56:02 +0100 (CET)
+X-Fuglu-Suspect: 316d2d55444c4a5bb9464f744b6f6239
+X-Fuglu-Spamstatus: NO
+X-Spam-Checker-Version: SpamAssassin 3.4.2 (2018-09-13) on urk.ch2.be
+X-Spam-Status: No, score=-1.9 required=3.9 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HTML_FONT_LOW_CONTRAST,HTML_MESSAGE,
+	MIME_HTML_ONLY,SPF_HELO_NONE,T_KAM_HTML_FONT_INVALID,
+	T_SCC_BODY_TEXT_LINE,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+Received: from o5.transactional.digitecgalaxus.ch (o5.transactional.digitecgalaxus.ch [198.37.153.54])
+	by urk.ch2.be (Postfix) with ESMTPS
+	for <digitex@algonetic.ch>; Wed, 21 Feb 2024 11:56:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=notifications.galaxus.ch;
+	h=content-transfer-encoding:content-type:from:mime-version:subject:to:
+	cc:content-type:from:subject:to;
+	s=s1; bh=oQfdkpRx6JlkgBW2udng8SsSgIKsbPWaFDpZoekZy4U=;
+	b=CnUu8m0MbjUGbZn2t//jIpyNeiq1hHHcVPrqFgaRnH7GbffeM+eSHdbEX8xdMX6xN0fE
+	sY/Mb4Q5a3RWUhvlNGJvXE5urYoNzNxA58yE0I9R1sT3Awdd7qYzyzyhp7+Wbtf5yZfwCh
+	u2Unm/rd6+nO3VRQy0Ed70/FXwRzf8ZvaX4C1Yd5qI6zj/F+uWGjvg6F+Y4JaTy052Aldn
+	uWY3h+Zi7Q1jH94XUUtSIDPxFqTqtUEyaeAhFpCWW5gxfcGaI/esSQLIK2b+IY/osrhGDu
+	qpYQRzOiqSS/NmTogb0qx6rKgeRYzkxk6YTNI/ZF0PLYobe8B2yjHOrKQxc080gw==
+Received: by filterdrecv-7db6f87648-kpv5c with SMTP id filterdrecv-7db6f87648-kpv5c-1-65D5D6C3-C
+        2024-02-21 10:56:03.339878321 +0000 UTC m=+10944863.546826816
+Received: from MTIyNzA1MjU (unknown)
+	by geopod-ismtpd-1 (SG) with HTTP
+	id yuUzVKMDRQ-uC9Wlx1AA7A
+	Wed, 21 Feb 2024 10:56:03.108 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Wed, 21 Feb 2024 10:56:03 +0000 (UTC)
+From: Galaxus <noreply@notifications.galaxus.ch>
+Mime-Version: 1.0
+Message-ID: <yuUzVKMDRQ-uC9Wlx1AA7A@geopod-ismtpd-1>
+Subject: Danke =?UTF-8?B?ZsO8cg==?= deine Bestellung 108242250
+X-SG-EID: 
+ =?us-ascii?Q?qiouikbpsbiV7o3vbABLJGlz1InJvg8X7QlcECmETG6eW1AtnxpU24+ynPbIvP?=
+ =?us-ascii?Q?zjVzQ1ZxpY5CBQT=2Fj3SkZTcb57cqlqZXbp84Qdz?=
+ =?us-ascii?Q?ooroBLTLMP8iJ=2FaPeUeS7d1tawWnC=2FwP7Lqlgay?=
+ =?us-ascii?Q?ItdNbG0GPPPWEHQKWqQK6oW1JUqXiQuGuRJHbPG?=
+ =?us-ascii?Q?c1V=2FjudxgMbpANg5dWwiGyu429PeSYqSddI3EkB?=
+ =?us-ascii?Q?nbmq6YDtXDRWe2xOtSvdXwvYBlxP5+aIlrMdur?=
+X-SG-ID: 
+ =?us-ascii?Q?N2C25iY2uzGMFz6rgvQsb8fsR6rQXWjiKbJ+=2FEyKp2=2FHcmOkWc8m9ZdXwAteVP?=
+ =?us-ascii?Q?osJJoBy1retjoBZdiZtk8W=2F1=2FtYjVMUfjNhd+K4?=
+ =?us-ascii?Q?jU9pSengqUYOPWfRET7SCqNeOdh6BHQt+NAEbv0?=
+ =?us-ascii?Q?aGylOvbDY4=2FdCJWZXddcIHtY4twcJc1Z8bbUTFf?=
+ =?us-ascii?Q?HW0b43lJ=2FbL6hFYlSdg5PQz4rQDc9xWwNqzGgnY?=
+ =?us-ascii?Q?PqO9Lk4dRscvpmLYWd1JYqOva4JA7vuuGHzXJH+?=
+ =?us-ascii?Q?Og3KZ6Cm72YOQtikTFGLKMr=2FQnDVmTFgpwixmtg?=
+ =?us-ascii?Q?Btnk75HDElOS9=2FQ3Hnhl4Z=2FjH3KtDjMwbyfFs8t?=
+ =?us-ascii?Q?xtOAoA318DIflQcw84c2EzeK7g3Fe+f=2FJM1mr7m?=
+ =?us-ascii?Q?WVMpF20Mma7ufnKq7OKFmnMFQCwySsB68e2ZWji?=
+ =?us-ascii?Q?7Jr4osz=2Fk0YZsxYaHOBAhtXjjmu2=2FGZoCHkj+3D?=
+ =?us-ascii?Q?CKd0IB09nAqQz5oh8zKXMGCTxNTuc66z7CGuYei?=
+ =?us-ascii?Q?5DVwSoq6bz4r74x2wlmNS4Tuu+UtVsu88xyvles?=
+ =?us-ascii?Q?sYb7voTqTFQI80b85rdNG3fMmNVxj1sJTqj3mrf?=
+ =?us-ascii?Q?N5IDWDI=2FqbRzQm1rEDciW1SJq01l1X00cNI1YxS?=
+ =?us-ascii?Q?cZxXvyPQiRRWBMdlXwRogckDSBib=2FVjOoARZ+8n?=
+ =?us-ascii?Q?Vjc1gD+wMxUmhmAHObuLQqaMtQIkyPddOkTOCHu?=
+ =?us-ascii?Q?S2HYgpUtzDgAwt9IMJmW2=2FoD2dkJWKS63VoMS4w?=
+ =?us-ascii?Q?6QyqzGnwmmfobMKQeg5n4ORxyhJTvfvXt+ADTg8?=
+ =?us-ascii?Q?=2F=2FQHbgjr7nw00k+qSJ86+mbGlqqojEESarhwNYd?=
+ =?us-ascii?Q?iTiO1+bQq3YXBlZShqw5mLE33qcHA?=
+To: digitex@algonetic.ch
+X-Entity-ID: mXe/GsX5hXwHmQsV1bCWwQ==
+X-Last-TLS-Session-Version: TLSv1.2
+X-Spamd-Result: default: False [-3.02 / 1000.00];
+	BAYES_HAM(-4.10)[96.38%];
+	IP_REPUTATION_HAM(-1.41)[asn: 197540(-0.40), country: DE(-0.01), ip: 193.30.120.36(-1.00)];
+	ZERO_FONT(1.00)[17];
+	MANY_INVISIBLE_PARTS(1.00)[10];
+	MV_CASE(0.50)[];
+	DMARC_POLICY_ALLOW_WITH_FAILURES(-0.50)[];
+	MID_RHS_NOT_FQDN(0.50)[];
+	MIME_HTML_ONLY(0.20)[];
+	R_DKIM_ALLOW(-0.20)[notifications.galaxus.ch:s=s1];
+	MX_GOOD(-0.01)[];
+	FORGED_SENDER_FORWARDING(0.00)[];
+	R_SPF_FAIL(0.00)[-all];
+	RCPT_COUNT_ONE(0.00)[1];
+	ARC_NA(0.00)[];
+	FORGED_RECIPIENTS(0.00)[m:digitex@algonetic.ch,s:reto@eszh.ch];
+	RCVD_COUNT_FIVE(0.00)[5];
+	BCC(0.00)[];
+	PREVIOUSLY_DELIVERED(0.00)[digitex@algonetic.ch];
+	FROM_HAS_DN(0.00)[];
+	FROM_NEQ_ENVFROM(0.00)[noreply@notifications.galaxus.ch,bounces@em9954.notifications.galaxus.ch];
+	RCVD_TLS_LAST(0.00)[];
+	ASN(0.00)[asn:197540, ipnet:193.30.120.0/22, country:DE];
+	SPF_FAIL_FORWARDING(0.00)[];
+	TO_DN_NONE(0.00)[];
+	FORWARDED(0.00)[digitex@algonetic.ch];
+	RBL_SENDERSCORE_FAIL(0.00)[193.30.120.36:query timed out];
+	TAGGED_FROM(0.00)[12270525-5be0-digitex=algonetic.ch];
+	ARC_SIGNED(0.00)[eszh.ch:s=dkim:i=1];
+	DMARC_POLICY_ALLOW(0.00)[galaxus.ch,reject];
+	MIME_TRACE(0.00)[0:~];
+	DKIM_TRACE(0.00)[notifications.galaxus.ch:+];
+	RCPT_MAILCOW_DOMAIN(0.00)[eszh.ch];
+	FORGED_SENDER(0.00)[noreply@notifications.galaxus.ch,bounces@em9954.notifications.galaxus.ch];
+	FORGED_RECIPIENTS_FORWARDING(0.00)[]
+X-Rspamd-Queue-Id: 6841FE21B84
+
+
+		<!DOCTYPE html>
+		<html>
+      <head>
+        <script type=3D"application/ld+json">[{"@context":"http://schema.or=
+g/","@type":"Organization","logo":"https://static.digitecgalaxus.ch/Files/p=
+ersonalization/logos/logo_square_galaxus.png"}]</script>
+        <title>OrderConfirmationMail</title>
+				<meta charset=3D"utf-8">
+				<meta content=3D"width=3Ddevice-width" name=3D"viewport">
+				<meta content=3D"IE=3Dedge" http-equiv=3D"X-UA-Compatible">
+				<meta name=3D"x-apple-disable-message-reformatting">
+				<style type=3D"text/css">@font-face {
+  font-family: Gibson;
+  font-style: normal;
+  font-weight: 300;
+  mso-font-alt: "sans-serif";
+  src: url(https://static.digitecgalaxus.ch/Files/personalization/newslette=
+r/fonts/Gibson-Light-webfontHinted.woff) format("woff");
+}
+
+@font-face {
+  font-family: Gibson;
+  font-style: normal;
+  font-weight: 400;
+  mso-font-alt: "sans-serif";
+  src: url(https://static.digitecgalaxus.ch/Files/personalization/newslette=
+r/fonts/Gibson-Regular-webfont.woff) format("woff");
+}
+
+@font-face {
+  font-family: Gibson;
+  font-style: normal;
+  font-weight: 600;
+  mso-font-alt: "sans-serif";
+  src: url(https://static.digitecgalaxus.ch/Files/personalization/newslette=
+r/fonts/Gibson-SemiBold-webfont.woff) format("woff");
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 300;
+  mso-font-alt: "sans-serif";
+  src: url(https://static.digitecgalaxus.ch/Files/personalization/newslette=
+r/fonts/Roboto-Light.woff) format("woff");
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 400;
+  mso-font-alt: "sans-serif";
+  src: url(https://static.digitecgalaxus.ch/Files/personalization/newslette=
+r/fonts/Roboto-Regular.woff) format("woff");
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 600;
+  mso-font-alt: "sans-serif";
+  src: url(https://static.digitecgalaxus.ch/Files/personalization/newslette=
+r/fonts/Roboto-Bold.woff) format("woff");
+}
+</style>
+				<style type=3D"text/css">
+  * {
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+html {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+}
+
+body {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Prevent WebKit and Windows mobile changing default text sizes */
+body,
+table,
+td,
+a {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/* Remove spacing between tables in Outlook 2007 and up */
+table,
+td {
+  mso-table-lspace: 0 !important;
+  mso-table-rspace: 0 !important;
+}
+
+table {
+  margin: 0 auto !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  table-layout: fixed !important;
+}
+
+/* RESET STYLES */
+img {
+  height: auto;
+  border: 0;
+  -ms-interpolation-mode: bicubic; /* Allow smoother rendering of resized i=
+mage in Internet Explorer */
+  line-height: 100%;
+  outline: none;
+  text-decoration: none;
+}
+
+.imageWrapper {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* iOS BLUE LINKS */
+a[x-apple-data-detectors] {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  text-decoration: none !important;
+}
+
+a {
+  text-decoration: none;
+}
+
+sup {
+  line-height: 0;
+  vertical-align: super;
+}
+
+.table-layout-fixed {
+  table-layout: fixed !important;
+}
+
+.hidden {
+  display: none;
+}
+
+@media screen and (min-width: 600px) {
+  .hidden-xs-up {
+    display: none !important;
+    mso-hide: all;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .show-xs {
+    display: table-cell !important;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .responsive {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-right: none !important;
+    direction: ltr !important;
+  }
+
+  .hidden-xs,
+  .referralMobile-up,
+  .links-primary-xs-up {
+    display: none !important;
+    mso-hide: all;
+  }
+}
+
+  .sectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.sectionSubtitle {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.sectionCallToActionMobile {
+  display: none;
+}
+
+@media screen and (max-width: 599px) {
+  .sectionTitle {
+    padding-top: 16px;
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .sectionCallToAction {
+    display: none;
+  }
+
+  .sectionCallToActionMobile {
+    display: table;
+  }
+}
+
+  .button {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+@media screen and (max-width: 599px) {
+  .button {
+    width: calc(100% - 48px) !important;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+}
+
+  @media screen and (max-width: 599px) {
+  .link-secondary-separator {
+    display: none;
+  }
+
+  .link-secondary {
+    display: block;
+  }
+
+  .link-secondary-margin {
+    margin-top: 8px;
+  }
+}
+
+ =20
+ =20
+ =20
+ =20
+ =20
+</style>
+				<!--[if mso]><style type=3D"text/css">body,
+table,
+table td,
+table tr,
+tr,
+a,
+strong,
+small,
+span { font-family: Arial !important; }
+</style><![endif]-->
+        <![endif]-->
+			</head>
+      <body style=3D"background-color:#ECECEC; height:100%; mso-line-height=
+-rule: exactly;" bgcolor=3D"#ECECEC">
+         <div id=3D"root" style=3D"background-color:#ECECEC;" bgcolor=3D"#E=
+CECEC"><span style=3D"color:transparent;display:none;font-size:1px;height:0=
+;line-height:1px;max-height:0px;max-width:0px;mso-hide:all;opacity:0;overfl=
+ow:hidden;visibility:hidden">=E2=80=8CAlle Details zu deiner Bestellung bei=
+ Galaxus=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0<br/></span><table align=3D"center" border=3D"0" cellPadding=3D"0"=
+ cellSpacing=3D"0" class=3D"Email" style=3D"width:100% !important;font-fami=
+ly:Gibson, sans-serif;font-weight:400" width=3D"100%"><tbody><tr><td><!--[i=
+f mso]><table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"cen=
+ter" width=3D"844"><tr><td align=3D"center" valign=3D"top" width=3D"844"><!=
+[endif]--><table align=3D"center" border=3D"0" cellPadding=3D"0" cellSpacin=
+g=3D"0" class=3D"hidden-xs" style=3D"width:100% !important;color:#B3B3B3;ma=
+x-width:835px;text-align:center;font-size:13px;line-height:18px" width=3D"1=
+00%"><tbody><tr><td height=3D"16" style=3D"font-size:16px;line-height:16px;=
+mso-line-height-alt:16px" width=3D"100%"><div style=3D"height:16px;font-siz=
+e:16px;line-height:16px;mso-line-height-alt:16px">=C2=A0</div></td></tr></t=
+body></table><table align=3D"center" border=3D"0" cellPadding=3D"0" cellSpa=
+cing=3D"0" style=3D"width:100% !important;max-width:835px" width=3D"100%"><=
+tbody><tr><td height=3D"12" line-height=3D"12" style=3D"background-color:#C=
+4A277;font-size:12px;line-height:12px">=C2=A0 </td><td height=3D"12" line-h=
+eight=3D"12" style=3D"background-color:#FFC32D;font-size:12px;line-height:1=
+2px">=C2=A0 </td><td height=3D"12" line-height=3D"12" style=3D"background-c=
+olor:#F67858;font-size:12px;line-height:12px">=C2=A0 </td><td height=3D"12"=
+ line-height=3D"12" style=3D"background-color:#84D160;font-size:12px;line-h=
+eight:12px">=C2=A0 </td><td height=3D"12" line-height=3D"12" style=3D"backg=
+round-color:#B384D3;font-size:12px;line-height:12px">=C2=A0 </td><td height=
+=3D"12" line-height=3D"12" style=3D"background-color:#72C7F9;font-size:12px=
+;line-height:12px">=C2=A0 </td></tr></tbody></table><table align=3D"center"=
+ bgcolor=3D"#FFFFFF" border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" class=
+=3D"Section" style=3D"width:100% !important;background-color:#FFFFFF;border=
+:none;max-width:835px" width=3D"100%"><tbody><tr><td class=3D"hidden-xs" st=
+yle=3D"font-size:40px;line-height:40px;mso-line-height-alt:40px" width=3D"4=
+0"><div style=3D"height:40px;font-size:40px;line-height:40px;mso-line-heigh=
+t-alt:40px">=C2=A0</div></td><td style=3D"font-size:16px;line-height:16px;m=
+so-line-height-alt:16px" width=3D"16"><div style=3D"height:16px;font-size:1=
+6px;line-height:16px;mso-line-height-alt:16px">=C2=A0</div></td><td><table =
+border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !impor=
+tant" width=3D"100%"><tbody><tr><td height=3D"24" style=3D"font-size:24px;l=
+ine-height:24px;mso-line-height-alt:24px" width=3D"100%"><div style=3D"heig=
+ht:24px;font-size:24px;line-height:24px;mso-line-height-alt:24px">=C2=A0</d=
+iv></td></tr><tr class=3D"hidden-xs"><td height=3D"22" style=3D"font-size:2=
+2px;line-height:22px;mso-line-height-alt:22px" width=3D"100%"><div style=3D=
+"height:22px;font-size:22px;line-height:22px;mso-line-height-alt:22px">=C2=
+=A0</div></td></tr></tbody></table><table align=3D"center" bgcolor=3D"trans=
+parent" border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" class=3D"Section" =
+style=3D"width:100% !important;background-color:transparent;max-width:835px=
+" width=3D"100%"><tbody><tr><td><table border=3D"0" cellPadding=3D"0" cellS=
+pacing=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr clas=
+s=3D"hidden-xs"><td height=3D"6" style=3D"font-size:6px;line-height:6px;mso=
+-line-height-alt:6px" width=3D"100%"><div style=3D"height:6px;font-size:6px=
+;line-height:6px;mso-line-height-alt:6px">=C2=A0</div></td></tr></tbody></t=
+able><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width=
+:100% !important" width=3D"100%"><tbody><tr><td class=3D"imageWrapper"><a h=
+ref=3D"https://links.notifications.galaxus.ch/ls/click?upn=3D2-2BOdao52VvQt=
+nH-2FEbXYUAle-2FwS1QL9BiEViP2CmE9ISzHQQGM9MRiXhdAFyNusLaRHY__sGV9CB-2FqEhlp=
+amgIm9fJLkzPTCQqjZWee7PY9JWbF2DHVJajAbZXaGT8tM4ONIMOZNdvpkMpVLhFbLbgUu6gFhF=
+5eSBex7STZOxOHIt0gDYVP53y43h6EExxNf69xSsxwCdYp2bdWYW3aB6i-2Bqu1MguhUlmq-2Bq=
+505nQVxPhFQNDQ5WUPD0-2FE6kzMuL4pIcVr2srCcFDfy1mOthcjoWUdfHqO-2FMQx4YeGmF4fD=
+V4iwnO4VKshW82AbfSbEv6maJCgKS5JD4AkiP8KoIQOApV8RwviS5rgDEef2whr2Uklc5eEvJXP=
+sd1OnQ64wH1UbgGigZYbreHviVmB1EziLD9bOI7UbTWVsKUrZyZN-2B5GDxGBDOUvh-2FzvJrzE=
+gjpSC2n1gdGyDdkgAwd0d8TZoRlFmd-2BnJWUHgUhbt-2FBR0Pg9roY7oJjrsHci-2FR2fw4Gv8=
+VwZTobAuyDq5AXKc78-2F4A-2F1dQDAhPTGIPtQ1PUYpxx6zA9G8iQVk-2Beu2hJCRcwCBhpggr=
+jgEIekD4kzzYcsrij9hxwW1xqxfxLmpHTVKwdP3KtDaoQbPY1wQ0fvDEHbGhpldi8YRyZMxrnAe=
+NP4n-2FWrQjBQ-2Bx0I95U12-2FEtAL94pL7tS61UJucY8PqjLBFu-2BWiFth02yNoHUpmJ13kc=
+2L0Rv2FsJ2PqqGcKXd1MdQCvqVofCuqlMfbWq2aJQQkTXVo6vWkBOxTQKZDLuR2WRQcnvMysxId=
+Zur2nsljZhpUnnX0uBHd6kh7omSotYw-2FgdndqtWesak1wYEvFrOTYtOlc3b0tMbRPGglDdWfV=
+iaLdoNXz-2FLDjZoeY7ETQ79CKxv7pYgy-2BVyIRDB2bjTvFLwXFQ7qL2zcTCq-2BOWXtYKMlVS=
+YBSsle2pZJoFIYdHsiiHke7PVEq-2F6zUiwmtQC0fr0Oa3PDR7-2BeSHnTNPQ5guONXnpEau7fu=
+gU359Hjxri-2BfCquZqkv3XYXquDq4-2BZ-2Bf-2FBYVFHdg8HTHdHRnkrljqRkRbmX425SpjCM=
+z6Yc-2F6GAH5G3pF" target=3D"_blank"><!--[if mso]><img alt=3D"Galaxus" class=
+=3D"replacemso" height=3D"29.5" src=3D"https://static.digitecgalaxus.ch/Fil=
+es/personalization/newsletter/logos/galaxus.jpg?fit=3Dinside%7C177%3A29.5&a=
+mp;output-format=3Dprogressive-jpeg" style=3D"display:block;height:auto;max=
+-width:100%;-webkit-user-select:none"/><![endif]--><!--[if !mso]><!-- --><i=
+mg alt=3D"Galaxus" src=3D"https://static.digitecgalaxus.ch/Files/personaliz=
+ation/newsletter/logos/galaxus.jpg?fit=3Dinside%7C354%3A59&amp;output-forma=
+t=3Dprogressive-jpeg" style=3D"display:block;height:auto;max-width:100%;-we=
+bkit-user-select:none" width=3D"177"/><!--<![endif]--></a></td></tr></tbody=
+></table></td></tr><tr><td height=3D"40" style=3D"font-size:40px;line-heigh=
+t:40px;mso-line-height-alt:40px" width=3D"100%"><div style=3D"height:40px;f=
+ont-size:40px;line-height:40px;mso-line-height-alt:40px">=C2=A0</div></td><=
+/tr><tr class=3D"hidden-xs"><td height=3D"16" style=3D"font-size:16px;line-=
+height:16px;mso-line-height-alt:16px" width=3D"100%"><div style=3D"height:1=
+6px;font-size:16px;line-height:16px;mso-line-height-alt:16px">=C2=A0</div><=
+/td></tr></tbody></table><table align=3D"center" bgcolor=3D"transparent" bo=
+rder=3D"0" cellPadding=3D"0" cellSpacing=3D"0" class=3D"Section" style=3D"w=
+idth:100% !important;background-color:transparent;max-width:835px" width=3D=
+"100%"><tbody><tr><td><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"=
+0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td style=3D"c=
+olor:#000000;font-family:Gibson, sans-serif;font-weight:600;letter-spacing:=
+0.03em;text-align:left;font-size:24px;line-height:32px"><span>Vielen Dank R=
+eto!<br />Wir haben deine Bestellung erhalten</span></td></tr><tr><td heigh=
+t=3D"24" style=3D"font-size:24px;line-height:24px;mso-line-height-alt:24px"=
+ width=3D"100%"><div style=3D"height:24px;font-size:24px;line-height:24px;m=
+so-line-height-alt:24px">=C2=A0</div></td></tr></tbody></table><table borde=
+r=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important"=
+ width=3D"100%"><tbody><tr><td style=3D"color:#000000;font-family:Gibson, s=
+ans-serif;letter-spacing:0.03em;text-align:left;font-size:16px;line-height:=
+24px"><span>Hier findest du die =C3=9Cbersicht dazu. Sobald deine Bestellun=
+g auf dem Weg ist, erh=C3=A4ltst du von uns eine Versandbest=C3=A4tigung pe=
+r E-Mail.</span></td></tr></tbody></table></td></tr><tr><td height=3D"16" s=
+tyle=3D"font-size:16px;line-height:16px;mso-line-height-alt:16px" width=3D"=
+100%"><div style=3D"height:16px;font-size:16px;line-height:16px;mso-line-he=
+ight-alt:16px">=C2=A0</div></td></tr><tr class=3D"hidden-xs"><td height=3D"=
+24" style=3D"font-size:24px;line-height:24px;mso-line-height-alt:24px" widt=
+h=3D"100%"><div style=3D"height:24px;font-size:24px;line-height:24px;mso-li=
+ne-height-alt:24px">=C2=A0</div></td></tr></tbody></table><table align=3D"c=
+enter" bgcolor=3D"transparent" border=3D"0" cellPadding=3D"0" cellSpacing=
+=3D"0" class=3D"Section" style=3D"width:100% !important;background-color:tr=
+ansparent;max-width:835px" width=3D"100%"><tbody><tr><td><table border=3D"0=
+" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" width=
+=3D"100%"><tbody><tr><td style=3D"color:#000000;font-family:Gibson, sans-se=
+rif;letter-spacing:0.03em;text-align:left;font-size:16px;line-height:24px">=
+<span><strong style=3D"font-family:Gibson, sans-serif;font-weight:600;">Mor=
+gen geliefert</strong></span></td></tr><tr><td style=3D"color:#000000;font-=
+family:Gibson, sans-serif;letter-spacing:0.03em;text-align:left;font-size:1=
+6px;line-height:24px"><span>Versand von Galaxus</span></td></tr></tbody></t=
+able></td></tr><tr><td height=3D"10" style=3D"font-size:10px;line-height:10=
+px;mso-line-height-alt:10px" width=3D"100%"><div style=3D"height:10px;font-=
+size:10px;line-height:10px;mso-line-height-alt:10px">=C2=A0</div></td></tr>=
+</tbody></table><table align=3D"center" bgcolor=3D"transparent" border=3D"0=
+" cellPadding=3D"0" cellSpacing=3D"0" class=3D"Section" style=3D"width:100%=
+ !important;background-color:transparent;max-width:835px" width=3D"100%"><t=
+body><tr><td><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=
+=3D"width:100% !important" width=3D"100%"><tbody><tr><td style=3D"mso-paddi=
+ng-alt:14px 0px 16px 0px;padding:14px 0px 16px 0px;border-top:1px solid #DD=
+DDDD"><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"widt=
+h:100% !important" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"ve=
+rtical-align:top;mso-padding-alt:0px 8px 0px 0px;padding:0px 8px 0px 0px;te=
+xt-align:left" width=3D"30"><table border=3D"0" cellPadding=3D"0" cellSpaci=
+ng=3D"0" style=3D"width:30px" width=3D"30"><tbody><tr><td height=3D"6" styl=
+e=3D"font-size:6px;line-height:6px;mso-line-height-alt:6px" width=3D"100%">=
+<span style=3D"color:transparent;font-size:0;line-height:1;mso-line-height-=
+alt:1px">-</span></td></tr><tr align=3D"center"><td style=3D"text-align:cen=
+ter;vertical-align:top" valign=3D"top"><table align=3D"center" border=3D"0"=
+ cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" valign=
+=3D"top" width=3D"100%"><tbody><tr><td align=3D"center" height=3D"30" style=
+=3D"text-align:center;vertical-align:top" valign=3D"top"><!--[if mso]><img =
+alt=3D"OneBlade (2=C2=A0x)" class=3D"productImage replacemso" src=3D"https:=
+//static.digitecgalaxus.ch/productimages/9/1/3/7/8/1/4/2/2/0/8/5/4/0/7/4/3/=
+6/2/111f45eb-2c71-4b09-be99-8ebcf950ba4c_cropped.jpg?fit=3Dinside%7C30:30&a=
+mp;output-format=3Dprogressive-jpeg"/><![endif]--><!--[if !mso]><!-- --><im=
+g alt=3D"OneBlade (2=C2=A0x)" class=3D"productImage" src=3D"https://static.=
+digitecgalaxus.ch/productimages/9/1/3/7/8/1/4/2/2/0/8/5/4/0/7/4/3/6/2/111f4=
+5eb-2c71-4b09-be99-8ebcf950ba4c_cropped.jpg?fit=3Dinside%7C60:60&amp;output=
+-format=3Dprogressive-jpeg" style=3D"max-height:30px;max-width:30px;vertica=
+l-align:top"/><!--<![endif]--></td></tr></tbody></table></td></tr></tbody><=
+/table><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" height=3D"0"=
+ style=3D"width:30px" width=3D"30"><tbody><tr><td height=3D"0" style=3D"mso=
+-padding-alt:0px 30px 0px 0px;padding:0px 30px 0px 0px;font-size:0;height:0=
+;line-height:0;mso-line-height-alt:0" width=3D"30">-</td></tr></tbody></tab=
+le></td><td align=3D"right" style=3D"vertical-align:top;color:#000000;font-=
+family:Gibson, sans-serif;letter-spacing:0.03em;text-align:right;font-size:=
+16px;line-height:24px;mso-padding-alt:0px 8px 0px 0px;padding:0px 8px 0px 0=
+px" width=3D"32">1=C3=97<table border=3D"0" cellPadding=3D"0" cellSpacing=
+=3D"0" height=3D"0" style=3D"width:32px" width=3D"32"><tbody><tr><td height=
+=3D"0" style=3D"mso-padding-alt:0px 32px 0px 0px;padding:0px 32px 0px 0px;f=
+ont-size:0;height:0;line-height:0;mso-line-height-alt:0" width=3D"32">-</td=
+></tr></tbody></table></td><td align=3D"left" style=3D"vertical-align:top;c=
+olor:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03em;text-alig=
+n:left;font-size:16px;line-height:24px" width=3D"100%"><span><span><strong =
+style=3D"font-family:Gibson, sans-serif;font-weight:600;">Philips</strong> =
+OneBlade (2=C2=A0x)</span></span><table border=3D"0" cellPadding=3D"0" cell=
+Spacing=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td=
+ height=3D"8" style=3D"font-size:8px;line-height:8px;mso-line-height-alt:8p=
+x" width=3D"100%"><div style=3D"height:8px;font-size:8px;line-height:8px;ms=
+o-line-height-alt:8px">=C2=A0</div></td></tr><tr><td><table border=3D"0" ce=
+llPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" width=3D"=
+100%"><tbody><tr><td style=3D"color:#2b8800;font-family:Gibson, sans-serif;=
+letter-spacing:0.03em;text-align:left;font-size:16px;line-height:24px"><spa=
+n>An Lager</span></td></tr></tbody></table></td></tr></tbody></table></td><=
+td align=3D"right" style=3D"vertical-align:top;color:#000000;font-family:Gi=
+bson, sans-serif;letter-spacing:0.03em;text-align:right;font-size:16px;line=
+-height:24px" width=3D"70">26.60<table border=3D"0" cellPadding=3D"0" cellS=
+pacing=3D"0" height=3D"0" style=3D"width:70px" width=3D"70"><tbody><tr><td =
+height=3D"0" style=3D"mso-padding-alt:0px 70px 0px 0px;padding:0px 70px 0px=
+ 0px;font-size:0;height:0;line-height:0;mso-line-height-alt:0" width=3D"70"=
+>-</td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></t=
+able><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width=
+:100% !important" width=3D"100%"><tbody><tr><td style=3D"mso-padding-alt:14=
+px 0px 16px 0px;padding:14px 0px 16px 0px;border-top:1px solid #DDDDDD"><ta=
+ble border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !i=
+mportant" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"vertical-al=
+ign:top;mso-padding-alt:0px 8px 0px 0px;padding:0px 8px 0px 0px;text-align:=
+left" width=3D"30"><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" =
+style=3D"width:30px" width=3D"30"><tbody><tr><td height=3D"6" style=3D"font=
+-size:6px;line-height:6px;mso-line-height-alt:6px" width=3D"100%"><span sty=
+le=3D"color:transparent;font-size:0;line-height:1;mso-line-height-alt:1px">=
+-</span></td></tr><tr align=3D"center"><td style=3D"text-align:center;verti=
+cal-align:top" valign=3D"top"><table align=3D"center" border=3D"0" cellPadd=
+ing=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" valign=3D"top" =
+width=3D"100%"><tbody><tr><td align=3D"center" height=3D"30" style=3D"text-=
+align:center;vertical-align:top" valign=3D"top"><!--[if mso]><img alt=3D"On=
+eBlade Pro 360 Face + Body" class=3D"productImage replacemso" src=3D"https:=
+//static.digitecgalaxus.ch/productimages/6/7/7/5/8/4/1/3/0/4/1/9/5/4/6/5/9/=
+3/4/29d5a3d9-0170-4e57-b6a6-4124d5ea76c6_cropped.jpg?fit=3Dinside%7C30:30&a=
+mp;output-format=3Dprogressive-jpeg"/><![endif]--><!--[if !mso]><!-- --><im=
+g alt=3D"OneBlade Pro 360 Face + Body" class=3D"productImage" src=3D"https:=
+//static.digitecgalaxus.ch/productimages/6/7/7/5/8/4/1/3/0/4/1/9/5/4/6/5/9/=
+3/4/29d5a3d9-0170-4e57-b6a6-4124d5ea76c6_cropped.jpg?fit=3Dinside%7C60:60&a=
+mp;output-format=3Dprogressive-jpeg" style=3D"max-height:30px;max-width:30p=
+x;vertical-align:top"/><!--<![endif]--></td></tr></tbody></table></td></tr>=
+</tbody></table><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" hei=
+ght=3D"0" style=3D"width:30px" width=3D"30"><tbody><tr><td height=3D"0" sty=
+le=3D"mso-padding-alt:0px 30px 0px 0px;padding:0px 30px 0px 0px;font-size:0=
+;height:0;line-height:0;mso-line-height-alt:0" width=3D"30">-</td></tr></tb=
+ody></table></td><td align=3D"right" style=3D"vertical-align:top;color:#000=
+000;font-family:Gibson, sans-serif;letter-spacing:0.03em;text-align:right;f=
+ont-size:16px;line-height:24px;mso-padding-alt:0px 8px 0px 0px;padding:0px =
+8px 0px 0px" width=3D"32">1=C3=97<table border=3D"0" cellPadding=3D"0" cell=
+Spacing=3D"0" height=3D"0" style=3D"width:32px" width=3D"32"><tbody><tr><td=
+ height=3D"0" style=3D"mso-padding-alt:0px 32px 0px 0px;padding:0px 32px 0p=
+x 0px;font-size:0;height:0;line-height:0;mso-line-height-alt:0" width=3D"32=
+">-</td></tr></tbody></table></td><td align=3D"left" style=3D"vertical-alig=
+n:top;color:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03em;te=
+xt-align:left;font-size:16px;line-height:24px" width=3D"100%"><span><span><=
+strong style=3D"font-family:Gibson, sans-serif;font-weight:600;">Philips</s=
+trong> OneBlade Pro 360 Face + Body</span></span><table border=3D"0" cellPa=
+dding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" width=3D"100%=
+"><tbody><tr><td height=3D"8" style=3D"font-size:8px;line-height:8px;mso-li=
+ne-height-alt:8px" width=3D"100%"><div style=3D"height:8px;font-size:8px;li=
+ne-height:8px;mso-line-height-alt:8px">=C2=A0</div></td></tr><tr><td><table=
+ border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !impo=
+rtant" width=3D"100%"><tbody><tr><td style=3D"color:#2b8800;font-family:Gib=
+son, sans-serif;letter-spacing:0.03em;text-align:left;font-size:16px;line-h=
+eight:24px"><span>An Lager</span></td></tr></tbody></table></td></tr></tbod=
+y></table></td><td align=3D"right" style=3D"vertical-align:top;color:#00000=
+0;font-family:Gibson, sans-serif;letter-spacing:0.03em;text-align:right;fon=
+t-size:16px;line-height:24px" width=3D"70">58.30<table border=3D"0" cellPad=
+ding=3D"0" cellSpacing=3D"0" height=3D"0" style=3D"width:70px" width=3D"70"=
+><tbody><tr><td height=3D"0" style=3D"mso-padding-alt:0px 70px 0px 0px;padd=
+ing:0px 70px 0px 0px;font-size:0;height:0;line-height:0;mso-line-height-alt=
+:0" width=3D"70">-</td></tr></tbody></table></td></tr></tbody></table></td>=
+</tr></tbody></table><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0=
+" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td style=3D"ms=
+o-padding-alt:14px 0px 16px 0px;padding:14px 0px 16px 0px;border-top:1px so=
+lid #DDDDDD"><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=
+=3D"width:100% !important" width=3D"100%"><tbody><tr><td align=3D"left" sty=
+le=3D"vertical-align:top;mso-padding-alt:0px 8px 0px 0px;padding:0px 8px 0p=
+x 0px;text-align:left" width=3D"30"><table border=3D"0" cellPadding=3D"0" c=
+ellSpacing=3D"0" style=3D"width:30px" width=3D"30"><tbody><tr><td height=3D=
+"6" style=3D"font-size:6px;line-height:6px;mso-line-height-alt:6px" width=
+=3D"100%"><span style=3D"color:transparent;font-size:0;line-height:1;mso-li=
+ne-height-alt:1px">-</span></td></tr><tr align=3D"center"><td style=3D"text=
+-align:center;vertical-align:top" valign=3D"top"><table align=3D"center" bo=
+rder=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !importa=
+nt" valign=3D"top" width=3D"100%"><tbody><tr><td align=3D"center" height=3D=
+"30" style=3D"text-align:center;vertical-align:top" valign=3D"top"><!--[if =
+mso]><img alt=3D"Joghurt-Thermometer (Thermometer)" class=3D"productImage r=
+eplacemso" src=3D"https://static.digitecgalaxus.ch/productimages/3/7/0/0/9/=
+2/3/6/3/1/6/0/1/3/9/9/5/5/4/a3cec719-953b-4ecd-a07d-45609455ef9d_cropped.jp=
+g?fit=3Dinside%7C30:30&amp;output-format=3Dprogressive-jpeg"/><![endif]--><=
+!--[if !mso]><!-- --><img alt=3D"Joghurt-Thermometer (Thermometer)" class=
+=3D"productImage" src=3D"https://static.digitecgalaxus.ch/productimages/3/7=
+/0/0/9/2/3/6/3/1/6/0/1/3/9/9/5/5/4/a3cec719-953b-4ecd-a07d-45609455ef9d_cro=
+pped.jpg?fit=3Dinside%7C60:60&amp;output-format=3Dprogressive-jpeg" style=
+=3D"max-height:30px;max-width:30px;vertical-align:top"/><!--<![endif]--></t=
+d></tr></tbody></table></td></tr></tbody></table><table border=3D"0" cellPa=
+dding=3D"0" cellSpacing=3D"0" height=3D"0" style=3D"width:30px" width=3D"30=
+"><tbody><tr><td height=3D"0" style=3D"mso-padding-alt:0px 30px 0px 0px;pad=
+ding:0px 30px 0px 0px;font-size:0;height:0;line-height:0;mso-line-height-al=
+t:0" width=3D"30">-</td></tr></tbody></table></td><td align=3D"right" style=
+=3D"vertical-align:top;color:#000000;font-family:Gibson, sans-serif;letter-=
+spacing:0.03em;text-align:right;font-size:16px;line-height:24px;mso-padding=
+-alt:0px 8px 0px 0px;padding:0px 8px 0px 0px" width=3D"32">1=C3=97<table bo=
+rder=3D"0" cellPadding=3D"0" cellSpacing=3D"0" height=3D"0" style=3D"width:=
+32px" width=3D"32"><tbody><tr><td height=3D"0" style=3D"mso-padding-alt:0px=
+ 32px 0px 0px;padding:0px 32px 0px 0px;font-size:0;height:0;line-height:0;m=
+so-line-height-alt:0" width=3D"32">-</td></tr></tbody></table></td><td alig=
+n=3D"left" style=3D"vertical-align:top;color:#000000;font-family:Gibson, sa=
+ns-serif;letter-spacing:0.03em;text-align:left;font-size:16px;line-height:2=
+4px" width=3D"100%"><span><span><strong style=3D"font-family:Gibson, sans-s=
+erif;font-weight:600;">TFA</strong> Joghurt-Thermometer (Thermometer)</span=
+></span><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"wi=
+dth:100% !important" width=3D"100%"><tbody><tr><td height=3D"8" style=3D"fo=
+nt-size:8px;line-height:8px;mso-line-height-alt:8px" width=3D"100%"><div st=
+yle=3D"height:8px;font-size:8px;line-height:8px;mso-line-height-alt:8px">=
+=C2=A0</div></td></tr><tr><td><table border=3D"0" cellPadding=3D"0" cellSpa=
+cing=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td st=
+yle=3D"color:#2b8800;font-family:Gibson, sans-serif;letter-spacing:0.03em;t=
+ext-align:left;font-size:16px;line-height:24px"><span>An Lager</span></td><=
+/tr></tbody></table></td></tr></tbody></table></td><td align=3D"right" styl=
+e=3D"vertical-align:top;color:#000000;font-family:Gibson, sans-serif;letter=
+-spacing:0.03em;text-align:right;font-size:16px;line-height:24px" width=3D"=
+70">11.10<table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" height=3D"=
+0" style=3D"width:70px" width=3D"70"><tbody><tr><td height=3D"0" style=3D"m=
+so-padding-alt:0px 70px 0px 0px;padding:0px 70px 0px 0px;font-size:0;height=
+:0;line-height:0;mso-line-height-alt:0" width=3D"70">-</td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table><table border=3D"0=
+" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" width=
+=3D"100%"><tbody><tr><td style=3D"mso-padding-alt:14px 0px 16px 0px;padding=
+:14px 0px 16px 0px;border-top:1px solid #DDDDDD"><table border=3D"0" cellPa=
+dding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" width=3D"100%=
+"><tbody><tr><td align=3D"left" style=3D"vertical-align:top;mso-padding-alt=
+:0px 8px 0px 0px;padding:0px 8px 0px 0px;text-align:left" width=3D"30"><tab=
+le border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:30px" wi=
+dth=3D"30"><tbody><tr><td height=3D"6" style=3D"font-size:6px;line-height:6=
+px;mso-line-height-alt:6px" width=3D"100%"><span style=3D"color:transparent=
+;font-size:0;line-height:1;mso-line-height-alt:1px">-</span></td></tr><tr a=
+lign=3D"center"><td style=3D"text-align:center;vertical-align:top" valign=
+=3D"top"><table align=3D"center" border=3D"0" cellPadding=3D"0" cellSpacing=
+=3D"0" style=3D"width:100% !important" valign=3D"top" width=3D"100%"><tbody=
+><tr><td align=3D"center" height=3D"30" style=3D"text-align:center;vertical=
+-align:top" valign=3D"top"><!--[if mso]><img alt=3D"OneBlade 360 Blade (1=
+=C2=A0x)" class=3D"productImage replacemso" src=3D"https://static.digitecga=
+laxus.ch/productimages/5/5/4/8/1/0/5/5/1/7/1/7/1/0/0/8/5/0/4/5369a888-346e-=
+4c8f-850b-2efc3e6d47a7_cropped.jpg?fit=3Dinside%7C30:30&amp;output-format=
+=3Dprogressive-jpeg"/><![endif]--><!--[if !mso]><!-- --><img alt=3D"OneBlad=
+e 360 Blade (1=C2=A0x)" class=3D"productImage" src=3D"https://static.digite=
+cgalaxus.ch/productimages/5/5/4/8/1/0/5/5/1/7/1/7/1/0/0/8/5/0/4/5369a888-34=
+6e-4c8f-850b-2efc3e6d47a7_cropped.jpg?fit=3Dinside%7C60:60&amp;output-forma=
+t=3Dprogressive-jpeg" style=3D"max-height:30px;max-width:30px;vertical-alig=
+n:top"/><!--<![endif]--></td></tr></tbody></table></td></tr></tbody></table=
+><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" height=3D"0" style=
+=3D"width:30px" width=3D"30"><tbody><tr><td height=3D"0" style=3D"mso-paddi=
+ng-alt:0px 30px 0px 0px;padding:0px 30px 0px 0px;font-size:0;height:0;line-=
+height:0;mso-line-height-alt:0" width=3D"30">-</td></tr></tbody></table></t=
+d><td align=3D"right" style=3D"vertical-align:top;color:#000000;font-family=
+:Gibson, sans-serif;letter-spacing:0.03em;text-align:right;font-size:16px;l=
+ine-height:24px;mso-padding-alt:0px 8px 0px 0px;padding:0px 8px 0px 0px" wi=
+dth=3D"32">1=C3=97<table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" h=
+eight=3D"0" style=3D"width:32px" width=3D"32"><tbody><tr><td height=3D"0" s=
+tyle=3D"mso-padding-alt:0px 32px 0px 0px;padding:0px 32px 0px 0px;font-size=
+:0;height:0;line-height:0;mso-line-height-alt:0" width=3D"32">-</td></tr></=
+tbody></table></td><td align=3D"left" style=3D"vertical-align:top;color:#00=
+0000;font-family:Gibson, sans-serif;letter-spacing:0.03em;text-align:left;f=
+ont-size:16px;line-height:24px" width=3D"100%"><span><span><strong style=3D=
+"font-family:Gibson, sans-serif;font-weight:600;">Philips</strong> OneBlade=
+ 360 Blade (1=C2=A0x)</span></span><table border=3D"0" cellPadding=3D"0" ce=
+llSpacing=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><=
+td height=3D"8" style=3D"font-size:8px;line-height:8px;mso-line-height-alt:=
+8px" width=3D"100%"><div style=3D"height:8px;font-size:8px;line-height:8px;=
+mso-line-height-alt:8px">=C2=A0</div></td></tr><tr><td><table border=3D"0" =
+cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" width=
+=3D"100%"><tbody><tr><td style=3D"color:#2b8800;font-family:Gibson, sans-se=
+rif;letter-spacing:0.03em;text-align:left;font-size:16px;line-height:24px">=
+<span>An Lager</span></td></tr></tbody></table></td></tr></tbody></table></=
+td><td align=3D"right" style=3D"vertical-align:top;color:#000000;font-famil=
+y:Gibson, sans-serif;letter-spacing:0.03em;text-align:right;font-size:16px;=
+line-height:24px" width=3D"70">17.70<table border=3D"0" cellPadding=3D"0" c=
+ellSpacing=3D"0" height=3D"0" style=3D"width:70px" width=3D"70"><tbody><tr>=
+<td height=3D"0" style=3D"mso-padding-alt:0px 70px 0px 0px;padding:0px 70px=
+ 0px 0px;font-size:0;height:0;line-height:0;mso-line-height-alt:0" width=3D=
+"70">-</td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody=
+></table><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"w=
+idth:100% !important" width=3D"100%"><tbody><tr><td style=3D"mso-padding-al=
+t:16px 0px 16px 0px;padding:16px 0px 16px 0px;border-top:1px solid #DDDDDD"=
+><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100=
+% !important" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"vertica=
+l-align:top;color:#000000;font-family:Gibson, sans-serif;letter-spacing:0.0=
+3em;text-align:left;font-size:16px;line-height:24px" width=3D"100%"><span>G=
+esamtbetrag</span></td><td align=3D"right" style=3D"vertical-align:top;colo=
+r:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03em;text-align:r=
+ight;font-size:16px;line-height:24px" width=3D"70">113.70<table border=3D"0=
+" cellPadding=3D"0" cellSpacing=3D"0" height=3D"0" style=3D"width:70px" wid=
+th=3D"70"><tbody><tr><td height=3D"0" style=3D"mso-padding-alt:0px 70px 0px=
+ 0px;padding:0px 70px 0px 0px;font-size:0;height:0;line-height:0;mso-line-h=
+eight-alt:0" width=3D"70">-</td></tr></tbody></table></td></tr></tbody></ta=
+ble></td></tr></tbody></table></td></tr><tr><td height=3D"40" style=3D"font=
+-size:40px;line-height:40px;mso-line-height-alt:40px" width=3D"100%"><div s=
+tyle=3D"height:40px;font-size:40px;line-height:40px;mso-line-height-alt:40p=
+x">=C2=A0</div></td></tr></tbody></table><table align=3D"center" bgcolor=3D=
+"transparent" border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" class=3D"Sec=
+tion" style=3D"width:100% !important;background-color:transparent;max-width=
+:835px" width=3D"100%"><tbody><tr><td><table border=3D"0" cellPadding=3D"0"=
+ cellSpacing=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><t=
+r><td style=3D"color:#000000;font-family:Gibson, sans-serif;font-weight:600=
+;letter-spacing:0.03em;text-align:left;font-size:24px;line-height:32px"><sp=
+an>Lieferstatus</span></td></tr><tr><td height=3D"24" style=3D"font-size:24=
+px;line-height:24px;mso-line-height-alt:24px" width=3D"100%"><div style=3D"=
+height:24px;font-size:24px;line-height:24px;mso-line-height-alt:24px">=C2=
+=A0</div></td></tr></tbody></table><table border=3D"0" cellPadding=3D"0" ce=
+llSpacing=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><=
+td style=3D"color:#000000;font-family:Gibson, sans-serif;letter-spacing:0.0=
+3em;text-align:left;font-size:16px;line-height:24px"><span>Den aktuellen Li=
+eferstatus findest du in deiner <a href=3D"https://links.notifications.gala=
+xus.ch/ls/click?upn=3D2-2BOdao52VvQtnH-2FEbXYUAle-2FwS1QL9BiEViP2CmE9IQJbOP=
+8GUzbDQW2fxIiFp-2FNwhHKEkrqxZCFjB-2Fb6WLJUhfna4hOYWlzkBO-2B0GnfyEsH0f7O-2Fl=
+bmzX9jVm9Va1bSFfDVQLImr1OHdvvHdNJUoTrv9000cni4j1tnCOF84-2BsPbZe4vjzDTu8onC6=
+xd7F-2BDJw213z1RfAsaJhyMXYU70x15aPQqrKhWOr703GnSVGsQ8juqG8g-2FAJ9-2Fz00J0t1=
+5AJG_sGV9CB-2FqEhlpamgIm9fJLkzPTCQqjZWee7PY9JWbF2DHVJajAbZXaGT8tM4ONIMOZNdv=
+pkMpVLhFbLbgUu6gFhF5eSBex7STZOxOHIt0gDYVP53y43h6EExxNf69xSsxwCdYp2bdWYW3aB6=
+i-2Bqu1MguhUlmq-2Bq505nQVxPhFQNDQ5WUPD0-2FE6kzMuL4pIcVr2srCcFDfy1mOthcjoWUd=
+fHqO-2FMQx4YeGmF4fDV4iwnO4VKshW82AbfSbEv6maJCgKS5JD4AkiP8KoIQOApV8RwviS5rgD=
+Eef2whr2Uklc5eEvJXPsd1OnQ64wH1UbgGigZYbreHviVmB1EziLD9bOI7UbTWVsKUrZyZN-2B5=
+GDxGBDOUvh-2FzvJrzEgjpSC2n1gdGyDdkgAwd0d8TZoRlFmd-2BnJWUHgUhbt-2FBR0Pg9roY7=
+oJjrsHci-2FR2fw4Gv8VwZTobAuyDq5AXKc78-2F4A-2F1dQDAhPTGIPtQ1PUYpxx6zA9G8iQVk=
+-2Beu2hJCRcwCBhpggrjgEIekD4kzzYcsrij9hxwW1xqxfxLmpHTVKwdP3KtDaoQbPY1wQ0fvDE=
+HbGhpldi8YRyZMxrnAeNP4n-2FWrQjBQ-2Bx0I95U12-2FEtAL94pL7tS61UJucY8PqjLBFu-2B=
+WiFth02yNoHUpmJ13kc2L0Rv2FsJ2PqqGcKXd1MdQCvqVofCuqlMfbWq2aJQQkTXVo6vjG27oFf=
+Hu7sZyvq495Iqv6Q8m3cnuXAwnGeiXQ-2FUTqQqYd3h3kyLA60fvHDlHvTpbjPnxE-2FBCxBZYW=
+QrmhvZ0Ons2tjvYW5CX6ofO3fHxauBXcAQQQhhetq4iP6HdxvUxhYM7dkM7ztb9-2FkJysrRSch=
+UyDl5fJlkSumPhmfc-2Bg9k4dKCLo-2Fua77W9oqpQBTcM21n133pf-2FtFCAP1dTLpw1-2B8lp=
+zxk0pfvNeisYjW-2Fe0XpUCvdYFiH1SLuuRYRIBfQrSnfCU-2FUDOfaRsW97j694S-2BOTJS1FE=
+XwAPGRhP-2B4ZVdL0rGpo0zYHJ3iPjgsCVv" style=3D"font-family:Gibson, sans-seri=
+f;color:#007BC8;" target=3D"_blank">Bestellung</a>.</span></td></tr></tbody=
+></table></td></tr><tr><td height=3D"16" style=3D"font-size:16px;line-heigh=
+t:16px;mso-line-height-alt:16px" width=3D"100%"><div style=3D"height:16px;f=
+ont-size:16px;line-height:16px;mso-line-height-alt:16px">=C2=A0</div></td><=
+/tr><tr class=3D"hidden-xs"><td height=3D"24" style=3D"font-size:24px;line-=
+height:24px;mso-line-height-alt:24px" width=3D"100%"><div style=3D"height:2=
+4px;font-size:24px;line-height:24px;mso-line-height-alt:24px">=C2=A0</div><=
+/td></tr></tbody></table><table align=3D"center" bgcolor=3D"transparent" bo=
+rder=3D"0" cellPadding=3D"0" cellSpacing=3D"0" class=3D"Section" style=3D"w=
+idth:100% !important;background-color:transparent;max-width:835px" width=3D=
+"100%"><tbody><tr><td><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"=
+0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td style=3D"c=
+olor:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03em;text-alig=
+n:left;font-size:16px;line-height:24px" valign=3D"top"><table border=3D"0" =
+cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" width=
+=3D"100%"><tbody><tr><td style=3D"mso-padding-alt:16px 0 16px 0;padding:16p=
+x 0 16px 0" valign=3D"top"><strong style=3D"font-weight:600">Lieferung</str=
+ong><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:=
+100% !important" width=3D"100%"><tbody><tr><td style=3D"color:#000000;font-=
+family:Gibson, sans-serif;letter-spacing:0.03em;text-align:left;font-size:1=
+6px;line-height:24px"><span>Versand</span></td></tr></tbody></table></td></=
+tr></tbody></table></td></tr><tr><td style=3D"color:#000000;font-family:Gib=
+son, sans-serif;letter-spacing:0.03em;text-align:left;font-size:16px;line-h=
+eight:24px" valign=3D"top"><table border=3D"0" cellPadding=3D"0" cellSpacin=
+g=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td style=
+=3D"border-top:1px solid #DDDDDD;mso-padding-alt:16px 0 16px 0;padding:16px=
+ 0 16px 0" valign=3D"top"><strong style=3D"font-weight:600">Zahlungsmittel<=
+/strong><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"wi=
+dth:100% !important" width=3D"100%"><tbody><tr><td style=3D"color:#000000;f=
+ont-family:Gibson, sans-serif;letter-spacing:0.03em;text-align:left;font-si=
+ze:16px;line-height:24px"><span>TWINT</span></td></tr></tbody></table></td>=
+</tr></tbody></table></td></tr><tr><td style=3D"color:#000000;font-family:G=
+ibson, sans-serif;letter-spacing:0.03em;text-align:left;font-size:16px;line=
+-height:24px" valign=3D"top"><table border=3D"0" cellPadding=3D"0" cellSpac=
+ing=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td sty=
+le=3D"border-top:1px solid #DDDDDD;mso-padding-alt:16px 0 16px 0;padding:16=
+px 0 16px 0" valign=3D"top"><strong style=3D"font-weight:600">Lieferadresse=
+</strong><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"w=
+idth:100% !important" width=3D"100%"><tbody><tr><td style=3D"color:#000000;=
+font-family:Gibson, sans-serif;letter-spacing:0.03em;text-align:left;font-s=
+ize:16px;line-height:24px"><span>Reto Sch=C3=A4r, Birmensdorferstrasse 553 =
+A , CH-8055 Z=C3=BCrich</span></td></tr></tbody></table></td></tr></tbody><=
+/table></td></tr></tbody></table></td></tr><tr><td height=3D"16" style=3D"f=
+ont-size:16px;line-height:16px;mso-line-height-alt:16px" width=3D"100%"><di=
+v style=3D"height:16px;font-size:16px;line-height:16px;mso-line-height-alt:=
+16px">=C2=A0</div></td></tr><tr class=3D"hidden-xs"><td height=3D"24" style=
+=3D"font-size:24px;line-height:24px;mso-line-height-alt:24px" width=3D"100%=
+"><div style=3D"height:24px;font-size:24px;line-height:24px;mso-line-height=
+-alt:24px">=C2=A0</div></td></tr></tbody></table><table align=3D"center" bg=
+color=3D"transparent" border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" clas=
+s=3D"Section" style=3D"width:100% !important;background-color:transparent;m=
+ax-width:835px" width=3D"100%"><tbody><tr><td><table align=3D"center" borde=
+r=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100%" width=3D"1=
+00%"><tbody><tr><td align=3D"center"><!--[if mso]><div><v:roundrect xmlns:v=
+=3D"urn:schemas-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:off=
+ice:word" href=3D"https://www.galaxus.ch/de/order/showsecure?id=3D297889636=
+606A1F65FCC44B7290B8923&utm_source=3DOrderConfirmationMail&utm_medium=3Dema=
+il&euk=3Ddb8d4d08-395f-4f51-b94f-628af9c1828d" style=3D"mso-wrap-style: non=
+e;v-text-anchor:middle;" arcsize=3D"5%" strokecolor=3D"#444444" fillcolor=
+=3D"#444444">
+            <v:textbox inset=3D"24px,11px,24px,11px" style=3D"mso-fit-shape=
+-to-text:true">
+              <w:anchorlock/>
+              <center style=3D"font-family:Arial,sans-serif;font-size:15px;=
+color:#FFFFFF">
+                <div>Bestellung ansehen oder bearbeiten</div>
+              </center>
+            </v:textbox>
+        </v:roundrect></div><![endif]--><!--[if !mso]><!-- --><a class=3D"b=
+utton" href=3D"https://links.notifications.galaxus.ch/ls/click?upn=3D2-2BOd=
+ao52VvQtnH-2FEbXYUAle-2FwS1QL9BiEViP2CmE9IQJbOP8GUzbDQW2fxIiFp-2FNwhHKEkrqx=
+ZCFjB-2Fb6WLJUhfna4hOYWlzkBO-2B0GnfyEsH0f7O-2FlbmzX9jVm9Va1bSFfDVQLImr1OHdv=
+vHdNJUoTrv9000cni4j1tnCOF84-2BsPbZe4vjzDTu8onC6xd7F-2BDJw213z1RfAsaJhyMXYU7=
+0x15aPQqrKhWOr703GnSVGsQ8juqG8g-2FAJ9-2Fz00J0t1P6Ub_sGV9CB-2FqEhlpamgIm9fJL=
+kzPTCQqjZWee7PY9JWbF2DHVJajAbZXaGT8tM4ONIMOZNdvpkMpVLhFbLbgUu6gFhF5eSBex7ST=
+ZOxOHIt0gDYVP53y43h6EExxNf69xSsxwCdYp2bdWYW3aB6i-2Bqu1MguhUlmq-2Bq505nQVxPh=
+FQNDQ5WUPD0-2FE6kzMuL4pIcVr2srCcFDfy1mOthcjoWUdfHqO-2FMQx4YeGmF4fDV4iwnO4VK=
+shW82AbfSbEv6maJCgKS5JD4AkiP8KoIQOApV8RwviS5rgDEef2whr2Uklc5eEvJXPsd1OnQ64w=
+H1UbgGigZYbreHviVmB1EziLD9bOI7UbTWVsKUrZyZN-2B5GDxGBDOUvh-2FzvJrzEgjpSC2n1g=
+dGyDdkgAwd0d8TZoRlFmd-2BnJWUHgUhbt-2FBR0Pg9roY7oJjrsHci-2FR2fw4Gv8VwZTobAuy=
+Dq5AXKc78-2F4A-2F1dQDAhPTGIPtQ1PUYpxx6zA9G8iQVk-2Beu2hJCRcwCBhpggrjgEIekD4k=
+zzYcsrij9hxwW1xqxfxLmpHTVKwdP3KtDaoQbPY1wQ0fvDEHbGhpldi8YRyZMxrnAeNP4n-2FWr=
+QjBQ-2Bx0I95U12-2FEtAL94pL7tS61UJucY8PqjLBFu-2BWiFth02yNoHUpmJ13kc2L0Rv2FsJ=
+2PqqGcKXd1MdQCvqVofCuqlMfbWq2aJQQkTXVo6vJSiP6J4LdRLQN3iFDqiAF1znv7adWaoMu-2=
+FwFnCKH1fIeEhBB5sf0i0X53FCpWmFkITNqNKEjpbHQsEJDGt9vey4a44H4efrsKtYbFsrw1rGp=
+LoUzcoFzLnIW8QaFHKvc8-2F17BLMp5-2Fw81wcso-2BQFWek0wm7RDS1XnSKoku4InqACBBxOg=
+E4Iyx9HdYTP7RE1YHcMLcvrOfSc1ZKUpp8rh3EuaAeRMtxYcvNFiaugfUDGRhDR68rMPfOZifXA=
+6pYmtLvGZckhH7tk3Bw8CSDLRvBySxIX03c-2Fak6YeLec5SEj5xi4kDIJe2o162XCEJhK" sty=
+le=3D"background-color:#444444;border:1px solid #444444;border-radius:3px;c=
+olor:#FFFFFF;display:inline-block;font-family:Gibson, sans-serif;letter-spa=
+cing:0.03em;margin:auto 0;mso-hide:all;padding:11px 24px;text-align:center;=
+text-decoration:none;-webkit-text-size-adjust:none" target=3D"_blank"><span=
+>Bestellung ansehen oder bearbeiten</span></a><!--<![endif]--></td></tr></t=
+body></table></td></tr><tr><td height=3D"16" style=3D"font-size:16px;line-h=
+eight:16px;mso-line-height-alt:16px" width=3D"100%"><div style=3D"height:16=
+px;font-size:16px;line-height:16px;mso-line-height-alt:16px">=C2=A0</div></=
+td></tr><tr class=3D"hidden-xs"><td height=3D"24" style=3D"font-size:24px;l=
+ine-height:24px;mso-line-height-alt:24px" width=3D"100%"><div style=3D"heig=
+ht:24px;font-size:24px;line-height:24px;mso-line-height-alt:24px">=C2=A0</d=
+iv></td></tr></tbody></table><table align=3D"center" bgcolor=3D"transparent=
+" border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" class=3D"Section" style=
+=3D"width:100% !important;background-color:transparent;max-width:835px" wid=
+th=3D"100%"><tbody><tr><td><table border=3D"0" cellPadding=3D"0" cellSpacin=
+g=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td style=
+=3D"color:#000000;font-family:Gibson, sans-serif;font-weight:600;letter-spa=
+cing:0.03em;text-align:left;font-size:24px;line-height:32px"><span>Noch Fra=
+gen?</span></td></tr><tr><td height=3D"24" style=3D"font-size:24px;line-hei=
+ght:24px;mso-line-height-alt:24px" width=3D"100%"><div style=3D"height:24px=
+;font-size:24px;line-height:24px;mso-line-height-alt:24px">=C2=A0</div></td=
+></tr></tbody></table><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"=
+0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td style=3D"c=
+olor:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03em;text-alig=
+n:left;font-size:16px;line-height:24px"><span>Antworten zu den h=C3=A4ufigs=
+ten Fragen findest du in unserem Helpcenter.</span></td></tr><tr><td style=
+=3D"color:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03em;text=
+-align:left;font-size:16px;line-height:24px"><span><a href=3D"https://links=
+.notifications.galaxus.ch/ls/click?upn=3D2-2BOdao52VvQtnH-2FEbXYUAoMRsQ6VxK=
+Cf5PYmnNN1-2F2Y2lBf1vFlbkLKg8j8-2FJYafhuE3EmQAZKWlPKxacNWsx7XMkiMlMXcNeAPoq=
+lqUbjf0C9KBY1VNXiOYmjVdZ-2FVTfQY9EOkPXGXUz-2FgNQwkRj-2B34DNTQW2acjbJ59ldMwG=
+ms7SSy-2FiP1MB-2Bi-2BwMN6zbnhAo8zedPmckFaDKFbXsB4w-3D-3DDkAb_sGV9CB-2FqEhlp=
+amgIm9fJLkzPTCQqjZWee7PY9JWbF2DHVJajAbZXaGT8tM4ONIMOZNdvpkMpVLhFbLbgUu6gFhF=
+5eSBex7STZOxOHIt0gDYVP53y43h6EExxNf69xSsxwCdYp2bdWYW3aB6i-2Bqu1MguhUlmq-2Bq=
+505nQVxPhFQNDQ5WUPD0-2FE6kzMuL4pIcVr2srCcFDfy1mOthcjoWUdfHqO-2FMQx4YeGmF4fD=
+V4iwnO4VKshW82AbfSbEv6maJCgKS5JD4AkiP8KoIQOApV8RwviS5rgDEef2whr2Uklc5eEvJXP=
+sd1OnQ64wH1UbgGigZYbreHviVmB1EziLD9bOI7UbTWVsKUrZyZN-2B5GDxGBDOUvh-2FzvJrzE=
+gjpSC2n1gdGyDdkgAwd0d8TZoRlFmd-2BnJWUHgUhbt-2FBR0Pg9roY7oJjrsHci-2FR2fw4Gv8=
+VwZTobAuyDq5AXKc78-2F4A-2F1dQDAhPTGIPtQ1PUYpxx6zA9G8iQVk-2Beu2hJCRcwCBhpggr=
+jgEIekD4kzzYcsrij9hxwW1xqxfxLmpHTVKwdP3KtDaoQbPY1wQ0fvDEHbGhpldi8YRyZMxrnAe=
+NP4n-2FWrQjBQ-2Bx0I95U12-2FEtAL94pL7tS61UJucY8PqjLBFu-2BWiFth02yNoHUpmJ13kc=
+2L0Rv2FsJ2PqqGcKXd1MdQCvqVofCuqlMfbWq2aJQQkTXVo6vZVr3BSc65PFEgC-2FX2okBQroN=
+CBtkpyAj-2Bv7tdngsRfsoMvKJVP9htzYJ1vrwJtv8bfHlR1lf88eXpmBk5HdUrZB1s5l4WHlnT=
+JX6NH7chfZ2RjvYtEpZNVg-2FjYTocKqp5gw8jMeTkmaqRFpZL2ryJTVI1WwA3mUiVK-2FVk0YB=
+avLXO52BZ32PK74uo0zGR7PjeWKhUz0t-2B7Yrx-2BejKa0Y24WXOZhdFga3MQKoP3YTaRqw7hD=
+OWj2v3f04UN032VapuvMHVQ6wx96svaWty82iIHow5Eupk1zRkkZ6Go3GaLybQk9RBzhcrW7LsH=
+9nYuPg" style=3D"font-family:Gibson, sans-serif;color:#007BC8;" target=3D"_=
+blank">Wie kann ich meine Bestellung stornieren?</a></span></td></tr><tr><t=
+d style=3D"color:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03=
+em;text-align:left;font-size:16px;line-height:24px"><span><a href=3D"https:=
+//links.notifications.galaxus.ch/ls/click?upn=3D2-2BOdao52VvQtnH-2FEbXYUAoM=
+RsQ6VxKCf5PYmnNN1-2F2Y2lBf1vFlbkLKg8j8-2FJYaf6pBo2oVhqaxVL60eQyYPzzXQ-2FrzA=
+zAUZ1EAW1aOvTJNKyyr5iInYKN5vH5PPZEnpToT67Y-2F9v4RDZX2-2Fb5-2F5X9V7LsIuSPTZF=
+VYuWggXxH4eW0w994r4mGFN9rEO7unxdoqvIB2mi-2FpLTSVAnLibuA-3D-3DeeSl_sGV9CB-2F=
+qEhlpamgIm9fJLkzPTCQqjZWee7PY9JWbF2DHVJajAbZXaGT8tM4ONIMOZNdvpkMpVLhFbLbgUu=
+6gFhF5eSBex7STZOxOHIt0gDYVP53y43h6EExxNf69xSsxwCdYp2bdWYW3aB6i-2Bqu1MguhUlm=
+q-2Bq505nQVxPhFQNDQ5WUPD0-2FE6kzMuL4pIcVr2srCcFDfy1mOthcjoWUdfHqO-2FMQx4YeG=
+mF4fDV4iwnO4VKshW82AbfSbEv6maJCgKS5JD4AkiP8KoIQOApV8RwviS5rgDEef2whr2Uklc5e=
+EvJXPsd1OnQ64wH1UbgGigZYbreHviVmB1EziLD9bOI7UbTWVsKUrZyZN-2B5GDxGBDOUvh-2Fz=
+vJrzEgjpSC2n1gdGyDdkgAwd0d8TZoRlFmd-2BnJWUHgUhbt-2FBR0Pg9roY7oJjrsHci-2FR2f=
+w4Gv8VwZTobAuyDq5AXKc78-2F4A-2F1dQDAhPTGIPtQ1PUYpxx6zA9G8iQVk-2Beu2hJCRcwCB=
+hpggrjgEIekD4kzzYcsrij9hxwW1xqxfxLmpHTVKwdP3KtDaoQbPY1wQ0fvDEHbGhpldi8YRyZM=
+xrnAeNP4n-2FWrQjBQ-2Bx0I95U12-2FEtAL94pL7tS61UJucY8PqjLBFu-2BWiFth02yNoHUpm=
+J13kc2L0Rv2FsJ2PqqGcKXd1MdQCvqVofCuqlMfbWq2aJQQkTXVo6v6JCSCECGuKyslwOhmZwj-=
+2FbBHN090EO0xYaaUX59vN16XyqOYp4mmYfCeHGHJtFNJSQvXbViAPD3Zcw3MJqtkaACP20H2nr=
+JRn-2Fg03vTjG-2F-2Bd78dfU2U4pDST6GP427qbYCED21z3df8UIJf8uICbIDdEyTkZawcaElB=
+hG-2FJ98SQNi445RXpwC19lZ6K3FearEbABCQgkC4UBavu2j8-2Fj6d6DPUqp9VLELS4D5Ta4Eq=
+xKyDu0MVgfAzlgtABI7hoKcZR88Y7b7gCH4tS6vPFqTFPBQO51J3uw27zYsnC6mNR3-2BbOUqOJ=
+4Dr5Tn3speL5g" style=3D"font-family:Gibson, sans-serif;color:#007BC8;" targ=
+et=3D"_blank">Wann erhalte ich meine Bestellung?</a></span></td></tr><tr><t=
+d style=3D"color:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03=
+em;text-align:left;font-size:16px;line-height:24px"><span><a href=3D"https:=
+//links.notifications.galaxus.ch/ls/click?upn=3D2-2BOdao52VvQtnH-2FEbXYUAoM=
+RsQ6VxKCf5PYmnNN1-2F2Y2lBf1vFlbkLKg8j8-2FJYafNMSj6wmKsz0WPTRGVHvAn18XSxskYM=
+rtL8xTTzrCmPincVnO3u9k8koLa-2FGz5n5WPgN0LyMWdA2S0Mfx9-2Bi-2BPJLLdgybikb5p-2=
+FqCOTgrIbXOwjtZLyRKpPCBoRkm0h0SEF0FV1xfYQaNDUQwiDTeLA-3D-3DpWQL_sGV9CB-2FqE=
+hlpamgIm9fJLkzPTCQqjZWee7PY9JWbF2DHVJajAbZXaGT8tM4ONIMOZNdvpkMpVLhFbLbgUu6g=
+FhF5eSBex7STZOxOHIt0gDYVP53y43h6EExxNf69xSsxwCdYp2bdWYW3aB6i-2Bqu1MguhUlmq-=
+2Bq505nQVxPhFQNDQ5WUPD0-2FE6kzMuL4pIcVr2srCcFDfy1mOthcjoWUdfHqO-2FMQx4YeGmF=
+4fDV4iwnO4VKshW82AbfSbEv6maJCgKS5JD4AkiP8KoIQOApV8RwviS5rgDEef2whr2Uklc5eEv=
+JXPsd1OnQ64wH1UbgGigZYbreHviVmB1EziLD9bOI7UbTWVsKUrZyZN-2B5GDxGBDOUvh-2FzvJ=
+rzEgjpSC2n1gdGyDdkgAwd0d8TZoRlFmd-2BnJWUHgUhbt-2FBR0Pg9roY7oJjrsHci-2FR2fw4=
+Gv8VwZTobAuyDq5AXKc78-2F4A-2F1dQDAhPTGIPtQ1PUYpxx6zA9G8iQVk-2Beu2hJCRcwCBhp=
+ggrjgEIekD4kzzYcsrij9hxwW1xqxfxLmpHTVKwdP3KtDaoQbPY1wQ0fvDEHbGhpldi8YRyZMxr=
+nAeNP4n-2FWrQjBQ-2Bx0I95U12-2FEtAL94pL7tS61UJucY8PqjLBFu-2BWiFth02yNoHUpmJ1=
+3kc2L0Rv2FsJ2PqqGcKXd1MdQCvqVofCuqlMfbWq2aJQQkTXVo6vDytWTl-2BT6VQt62bUCJOUF=
+grVLcVtbbHq8hhisaOhIVqVown0y5a6SVRObBkeQfRjGVSTrzoXJgv0Hg7S2yyZsBP0UetDVr3K=
+6ZBywVjK8vMoyAFI-2BLYIKEYy0-2F5Gn7oG-2BmArsOSnO-2F3-2Br-2FRKtKQXGmm3px6TsCP=
+NJMP17G41Eiub8H4-2BCeLOMo0rqSwxGqzZsGhzCYdGCX3-2BoTnEUqy5P5rHRKc2H8fWhq1P-2=
+B-2FB9xw2ISEixwkoa1NJpBaPFCmDxxwN6GDP-2BdJQchwUJaF239Tg4jGSG-2B57bB2KMy2x7o=
+QEIpCPSiZYY1DzOMHwvZKpl" style=3D"font-family:Gibson, sans-serif;color:#007=
+BC8;" target=3D"_blank">Produkte an Lager sofort versenden</a></span></td><=
+/tr></tbody></table></td></tr><tr><td height=3D"16" style=3D"font-size:16px=
+;line-height:16px;mso-line-height-alt:16px" width=3D"100%"><div style=3D"he=
+ight:16px;font-size:16px;line-height:16px;mso-line-height-alt:16px">=C2=A0<=
+/div></td></tr><tr class=3D"hidden-xs"><td height=3D"24" style=3D"font-size=
+:24px;line-height:24px;mso-line-height-alt:24px" width=3D"100%"><div style=
+=3D"height:24px;font-size:24px;line-height:24px;mso-line-height-alt:24px">=
+=C2=A0</div></td></tr></tbody></table><table align=3D"center" bgcolor=3D"tr=
+ansparent" border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" class=3D"Sectio=
+n" style=3D"width:100% !important;background-color:transparent;max-width:83=
+5px" width=3D"100%"><tbody><tr><td><table align=3D"center" border=3D"0" cel=
+lPadding=3D"0" cellSpacing=3D"0" style=3D"width:100%" width=3D"100%"><tbody=
+><tr><td align=3D"center"><!--[if mso]><div><v:roundrect xmlns:v=3D"urn:sch=
+emas-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word" h=
+ref=3D"https://helpcenter.galaxus.ch/hc/de?utm_source=3DOrderConfirmationMa=
+il&utm_medium=3Demail&euk=3Ddb8d4d08-395f-4f51-b94f-628af9c1828d" style=3D"=
+mso-wrap-style: none;v-text-anchor:middle;" arcsize=3D"5%" strokecolor=3D"#=
+EEEEEE" fillcolor=3D"#EEEEEE">
+            <v:textbox inset=3D"24px,11px,24px,11px" style=3D"mso-fit-shape=
+-to-text:true">
+              <w:anchorlock/>
+              <center style=3D"font-family:Arial,sans-serif;font-size:15px;=
+color:#000000">
+                <div>Zum Helpcenter</div>
+              </center>
+            </v:textbox>
+        </v:roundrect></div><![endif]--><!--[if !mso]><!-- --><a class=3D"b=
+utton" href=3D"https://links.notifications.galaxus.ch/ls/click?upn=3D2-2BOd=
+ao52VvQtnH-2FEbXYUAoMRsQ6VxKCf5PYmnNN1-2F2bYpCKdes-2F3rwpealyP67gcKQUeFNZLF=
+vpS2Q7kGMDqtRMyyyvTOTzAPYxERk1ih16cafLknG6XkAccdcn0KdxylVg6PR0eK1kxsu4K59Fg=
+dTGL-2Bj6N03R0c3dxDj5MUGeBNqLIvyvGeIflIOypexiiZR7i_sGV9CB-2FqEhlpamgIm9fJLk=
+zPTCQqjZWee7PY9JWbF2DHVJajAbZXaGT8tM4ONIMOZNdvpkMpVLhFbLbgUu6gFhF5eSBex7STZ=
+OxOHIt0gDYVP53y43h6EExxNf69xSsxwCdYp2bdWYW3aB6i-2Bqu1MguhUlmq-2Bq505nQVxPhF=
+QNDQ5WUPD0-2FE6kzMuL4pIcVr2srCcFDfy1mOthcjoWUdfHqO-2FMQx4YeGmF4fDV4iwnO4VKs=
+hW82AbfSbEv6maJCgKS5JD4AkiP8KoIQOApV8RwviS5rgDEef2whr2Uklc5eEvJXPsd1OnQ64wH=
+1UbgGigZYbreHviVmB1EziLD9bOI7UbTWVsKUrZyZN-2B5GDxGBDOUvh-2FzvJrzEgjpSC2n1gd=
+GyDdkgAwd0d8TZoRlFmd-2BnJWUHgUhbt-2FBR0Pg9roY7oJjrsHci-2FR2fw4Gv8VwZTobAuyD=
+q5AXKc78-2F4A-2F1dQDAhPTGIPtQ1PUYpxx6zA9G8iQVk-2Beu2hJCRcwCBhpggrjgEIekD4kz=
+zYcsrij9hxwW1xqxfxLmpHTVKwdP3KtDaoQbPY1wQ0fvDEHbGhpldi8YRyZMxrnAeNP4n-2FWrQ=
+jBQ-2Bx0I95U12-2FEtAL94pL7tS61UJucY8PqjLBFu-2BWiFth02yNoHUpmJ13kc2L0Rv2FsJ2=
+PqqGcKXd1MdQCvqVofCuqlMfbWq2aJQQkTXVo6voM-2F1mNNMCPt3ACxw9-2BaCUd19b6ArDV54=
+1WZt6Ln98fWMvihnWtz5UsUN-2F8gSP8kd-2B400-2BG5LySLS-2Bwm5un-2FxUBMC8YxEHwSas=
+6iUPF2HICIM3wH8s1lkHNX2OdvQMFAy1ops-2FJgIV2nSlN689ezW4XXrLNERRdQ3jH-2F4jgGC=
+F4VpwxxjsxlVfh8htofCWvQ-2FcHb8Ty2-2FUZWU-2BnWGNr4gbxh-2FWztc4uP94TYEKpqEo6H=
+-2BajBHpyed3zuZTN8-2FHPb0LZxmeGsd-2FZ-2FNw89FqtIIKrnUWuBbQRdfYjrweODIKan9qx=
+JBnNNdeZQWsXo5eLJz" style=3D"background-color:#EEEEEE;border:1px solid #EEE=
+EEE;border-radius:3px;color:#000000;display:inline-block;font-family:Gibson=
+, sans-serif;letter-spacing:0.03em;margin:auto 0;mso-hide:all;padding:11px =
+24px;text-align:center;text-decoration:none;-webkit-text-size-adjust:none" =
+target=3D"_blank"><span>Zum Helpcenter</span></a><!--<![endif]--></td></tr>=
+</tbody></table></td></tr><tr><td height=3D"16" style=3D"font-size:16px;lin=
+e-height:16px;mso-line-height-alt:16px" width=3D"100%"><div style=3D"height=
+:16px;font-size:16px;line-height:16px;mso-line-height-alt:16px">=C2=A0</div=
+></td></tr><tr class=3D"hidden-xs"><td height=3D"24" style=3D"font-size:24p=
+x;line-height:24px;mso-line-height-alt:24px" width=3D"100%"><div style=3D"h=
+eight:24px;font-size:24px;line-height:24px;mso-line-height-alt:24px">=C2=A0=
+</div></td></tr></tbody></table><table align=3D"center" bgcolor=3D"transpar=
+ent" border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" class=3D"Section" sty=
+le=3D"width:100% !important;background-color:transparent;max-width:835px" w=
+idth=3D"100%"><tbody><tr><td><table border=3D"0" cellPadding=3D"0" cellSpac=
+ing=3D"0" style=3D"width:100% !important" width=3D"100%"><tbody><tr><td sty=
+le=3D"color:#000000;font-family:Gibson, sans-serif;letter-spacing:0.03em;te=
+xt-align:left;font-size:16px;line-height:24px"><span>Freundliche Gr=C3=BCss=
+e</span></td></tr><tr><td style=3D"color:#000000;font-family:Gibson, sans-s=
+erif;letter-spacing:0.03em;text-align:left;font-size:16px;line-height:24px"=
+><span>Galaxus</span></td></tr></tbody></table></td></tr><tr><td height=3D"=
+16" style=3D"font-size:16px;line-height:16px;mso-line-height-alt:16px" widt=
+h=3D"100%"><div style=3D"height:16px;font-size:16px;line-height:16px;mso-li=
+ne-height-alt:16px">=C2=A0</div></td></tr><tr class=3D"hidden-xs"><td heigh=
+t=3D"24" style=3D"font-size:24px;line-height:24px;mso-line-height-alt:24px"=
+ width=3D"100%"><div style=3D"height:24px;font-size:24px;line-height:24px;m=
+so-line-height-alt:24px">=C2=A0</div></td></tr></tbody></table></td><td sty=
+le=3D"font-size:16px;line-height:16px;mso-line-height-alt:16px" width=3D"16=
+"><div style=3D"height:16px;font-size:16px;line-height:16px;mso-line-height=
+-alt:16px">=C2=A0</div></td><td class=3D"hidden-xs" style=3D"font-size:40px=
+;line-height:40px;mso-line-height-alt:40px" width=3D"40"><div style=3D"heig=
+ht:40px;font-size:40px;line-height:40px;mso-line-height-alt:40px">=C2=A0</d=
+iv></td></tr></tbody></table><!--[if mso]><table border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" align=3D"center" width=3D"650"><tr><td align=3D"ce=
+nter" valign=3D"top" width=3D"650"><![endif]--><table align=3D"center" bord=
+er=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important=
+;color:#B3B3B3;max-width:650px;text-align:center;font-size:13px;line-height=
+:18px" width=3D"100%"><tbody><tr><td height=3D"16" style=3D"font-size:16px;=
+line-height:16px;mso-line-height-alt:16px" width=3D"100%"><div style=3D"hei=
+ght:16px;font-size:16px;line-height:16px;mso-line-height-alt:16px">=C2=A0</=
+div></td></tr><tr class=3D"hidden-xs"><td height=3D"24" style=3D"font-size:=
+24px;line-height:24px;mso-line-height-alt:24px" width=3D"100%"><div style=
+=3D"height:24px;font-size:24px;line-height:24px;mso-line-height-alt:24px">=
+=C2=A0</div></td></tr><tr><td style=3D"padding:0 16px;text-align:center" wi=
+dth=3D"100%"><table align=3D"center" bgcolor=3D"transparent" border=3D"0" c=
+ellPadding=3D"0" cellSpacing=3D"0" class=3D"Section" style=3D"width:100% !i=
+mportant;background-color:transparent;max-width:835px" width=3D"100%"><tbod=
+y><tr><td><table border=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"=
+width:100% !important" width=3D"100%"><tbody><tr><td style=3D"color:#B3B3B3=
+;font-family:Gibson, sans-serif;letter-spacing:0.03em;text-align:center;tex=
+t-decoration:none;font-size:13px;line-height:18px"><span>Dies ist eine auto=
+matisch generierte E-Mail =E2=80=93 bitte antworte nicht darauf. Antworten =
+auf Fragen und weitere Unterst=C3=BCtzung findest du im <a href=3D"https://=
+links.notifications.galaxus.ch/ls/click?upn=3D2-2BOdao52VvQtnH-2FEbXYUAoMRs=
+Q6VxKCf5PYmnNN1-2F2ap6G3hGYGLDGX0opps-2Bv2MJnJzBFdvIbEn05TaoRDuoIeQAeCS8cKw=
+UNp7eqzaGejeKOJGUA-2Fgj-2BVTCqY14xzyMGuGs0Uh13yWcKqfRKPStVQMmTvXC7Hc8T2XrXF=
+DMnM9XZOVxaQUPHZ-2FVMX-2FmaUn71imtGBt456BLlDaGK4O6A-3D-3D1mNu_sGV9CB-2FqEhl=
+pamgIm9fJLkzPTCQqjZWee7PY9JWbF2DHVJajAbZXaGT8tM4ONIMOZNdvpkMpVLhFbLbgUu6gFh=
+F5eSBex7STZOxOHIt0gDYVP53y43h6EExxNf69xSsxwCdYp2bdWYW3aB6i-2Bqu1MguhUlmq-2B=
+q505nQVxPhFQNDQ5WUPD0-2FE6kzMuL4pIcVr2srCcFDfy1mOthcjoWUdfHqO-2FMQx4YeGmF4f=
+DV4iwnO4VKshW82AbfSbEv6maJCgKS5JD4AkiP8KoIQOApV8RwviS5rgDEef2whr2Uklc5eEvJX=
+Psd1OnQ64wH1UbgGigZYbreHviVmB1EziLD9bOI7UbTWVsKUrZyZN-2B5GDxGBDOUvh-2FzvJrz=
+EgjpSC2n1gdGyDdkgAwd0d8TZoRlFmd-2BnJWUHgUhbt-2FBR0Pg9roY7oJjrsHci-2FR2fw4Gv=
+8VwZTobAuyDq5AXKc78-2F4A-2F1dQDAhPTGIPtQ1PUYpxx6zA9G8iQVk-2Beu2hJCRcwCBhpgg=
+rjgEIekD4kzzYcsrij9hxwW1xqxfxLmpHTVKwdP3KtDaoQbPY1wQ0fvDEHbGhpldi8YRyZMxrnA=
+eNP4n-2FWrQjBQ-2Bx0I95U12-2FEtAL94pL7tS61UJucY8PqjLBFu-2BWiFth02yNoHUpmJ13k=
+c2L0Rv2FsJ2PqqGcKXd1MdQCvqVofCuqlMfbWq2aJQQkTXVo6vZpNrgNDA1pxZz7I3pjeMJPnFp=
+Sk9okizyf9nKbsG5SVRibhD2u5OBtpTA8nj1jKc6HQVT0OJzPTBo1lt-2BW5UbN8xD8zw6SLaC2=
+662MaeHHsLqQIgweKtVtGwuqrc3W-2BtDQYI2J3xK2FY7SfKUiRuqMWAgty96UuUl0vGs69q5XQ=
+KoD8enaLa5MB36D8YxctgmR2IsF1WyRvATLkNV2ZkjZo5QkHSm99T1N5BjNW4LwDMWY6gZl4Zrh=
+ZVE5NJxpjZfHTUYbSmH11H2OpUkPvgCgLumBVcLpKNQfXALpb0vJSgHR7ODm-2BVBxtNr6xUldP=
+J" style=3D"font-family:Gibson, sans-serif;color:#666666;" target=3D"_blank=
+">Helpcenter</a>.</span></td></tr></tbody></table></td></tr><tr><td height=
+=3D"16" style=3D"font-size:16px;line-height:16px;mso-line-height-alt:16px" =
+width=3D"100%"><div style=3D"height:16px;font-size:16px;line-height:16px;ms=
+o-line-height-alt:16px">=C2=A0</div></td></tr></tbody></table><table align=
+=3D"center" bgcolor=3D"transparent" border=3D"0" cellPadding=3D"0" cellSpac=
+ing=3D"0" class=3D"Section" style=3D"width:100% !important;background-color=
+:transparent;max-width:835px" width=3D"100%"><tbody><tr><td><table border=
+=3D"0" cellPadding=3D"0" cellSpacing=3D"0" style=3D"width:100% !important" =
+width=3D"100%"><tbody><tr><td style=3D"color:#B3B3B3;font-family:Gibson, sa=
+ns-serif;letter-spacing:0.03em;text-align:center;text-decoration:none;font-=
+size:13px;line-height:18px"><span>=C2=A9 2024 Digitec Galaxus AG</span></td=
+></tr></tbody></table></td></tr><tr><td height=3D"40" style=3D"font-size:40=
+px;line-height:40px;mso-line-height-alt:40px" width=3D"100%"><div style=3D"=
+height:40px;font-size:40px;line-height:40px;mso-line-height-alt:40px">=C2=
+=A0</div></td></tr></tbody></table></td></tr></tbody></table><!--[if mso]><=
+/td></tr></table><![endif]--><!--[if mso]></td></tr></table><![endif]--></t=
+d></tr></tbody></table></div>
+			<img src=3D"https://links.notifications.galaxus.ch/wf/open?upn=3DeG3oRrc=
+-2BvNJWMTNyoPKdu4lwg5bTzTiMrkRL3WAz09XwHZvcHP4ZftscgU6YCfeOwRuCB6s8-2FbDkDm=
+h-2Bv7wgHQpfoix5JXC7fmZiIeGzbODwBr-2BPG8-2F6pq9UPRpEUVp6zdETygRYyj78M0hi8ge=
+4Phf9LmXRTsL4K4s7qeN3jpFeOOjRfzPpNZQ7Zf-2FwadGzF1fdKemtXRz0c4nv1YMqoMkH-2BL=
+gN7GI4VFHY6NjMQN8JTj7qVFPjOl-2BT54BaG3IfenMFjlHOP1A4e14mFNaXYI-2BUAPtbMxm-2=
+FZmgLYwHSMLO6XR8MHTicBkCqIEs3nWl-2FU2d2Q19fuFZ5hbpxxEppwBUys3eDco7tpjkKjgYb=
+6KkReKdjtFfubTCJO8A7bArEUWBFQk5yqa-2FRXd2XAAxg67w1Zb7vz5W6XD5UEoFDF-2Bn92dn=
+MF6cnlGd-2FOkxlYrItDC9JV-2FXnwLb2rvcvqGdGOEKfgnFYI1D4p8Jajsg6dblim9P9y6-2Bq=
+X8qI2onleQKoByKXAA52-2BWol0xm7FrQZ1V2Aw8-2Fa6rb7mrj-2FsAin-2BPjjQ3Ln-2BW3F-=
+2FWx4xK05WGtGEMsXY7xZs-2BxUgDKZBq5vo3ydaa9gHEJxn2qCMeoiMCIVyCbxXG68Wj-2BnyV=
+UCzTpPZs9-2FmMrB-2FAkbdm8GxGrqcV4bgiMq-2BQh23JQTAvjFKdREFefEnxFoExFHJMk7Ls7=
+OSrRA0zgnFB-2BKNsxjF0Bd-2Fdk-2BpVWCR-2B8pvYJbThSQvlXTliMUACoUIj31k5gFuFVGaW=
+efe7yQfQcL2E6uU8c3MrPLpBuOtFs1mKrMyhl812CwZFmqoPskrXKRiAETCHL1ojBstJBO5H4tR=
+2H3yZoFaauYuySpg04HqVlRyI8RuX-2B4UWYMJ-2Fdm4yuTwKNfXhMt5jBsVzvfZa3WhqiNCi77=
+tDLRL9BcpHH9w-2Fid-2B22a6CbyiHPO4iDtibvD1Wr3Wci9mZFRIFa5rdIJNgEhQHykvpqVI7-=
+2FM0WhYEoXN7RH4ihX1UVroun-2B7VwbfnHAdKAj4" alt=3D"" width=3D"1" height=3D"1=
+" border=3D"0" style=3D"height:1px !important;width:1px !important;border-w=
+idth:0 !important;margin-top:0 !important;margin-bottom:0 !important;margin=
+-right:0 !important;margin-left:0 !important;padding-top:0 !important;paddi=
+ng-bottom:0 !important;padding-right:0 !important;padding-left:0 !important=
+;"/></body>
+		</html>
+=09=
