@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meine Webseite</title>
+    <meta name="description" content="Beschreibung meiner Webseite">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Optional: Tailwind Konfiguration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-900">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <nav class="flex items-center justify-between">
+                <a href="#" class="text-xl font-bold text-primary">
+                    ALGONETIC ZH
+                </a>
+
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-primary">Home</a>
+                    <a href="#" class="hover:text-primary">Über uns</a>
+                    <a href="#" class="hover:text-primary">Kontakt</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-16">
+
+        <!-- Hero Section -->
+        <section class="text-center py-16">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                Willkommen
+            </h1>
+
+            <div class="text-lg text-gray-600 max-w-2xl mx-auto mb-8" id="content_701010">
+		<& _include/_foo.html &>
+            </div>
+
+            <a href="#content"
+               class="inline-block bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                Mehr erfahren
+            </a>
+        </section>
+
+        <!-- Content Section -->
+        <section id="content" class="grid md:grid-cols-3 gap-6">
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border">
+                <h2 class="text-xl font-semibold mb-3">
+                    Bereich 1
+                </h2>
+                <p class="text-gray-600">
+                    Hier kommt dein erster Inhalt hin.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border">
+                <h2 class="text-xl font-semibold mb-3">
+                    Bereich 2
+                </h2>
+                <p class="text-gray-600">
+                    Hier kommt dein zweiter Inhalt hin.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border">
+                <h2 class="text-xl font-semibold mb-3">
+                    Bereich 3
+                </h2>
+                <p class="text-gray-600">
+                    Hier kommt dein dritter Inhalt hin.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16">
+        <div class="max-w-7xl mx-auto px-6 py-6 text-center text-sm text-gray-500">
+            &copy; 2027 Meine Webseite. Alle Rechte vorbehalten.
+        </div>
+    </footer>
+
+</body>
+</html>
