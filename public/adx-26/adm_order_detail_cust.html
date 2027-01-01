@@ -15,7 +15,9 @@
 
 	my $license = $C->get_license();
 
-	my $id = $C->{CGI}->param('id') + 0;
+	my $id        = $cgi->param('id') + 0;
+	my $printable = $cgi->param('printable'); # -- 01Jan2026
+
 	my $cust_email = $C->query("SELECT email FROM vorders WHERE id=$id")->[0];
 </%init>
 <!DOCTYPE html>
