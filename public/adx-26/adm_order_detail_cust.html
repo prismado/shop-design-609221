@@ -20,6 +20,16 @@
 
 	my $cust_email = $C->query("SELECT email FROM vorders WHERE id=$id")->[0];
 </%init>
+% if ($printable) {
+	<& _includes/adm_order_detail_cust.html,
+		cust_email => $cust_email,
+		printable  => $printable,
+		perm       => $perm,
+		CORE       => $C,
+		A          => $A,
+		debug      => $cgi->param('debug') &>
+% }
+% else {
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,6 +58,7 @@
 <&_includes/meta_bootstrap_bottom.html&>
 </body>
 </html>
+% }
 <%doc>
 	Algo-23 / Algo-26
 
