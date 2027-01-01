@@ -64,8 +64,6 @@
 		order_id  => $id,
 		A         => $A
 	);
-	
-	# XX $m2->{out};
 </%init>
 % if ($bResend or $bResendAdm) {
 	<% $C->bootstrap_alert((join ', ', @msgs), 'success', 'margin-top:10px') %>
