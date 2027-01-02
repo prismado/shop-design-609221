@@ -69,6 +69,7 @@
   ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
   ::-webkit-scrollbar-track { background: transparent; }
 </style>
+<& parts/inc_x_twitter_metadata.html, id => $id, pdata => $prod, C => $C, id => $id &>
 <& parts/inc_seo_json.html, id => $id, pdata => $prod, xtra_imgs => $imgs, C => $C &>
 </head>
 <body class="bg-white text-gray-800 antialiased min-h-screen flex flex-col">
